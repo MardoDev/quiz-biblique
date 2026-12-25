@@ -26,7 +26,7 @@ function ecranRecompenses() {
 var COMMUN = null, demande = 0;
 function nbPart() { return Object.keys(S.part).reduce(function (n, k) { return n + S.part[k]; }, 0); }
 /* Compteur commun : seule la référence du verset est envoyée. Sans réponse, l'application s'en passe. */
-function appel(q) { return fetch(GROUPE + '?api=partages' + q, { credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { return r.json(); }).then(function (o) { if (!o || typeof o.total !== 'number') throw 0; COMMUN = o; return o; }); }
+function appel(q) { return fetch(COMPTE + '?api=partages' + q, { credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { return r.json(); }).then(function (o) { if (!o || typeof o.total !== 'number') throw 0; COMMUN = o; return o; }); }
 function envoie() { if (!S.regl.commun || window.APERCU || !S.file.length || !navigator.onLine) return Promise.resolve(); var l = S.file.slice(0, 20); return appel('&plus=' + l.join('_')).then(function () { S.file = S.file.slice(l.length); garde(); }, function () {}); }
 function lisCommun(f) { if (!S.regl.commun || window.APERCU || !navigator.onLine || Date.now() - demande < 6e4) return; demande = Date.now(); envoie().then(function () { return appel(''); }).then(f, function () {}); }
 function comptePart(k) { S.part[k] = (S.part[k] || 0) + 1; if (S.regl.commun) { S.file.push(k); S.file = S.file.slice(-60); } garde(); annonceBadges(); garde(); envoie().then(function () { var e = document.querySelector('.compteur'); if (e && e.dataset.k === k) e.replaceWith(compteur(k)); }); }

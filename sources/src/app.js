@@ -1,7 +1,7 @@
 /* Quiz biblique : application autonome, sans serveur ni suivi. Tout reste sur le téléphone. */
 (function () {
 'use strict';
-var D = window.DONNEES, VERSION = '__VERSION__', GROUPE = 'https://script.google.com/macros/s/AKfycbyLQ53hBg8pm5guYZ_8hcKQXbw9HYP2bU7HucR5n6lVt97VL1cyOhjA-y1YkgYtwrcYow/exec';
+var D = window.DONNEES, VERSION = '__VERSION__', COMPTE = 'https://script.google.com/macros/s/AKfycbyLZuM5TCplbz47sKNplRrJ8XrqL1wuAk8aFw41jtM0IASRLiMXtDJBZb9sahY4wbrpeQ/exec', GROUPE = 'https://script.google.com/macros/s/AKfycbyLQ53hBg8pm5guYZ_8hcKQXbw9HYP2bU7HucR5n6lVt97VL1cyOhjA-y1YkgYtwrcYow/exec';
 var app = document.getElementById('app'), annonce = document.getElementById('annonce'), LETTRES = 'ABCD';
 var CHAP = ['', 'Premiers pas', 'En chemin', 'Plus loin', 'Les hauteurs'];
 var THEMES = { Devinette: 'Qui suis-je ?', Question: 'Culture biblique', Histoire: 'Récits', Parabole: 'Paraboles', 'Âge': 'Âges', Verset: 'Versets' };
