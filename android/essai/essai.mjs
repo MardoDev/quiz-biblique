@@ -63,11 +63,12 @@ try {
   ok(await attend('window.V === 2', 60000), 'retour automatique à la version 2'); photo('4-retour');
   ok(await cherche() === 'rien', 'la version cassée n’est pas reprise');
 
+  console.log(prefs());
   // 3. L'APK public, tel que les gens l'installent : il doit passer seul à la version du site.
   adb('uninstall', ID); adb('install', new URL('../../docs/telecharger/quiz-biblique.apk', import.meta.url).pathname); adb('logcat', '-c');
   adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`); await d(1500); photo('5-apk-public-ouverture'); await d(28000); photo('6-apk-public-apres');
   const trace = adb('logcat', '-d', '-s', 'QuizMaj'); console.log(trace); ok(trace.includes(`/maj/${site.n}`), `l'APK public passe seul à la version ${site.v}`);
   adb('shell', 'am', 'force-stop', ID); await d(1000); adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`); await d(900); photo('7-apk-public-relance');
 } catch (e) { ok(false, 'arrêt : ' + e.message); }
-writeFileSync(ICI + 'sortie/journal.txt', adb('logcat', '-d', '-t', '4000')); console.log(prefs());
+writeFileSync(ICI + 'sortie/journal.txt', adb('logcat', '-d', '-t', '4000')); 
 console.log(fautes.length ? 'FAUTES : ' + fautes.join(' | ') : 'Aucune faute.'); process.exit(fautes.length ? 1 : 0);
