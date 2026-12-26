@@ -11,7 +11,7 @@
   var L; var A = window.Audio; window.Audio = function () { var a = new A(); L = a.preload && L || a; (window.__a = window.__a || []).push(a); return a; };
   function airJoue() { var a = (window.__a || []).find(function (x) { return x.id === 'musique'; }); return a ? { joue: !a.paused, temps: a.currentTime, duree: a.duration } : null; }
   D(2500).then(async function () {
-    await note('natif', window.Capacitor.getPlatform()); R.ecran = [innerWidth, innerHeight, devicePixelRatio]; R.haut = getComputedStyle(document.querySelector('.page')).paddingTop; R.deborde = [];
+    await note('natif', window.Capacitor.getPlatform()); R.ecran = [innerWidth, innerHeight, devicePixelRatio]; R.chiffre = !!(window.crypto && crypto.subtle); R.compresse = !!window.CompressionStream; R.haut = getComputedStyle(document.querySelector('.page')).paddingTop; R.deborde = [];
     var large = function (n) { if (document.documentElement.scrollWidth > innerWidth) R.deborde.push(n); };
     large('accueil'); await photo('1-accueil');
     document.dispatchEvent(new PointerEvent('pointerup')); await D(1800); await note('musique', airJoue());

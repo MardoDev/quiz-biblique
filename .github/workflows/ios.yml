@@ -34,6 +34,7 @@ jobs:
           npx cap copy ios
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/simule CODE_SIGNING_ALLOWED=NO build | tail -25
       - name: Parcourir l'application
+        timeout-minutes: 14
         run: bash essai/parcours.sh
       - uses: actions/upload-artifact@v4
         if: always()
