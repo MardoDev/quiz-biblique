@@ -371,6 +371,12 @@ function exporte() { if (window.APERCU) { toast('Disponible dans l’application
 function effacer() { feuille('Effacer toute la progression ?', [h('p', {}, 'Étapes, points, lectures, notes et versets gardés seront supprimés de ce téléphone. On ne peut pas revenir en arrière.' + (suivi ? ' La copie en ligne reste : notez votre code ' + beauCode(suivi.code) + ' pour la retrouver, ou supprimez-la d’abord dans « Ma progression partout ».' : ''))], [B('Tout effacer', function () { suivi = null; gardeSuivi(); S = copie(NEUF); P = null; oublie(); poses = {}; try { localStorage.removeItem(CLES + '-poses'); } catch (e) {} garde(); apparence(); ferme(); location.hash = '#/'; rend(); }), B('Annuler', ferme, 'second')]); }
 /* Le logo a des parties blanches : il garde un fond noir, même sur l'écran clair. */
 function signature() { return h('div', { cl: 'signature' }, h('img', { src: 'icones/wm.png', alt: '', width: 90, height: 59 }), h('p', {}, 'Développé par ', h('b', {}, 'W&M Enterprise'))); }
+/* À l'ouverture, la signature s'affiche un instant. Elle ne bloque aucun geste. */
+function ouverture() {
+  if (location.hash.length > 2) return;
+  var e = h('div', { cl: 'ouverture', 'aria-hidden': 'true' }, flamme(), h('p', { cl: 'nom' }, 'Quiz biblique'), signature());
+  document.body.append(e); setTimeout(function () { e.classList.add('part'); }, 1500); setTimeout(function () { e.remove(); }, 2000);
+}
 function ecranAPropos() {
   return [retour('#/reglages', 'À propos'), h('div', { cl: 'pile', style: 'gap:22px' },
     h('section', { cl: 'pile', style: 'gap:8px' }, h('h2', {}, 'Le contenu'), h('p', {}, Object.keys(D.q).length + ' questions à quatre choix, toute la Bible (66 livres, 1 189 chapitres, 31 102 versets), ' + Object.keys(D.i).length + ' devinettes à indices et ' + D.v.length + ' versets à connaître. Chaque réponse donne sa référence, pour vérifier dans la Bible.')),
@@ -444,7 +450,7 @@ function rend(garder) {
   else {
     clearInterval(minuteur); clearTimeout(minuteur); arrete();
     var f = ROUTES[r] || ecranSentier, n = dues().length;
-    vue = [h('main', { cl: 'page' }, f(p)), h('nav', { 'aria-label': 'Menu principal' }, ONGLETS.map(function (o) { return h('a', { href: '#/' + o[0], 'aria-current': (ROUTES[o[0]] === f) ? 'page' : null }, ic(o[2]), h('span', {}, o[1]), o[0] === 'jouer' && n ? h('span', { cl: 'pt num', 'aria-label': n + ' à réviser' }, String(Math.min(n, 99))) : null); }))];
+    vue = [h('main', { cl: 'page' }, f(p), ONGLETS.some(function (o) { return ROUTES[o[0]] === f; }) ? signature() : null), h('nav', { 'aria-label': 'Menu principal' }, ONGLETS.map(function (o) { return h('a', { href: '#/' + o[0], 'aria-current': (ROUTES[o[0]] === f) ? 'page' : null }, ic(o[2]), h('span', {}, o[1]), o[0] === 'jouer' && n ? h('span', { cl: 'pt num', 'aria-label': n + ' à réviser' }, String(Math.min(n, 99))) : null); }))];
   }
   app.replaceChildren.apply(app, vue);
   scrollTo(0, garder === true ? y : 0);
@@ -470,7 +476,7 @@ function ecris(ou, nom, b64) { return PL.Filesystem.writeFile({ path: nom, data:
 var dernier = jour(); document.addEventListener('visibilitychange', function () { if (!document.hidden && jour() !== dernier) { dernier = jour(); if (location.hash !== '#/partie' && !ici()) rend(true); } });
 matchMedia('(prefers-color-scheme:light)').addEventListener('change', apparence);
 addEventListener('online', function () { envoie(); nouveautes(); });
-applique(); apparence(); rend(); setTimeout(function () { nouveautes(); }, 1500);
+applique(); apparence(); rend(); ouverture(); setTimeout(function () { nouveautes(); }, 1500);
 /* Hors d'une partie ou d'une saisie, une nouvelle version peut s'installer seule. */
 function libre() { return !voile && !salle && !/^#\/(partie|mot|salle|groupe|alavoix|lecteurs|admin|pasteur|rendezvous|recueil|carte)/.test(location.hash); }
 /* Android : la version suivante est téléchargée et vérifiée par Maj.java, puis lancée à l'accueil ou au prochain démarrage. */

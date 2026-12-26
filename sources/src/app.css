@@ -194,3 +194,8 @@ a.b{text-decoration:none}
 .signature{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px;font-size:.9375rem;color:var(--doux)}
 .signature img{flex:none;display:block;box-sizing:content-box;padding:8px;border-radius:12px;background:#000}
 .signature b{display:block;color:var(--texte)}
+.ouverture{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--fond);pointer-events:none;transition:opacity .4s}
+.ouverture.part{opacity:0}
+.ouverture svg{width:88px;height:auto}
+.ouverture .nom{margin-top:14px;font:700 2.5rem/1 var(--titre)}
+.ouverture .signature{position:absolute;bottom:calc(36px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));left:0;right:0;margin:0}
