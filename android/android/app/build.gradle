@@ -13,8 +13,8 @@ android {
     defaultConfig {
         applicationId "io.github.mardodev.quizbiblique"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 5
-        versionName "2.3.0"
+        versionCode 6
+        versionName "2.4.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -22,6 +22,7 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    buildFeatures { buildConfig = true }
     // La clé d'envoi n'est jamais dans le projet : elle est lue dans un fichier à part.
     def cle = file(System.getenv('QUIZ_CLE') ?: 'absent')
     signingConfigs {
