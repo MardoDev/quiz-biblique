@@ -22,6 +22,11 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      # Le premier démarrage d'un iPhone simulé est long : il se fait pendant la compilation.
+      - name: Allumer l'iPhone simulé
+        run: |
+          mkdir -p essai/sortie; xcrun simctl list devices available > essai/sortie/appareils.txt
+          nohup bash essai/allume.sh > essai/sortie/allumage.txt 2>&1 &
       - name: Préparer le contenu
         run: bash prepare.sh
       - name: Compiler pour un vrai iPhone, sans signature
@@ -35,9 +40,16 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/simule CODE_SIGNING_ALLOWED=NO build | tail -25
       - name: Parcourir l'application
         timeout-minutes: 14
-        run: bash essai/parcours.sh
+        run: bash essai/parcours.sh 2>&1 | tee essai/sortie/journal.txt; exit ${PIPESTATUS[0]}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: iphone
           path: ios/essai/sortie
+      # Un simulateur encore ouvert empêche la machine de rendre la main.
+      - name: Éteindre
+        if: always()
+        timeout-minutes: 2
+        run: |
+          perl -e 'alarm 60; exec @ARGV' xcrun simctl shutdown all || true
+          killall -9 Simulator com.apple.CoreSimulator.CoreSimulatorService 2>/dev/null || true

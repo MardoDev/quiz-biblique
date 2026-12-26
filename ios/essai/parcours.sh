@@ -7,7 +7,7 @@ cd "$(dirname "$0")"; mkdir -p sortie; ID=io.github.mardodev.quizbiblique; APP=$
 parcours() {
   local nom=$1 modele=$2 uid dossier dernier='' n
   uid=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) for x in d[k] if x['name']==sys.argv[1]][-1])" "$modele") || return 1
-  date; lim 60 xcrun simctl boot "$uid"; lim 300 xcrun simctl bootstatus "$uid" -b | tail -2; date; lim 120 xcrun simctl install "$uid" "$APP" && lim 120 xcrun simctl launch "$uid" $ID || return 1; date
+  date; lim 60 xcrun simctl boot "$uid" 2>/dev/null; lim 240 xcrun simctl bootstatus "$uid" -b | tail -2; date; lim 120 xcrun simctl install "$uid" "$APP" && lim 120 xcrun simctl launch "$uid" $ID || return 1; date
   dossier=$(lim 30 xcrun simctl get_app_container "$uid" $ID data)/Documents
   for _ in $(seq 150); do
     n=$(cat "$dossier/photo.txt" 2>/dev/null || true)
