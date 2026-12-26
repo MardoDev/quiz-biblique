@@ -1,4 +1,5 @@
-# Compile l'application iPhone et la fait tourner sur un iPhone simulé. Aucun compte Apple n'est nécessaire.
+# Compile l'application iPhone (Xcode 27), puis la fait tourner sur un iPhone et un iPad simulés. Aucun compte Apple n'est nécessaire.
+# L'essai se fait sur une autre machine : les simulateurs d'iOS 27 n'arrivent pas à démarrer sur celle qui compile.
 name: iPhone, essai
 on:
   workflow_dispatch:
@@ -11,9 +12,9 @@ concurrency:
   group: ios-essai-${{ github.sha }}
   cancel-in-progress: true
 jobs:
-  essai:
+  compile:
     runs-on: xcode-27
-    timeout-minutes: 40
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: ios
@@ -22,11 +23,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      # Le premier démarrage d'un iPhone simulé est long : il se fait pendant la compilation.
-      - name: Allumer l'iPhone simulé
-        run: |
-          mkdir -p essai/sortie; xcrun simctl list devices available > essai/sortie/appareils.txt
-          nohup bash essai/allume.sh > essai/sortie/allumage.txt 2>&1 &
       - name: Préparer le contenu
         run: bash prepare.sh
       - name: Compiler pour un vrai iPhone, sans signature
@@ -38,9 +34,32 @@ jobs:
           sed 's#</body>#<script src="essai.js" defer></script></body>#' www/index.html > /tmp/i.html && cp /tmp/i.html www/index.html && cp essai/essai.js www/
           npx cap copy ios
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/simule CODE_SIGNING_ALLOWED=NO build | tail -25
+          tar -C /tmp/simule/Build/Products/Debug-iphonesimulator -czf /tmp/app.tgz App.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: /tmp/app.tgz
+          retention-days: 3
+  essai:
+    needs: compile
+    runs-on: macos-26
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: app
+          path: /tmp/recu
       - name: Parcourir l'application
-        timeout-minutes: 14
-        run: bash essai/parcours.sh 2>&1 | tee essai/sortie/journal.txt; exit ${PIPESTATUS[0]}
+        timeout-minutes: 18
+        run: |
+          mkdir -p essai/sortie /tmp/simule/Build/Products/Debug-iphonesimulator
+          tar -C /tmp/simule/Build/Products/Debug-iphonesimulator -xzf /tmp/recu/app.tgz
+          xcrun simctl list devices available | grep -i "^--\|iphone 1\|ipad mini" | tee essai/sortie/appareils.txt
+          bash essai/parcours.sh 2>&1 | tee essai/sortie/journal.txt; exit ${PIPESTATUS[0]}
       - name: Montrer les photos dans le journal
         if: always()
         run: |
