@@ -375,7 +375,10 @@ function signature() { return h('div', { cl: 'signature' }, h('img', { src: 'ico
 function ouverture() {
   if (location.hash.length > 2) return;
   var e = h('div', { cl: 'ouverture', 'aria-hidden': 'true' }, flamme(), h('p', { cl: 'nom' }, 'Quiz biblique'), signature());
-  document.body.append(e); setTimeout(function () { e.classList.add('part'); }, 1500); setTimeout(function () { e.remove(); }, 2000);
+  document.body.append(e);
+  // Le temps compte à partir de l'arrivée du logo, qui peut tarder sur un petit téléphone.
+  var img = e.querySelector('img'), vu = false, part = function () { if (vu) return; vu = true; setTimeout(function () { e.classList.add('part'); }, 1500); setTimeout(function () { e.remove(); }, 2000); };
+  if (img.complete) part(); else { img.onload = img.onerror = part; setTimeout(part, 1200); }
 }
 function ecranAPropos() {
   return [retour('#/reglages', 'À propos'), h('div', { cl: 'pile', style: 'gap:22px' },
