@@ -43,7 +43,7 @@ jobs:
   essai:
     needs: compile
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 36
     defaults:
       run:
         working-directory: ios
@@ -54,7 +54,7 @@ jobs:
           name: app
           path: /tmp/recu
       - name: Parcourir l'application
-        timeout-minutes: 18
+        timeout-minutes: 27
         run: |
           mkdir -p essai/sortie /tmp/simule/Build/Products/Debug-iphonesimulator
           tar -C /tmp/simule/Build/Products/Debug-iphonesimulator -xzf /tmp/recu/app.tgz

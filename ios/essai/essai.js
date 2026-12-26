@@ -20,10 +20,10 @@
     await va('#/bible/43/3'); await D(1200); R.versets = document.querySelectorAll('main [id], main p').length; large('bible'); await photo('4-bible');
     await va('#/musique'); await D(600); var f = document.querySelector('main input[type=file]'), b = await (await fetch('musique/veillee.mp3')).blob(), t = new DataTransfer(); t.items.add(new File([b], 'Mon_instrumental.mp3', { type: 'audio/mpeg' })); f.files = t.files; f.dispatchEvent(new Event('change')); await D(3500);
     await note('ajoute', { liste: document.querySelectorAll('.airL').length, message: (document.querySelector('.voile') || {}).innerText || '', son: airJoue() }); large('musique'); await photo('5-musique');
-    await va('#/carte/43.3.16'); await D(2500); await clic('Enregistrer'); await D(1200); R.carte = document.body.innerText.slice(-160); large('carte'); await photo('6-carte');
+    await va('#/v/43.3.16'); await D(1000); await clic('Faire ma carte'); await D(2500); await clic('Enregistrer'); await D(2500); R.carte = document.body.innerText.slice(-160); large('carte'); await photo('6-carte');
     try { var q = await F.readdir({ path: 'Quiz biblique', directory: 'DOCUMENTS' }); R.images = q.files.map(function (x) { return [x.name, x.size]; }); } catch (e) { R.images = 'erreur ' + e.message; }
     try { var s = await fetch('https://script.google.com/macros/s/AKfycbyLZuM5TCplbz47sKNplRrJ8XrqL1wuAk8aFw41jtM0IASRLiMXtDJBZb9sahY4wbrpeQ/exec?api=partages'); R.serveur = await s.json(); } catch (e) { R.serveur = 'erreur ' + e.message; }
     await va('#/groupe'); large('groupe'); await photo('7-groupe'); await va('#/reglages'); large('reglages'); R.apk = /APK/.test(document.body.innerText); R.installer = /Installer l/.test(document.body.innerText); await photo('8-reglages');
-    await va('#/rendezvous'); await photo('9-rendezvous'); await note('fin', true);
+    await va('#/rendezvous'); await photo('9-rendezvous'); R.signature = !!document.querySelector('.signature img') || (await va('#/reglages'), !!document.querySelector('.signature img').naturalWidth); await note('fin', true);
   }).catch(function (e) { R.e.push('arrêt ' + e.message); note('fin', false); });
 })();
