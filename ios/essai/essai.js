@@ -7,7 +7,7 @@
   /* Chaque étape reste affichée le temps d'une photo prise par la machine. */
   function photo(n) { return F.writeFile({ path: 'photo.txt', data: n, directory: 'DOCUMENTS', encoding: 'utf8' }).then(function () { return D(5000); }); }
   addEventListener('error', function (e) { R.e.push('JS ' + e.message); });
-  if (!sessionStorage.getItem('pret')) { sessionStorage.setItem('pret', '1'); localStorage.setItem('quiz-biblique', JSON.stringify({ v: 1, cat: 'J', inst: { d: 99999, vu: 1, ok: 0 }, regl: { son: true, vib: true } })); location.reload(); return; }
+  if (!sessionStorage.getItem('pret')) { sessionStorage.setItem('pret', '1'); localStorage.setItem('quiz-biblique', JSON.stringify({ v: 1, cat: 'J', inst: { d: 99999, vu: 1, ok: 0 }, regl: { son: true, vib: true, commun: false } })); location.reload(); return; }
   var L; var A = window.Audio; window.Audio = function () { var a = new A(); L = a.preload && L || a; (window.__a = window.__a || []).push(a); return a; };
   function airJoue() { var a = (window.__a || []).find(function (x) { return x.id === 'musique'; }); return a ? { joue: !a.paused, temps: a.currentTime, duree: a.duration } : null; }
   D(2500).then(async function () {
