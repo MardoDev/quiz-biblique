@@ -1,6 +1,6 @@
 # Quiz biblique
 
-Application installable, en français, pour découvrir la Bible en jouant : sentier de questions, jeux, lecture des 66 livres, entraînements selon les lacunes, rendez-vous du jour , cartes de versets à partager, jeu en groupe et prières de pasteurs.
+Application installable, en français, pour découvrir la Bible en jouant : sentier de questions, jeux, lecture des 66 livres, entraînements selon les lacunes, rendez-vous du jour, cartes de versets à partager, jeu en groupe et prières de pasteurs.
 
 Adresse : https://mardodev.github.io/quiz-biblique/
 
