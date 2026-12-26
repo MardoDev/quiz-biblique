@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ios-essai
+  group: ios-essai-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   essai:
