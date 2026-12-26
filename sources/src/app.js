@@ -375,7 +375,7 @@ function ecranAPropos() {
     h('section', { cl: 'pile', style: 'gap:8px' }, h('h2', {}, 'Les sources'), h('p', {}, 'Texte biblique : Louis Segond 1910, domaine public, complété et comparé avec la copie du projet bible-data (github.com/midvash/bible-data). Les numéros de versets peuvent varier d’une édition à l’autre, surtout dans les Psaumes.'), h('p', {}, 'Questions rédigées avec l’aide d’une intelligence artificielle, puis reliées à leur passage biblique. Les exercices tirés du texte (mot manquant, suite du verset, mot changé) sont fabriqués automatiquement : un choix peut parfois sembler possible alors que seul le texte de Segond compte. Une erreur reste possible : la Bible fait foi.')),
     h('section', { cl: 'pile', style: 'gap:8px' }, h('h2', {}, 'Les choix faits'), h('p', {}, typo('Le canon suivi est celui de la Bible Segond protestante, en 66 livres. Les versets « connus » relèvent d’un choix : beaucoup sont des paroles d’encouragement, et ils ne résument pas toute la Bible. Les plans et les pistes de prière sont des propositions générales, qui ne remplacent ni une Église ni un accompagnement.')), h('p', {}, 'Un point faible est un domaine où vous avez moins de 70 % de bonnes réponses sur vos 4 à 12 dernières. C’est une indication, pas une mesure de la foi.')),
     h('section', { cl: 'pile', style: 'gap:8px' }, h('h2', {}, 'Vie privée'), h('p', {}, 'Pas de compte, pas de publicité, pas de mesure d’audience. Votre prénom, vos notes et vos résultats restent sur votre téléphone. Si vous activez « Ma progression partout », une copie chiffrée est gardée chez Google ; sans votre code, personne ne peut la lire. Dans une partie en groupe, le prénom choisi et les réponses passent par un serveur chez Google, le temps de la partie, et sont visibles du modérateur. Quand vous partagez une carte, la référence du verset, sans votre nom, est envoyée à un compteur commun hébergé chez Google ; vous pouvez l’arrêter dans les réglages.'), h('a', { cl: 'lien2', href: 'confidentialite.html' }, 'Lire la politique de confidentialité')),
-    h('p', { cl: 'doux petit' }, 'Version ' + VERSION + '. Polices Barlow, licence SIL OFL. Musiques « Au matin », « Sur le sentier » et « Veillée » composées et fabriquées par ordinateur pour cette application.'))];
+    h('p', { cl: 'doux petit' }, 'Version ' + VERSION + (NATIF && PL.Maj ? ', mise à jour automatique' : '') + '. Polices Barlow, licence SIL OFL. Musiques « Au matin », « Sur le sentier » et « Veillée » composées et fabriquées par ordinateur pour cette application.'))];
 }
 var choixCat = '';
 function ecranAccueil() {
@@ -469,11 +469,25 @@ var dernier = jour(); document.addEventListener('visibilitychange', function () 
 matchMedia('(prefers-color-scheme:light)').addEventListener('change', apparence);
 addEventListener('online', function () { envoie(); nouveautes(); });
 applique(); apparence(); rend(); setTimeout(function () { nouveautes(); }, 1500);
+/* Hors d'une partie ou d'une saisie, une nouvelle version peut s'installer seule. */
+function libre() { return !voile && !salle && !/^#\/(partie|mot|salle|groupe|alavoix|lecteurs|admin|pasteur|rendezvous|recueil|carte)/.test(location.hash); }
+/* Android : la version suivante est téléchargée et vérifiée par Maj.java, puis lancée à l'accueil ou au prochain démarrage. */
+if (NATIF && PL.Maj) {
+  var vuMaj = 0, majPrete = false, lanceMaj = function () { if (majPrete && libre() && !location.hash.replace(/^#\/?/, '')) { majPrete = false; PL.Maj.applique(); } };
+  var chercheMaj = function () {
+    if (majPrete) { lanceMaj(); return; }
+    if (Date.now() - vuMaj < 6e5) return;
+    vuMaj = Date.now(); PL.Maj.cherche().then(function (r) { if (r.etat === 'prete') { majPrete = true; lanceMaj(); } else if (r.etat === 'apk') toast('Une nouvelle version Android est à télécharger sur le site.'); }).catch(function () { vuMaj = 0; });
+  };
+  setTimeout(function () { if (app.firstElementChild) PL.Maj.demarree(); }, 1200);
+  setTimeout(chercheMaj, 5000); addEventListener('online', chercheMaj); addEventListener('hashchange', function () { setTimeout(lanceMaj, 300); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) chercheMaj(); });
+}
 if (!NATIF && 'serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.APERCU) {
   var ancien = navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').then(function (g) {
-    // Hors d'une partie ou d'une saisie, la nouvelle version s'installe seule ; sinon on la propose.
-    function pret(w) { if (!w || !ancien) return; if (!voile && !salle && !/^#\/(partie|mot|salle|groupe|alavoix|lecteurs|admin|pasteur|rendezvous|recueil|carte)/.test(location.hash)) { w.postMessage('maintenant'); return; } toast('Une nouvelle version est prête.', 'Actualiser', function () { w.postMessage('maintenant'); }); }
+    // La nouvelle version s'installe seule si rien n'est en cours ; sinon on la propose.
+    function pret(w) { if (!w || !ancien) return; if (libre()) { w.postMessage('maintenant'); return; } toast('Une nouvelle version est prête.', 'Actualiser', function () { w.postMessage('maintenant'); }); }
     if (g.waiting) pret(g.waiting);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { if (g.waiting) pret(g.waiting); else g.update().catch(function () {}); } });
     g.addEventListener('updatefound', function () { var w = g.installing; w.addEventListener('statechange', function () { if (w.state === 'installed') pret(w); }); });
