@@ -62,7 +62,7 @@ function dujour() { return S.jours[jour()] || 0; }
 function dues() { var a = auj(); return Object.keys(S.revue).filter(function (id) { return S.revue[id][1] <= a && (/^[TSFBM]\d+\.\d+\.\d+$/.test(id) || exercice(id)); }); }
 function note(id, juste) {
   // Les exercices tirés du texte sont comptés ensemble, pour ne pas remplir la mémoire.
-  var g = /^[TSFBMLA]/.test(id), c = g ? 'BIBLE' : id, s = S.q[c] = S.q[c] || [0, 0], r = S.revue[id]; s[juste ? 0 : 1]++;
+  var g = /^(?:[TSBMLA]|F\d)/.test(id), c = g ? 'BIBLE' : id, s = S.q[c] = S.q[c] || [0, 0], r = S.revue[id]; s[juste ? 0 : 1]++;
   if (/^[LA]/.test(id)) { S.jours[jour()] = dujour() + 1; return; }
   if (!juste) S.revue[id] = [0, auj()];
   else if (r && r[1] <= auj()) { if (r[0] >= INTERVALLES.length) delete S.revue[id]; else S.revue[id] = [r[0] + 1, auj() + INTERVALLES[r[0]]]; }
@@ -87,7 +87,7 @@ function nouveauxBadges() { return BADGES.filter(function (b) { if (!S.badges[b[
 
 /* ---------- Exercices ---------- */
 function exercice(id) {
-  var q, n, v; if (/^[TSFBMLA]/.test(id)) return genere(id);
+  var q, n, v; if (/^(?:[TSBMLA]|F\d)/.test(id)) return genere(id);
   if ((q = D.q[id])) return { id: id, k: 'qcm', t: q[2], q: q[3], a: q[4], x: q.slice(5, 8), v: [q[9] || q[8], q[10] || ''], cle: q[11] };
   if ((q = D.i[id])) return { id: id, k: 'ind', t: 'Devinette', q: 'Qui suis-je ?', a: q[1], x: q.slice(2, 5), ind: q.slice(5, 9), v: [q[9], ''] };
   n = +id.slice(1); v = D.v[n]; if (!v) return null;
