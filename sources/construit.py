@@ -7,7 +7,7 @@ for a,b in [('barlow/files/barlow-latin-400-normal','b400'),('barlow/files/barlo
 shutil.copy(F+'barlow/LICENSE',d+'/polices/LICENCE.txt')
 R=lambda f:open('src/'+f).read()
 def mini(s): return subprocess.run(['../nm/node_modules/.bin/terser','-c','-m'],input=s,capture_output=True,text=True,check=True).stdout
-js=mini(R('app.js').replace('/*__MODULES__*/',R('bible.js')+R('cartes.js')+R('coach.js')+R('regles.js')+R('groupe.js')+R('admin.js')+R('priere.js')+R('musique.js')).replace('__APK__',os.environ.get('APK','5'))); css=re.sub(r'\s*\n\s*','',re.sub(r'/\*.*?\*/','',R('app.css'))); don='window.DONNEES='+R('donnees.json'); html=R('index.html')
+js=mini(R('app.js').replace('/*__MODULES__*/',R('bible.js')+R('cartes.js')+R('coach.js')+R('regles.js')+R('groupe.js')+R('admin.js')+R('priere.js')+R('musique.js')+R('suivi.js')).replace('__APK__',os.environ.get('APK','5'))); css=re.sub(r'\s*\n\s*','',re.sub(r'/\*.*?\*/','',R('app.css'))); don='window.DONNEES='+R('donnees.json'); html=R('index.html')
 v='2.0.'+hashlib.sha1((js+css+don+html+R('sw.js')+R('manifest.webmanifest')).encode()).hexdigest()[:6]; js=js.replace('__VERSION__',v)
 W=lambda f,s:open(f'{d}/{f}','w').write(s)
 W('app.js',js);W('app.css',css);W('donnees.js',don);W('index.html',html);W('manifest.webmanifest',R('manifest.webmanifest'));W('confidentialite.html',R('confidentialite.html'))
