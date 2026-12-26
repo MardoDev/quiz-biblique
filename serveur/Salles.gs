@@ -1,6 +1,6 @@
 /**
  * Salles.gs : serveur de l'application (à ajouter aux fichiers existants, sans rien remplacer).
- *   1. le jeu en groupe ; 2. le contenu ajouté par l'administrateur ; 3. les prières des pasteurs.
+ *   1. le jeu en groupe ; 2. le contenu ajouté par l'administrateur ; 3. les prières des pasteurs ; 4. la progression chiffrée.
  *
  * JEU EN GROUPE
  * Le téléphone du modérateur dirige la partie : il choisit les questions et applique les règles.
@@ -22,6 +22,7 @@ function salle_(o) {
   if (o.a === 'admin') return admin_(c, o);
   if (o.a === 'pasteur') return pasteur_(c, o);
   if (o.a === 'prie') return prie_(c, o);
+  if (o.a === 'progres') return progres_(c, o);
   if (o.a === 'creer') return salleVerrou_(function () { return salleCree_(c, o); });
   if (!/^\d{4}$/.test(code)) return { err: 'Le code a 4 chiffres.' };
   if (o.a === 'entrer') return salleVerrou_(function () { return salleEntre_(c, code, o); });
@@ -354,5 +355,58 @@ function prie_(c, o) {
     // Une limite par minute évite qu'un script gonfle le compteur.
     if (x && recent < 120) { c.put('C|prieMin', String(recent + 1), 60); x.n++; tableFeuille_(F_PRIERES, ENTETE_PR).getRange(x.rang + 2, 13).setValue(String(x.n)); }
     return totaux(L);
+  });
+}
+
+/* ==================================================================================================
+ * 4. LA PROGRESSION QUI SUIT LA PERSONNE
+ * Le téléphone chiffre la progression avec un code personnel que ce serveur ne reçoit jamais.
+ * Ici, on ne garde que du texte illisible, rangé sous un numéro. Onglet « Progressions ».
+ */
+var F_PROG = 'Progressions', ENTETE_PG = ['Numéro', 'Version', 'Dernière utilisation', 'Texte chiffré 1', 'Texte chiffré 2', 'Texte chiffré 3', 'Texte chiffré 4'];
+var PROG = { BLOC: 45000, MAX: 180000, LIGNES: 8000, OUBLI: 730, CREATIONS: 120, ECRITURES: 12 };
+
+function progLignes_() { var f = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(F_PROG), n = f ? f.getLastRow() - 1 : 0; return n > 0 ? f.getRange(2, 1, n, 3).getValues() : []; }
+function progRang_(L, id) { for (var i = 0; i < L.length; i++) if (String(L[i][0]) === id) return i; return -1; }
+function progTexte_(rang) { return tableFeuille_(F_PROG, ENTETE_PG).getRange(rang + 2, 4, 1, 4).getValues()[0].join(''); }
+
+function progres_(c, o) {
+  var id = String(o.id || ''), v = Number(o.v) || 0, cle = 'G|' + id, memo;
+  if (!/^[0-9a-f]{64}$/.test(id)) return { err: 'Demande non reconnue.' };
+  if (o.quoi === 'lire') {
+    memo = c.get(cle); if (v && memo === String(v)) return { v: v };
+    var L = progLignes_(), r = progRang_(L, id); if (r < 0) return { absent: true };
+    memo = Number(L[r][1]); c.put(cle, String(memo), 21600);
+    if (v === memo) return { v: v };
+    // Relu sous verrou : le texte et sa version doivent aller ensemble.
+    return salleVerrou_(function () { var K = progLignes_(), q = progRang_(K, id); return q < 0 ? { absent: true } : { v: Number(K[q][1]), d: progTexte_(q) }; });
+  }
+  if (o.quoi === 'efface') return salleVerrou_(function () {
+    var L = progLignes_(), r = progRang_(L, id);
+    if (r >= 0) { tableFeuille_(F_PROG, ENTETE_PG).getRange(r + 2, 1, 1, 7).setValues([['', '', '', '', '', '', '']]); SpreadsheetApp.flush(); }
+    c.remove(cle); return { ok: true };
+  });
+  if (o.quoi !== 'ecrire') return { err: 'Demande non reconnue.' };
+  var d = String(o.d || '');
+  if (d.length > PROG.MAX) return { err: 'Cette progression est trop grande pour être enregistrée en ligne.' };
+  if (!/^[A-Za-z0-9+\/]{40,}={0,2}$/.test(d)) return { err: 'Demande non reconnue.' };
+  var n = Number(c.get('GN|' + id) || 0); if (n >= PROG.ECRITURES) return { err: 'Trop d’enregistrements à la fois. Nouvel essai bientôt.' };
+  c.put('GN|' + id, String(n + 1), 60);
+  return salleVerrou_(function () {
+    var L = progLignes_(), r = progRang_(L, id), jours = Math.floor(Date.now() / 864e5), neuf = r < 0, i, m, f;
+    if (neuf && v) return { absent: true };
+    if (!neuf && Number(L[r][1]) !== v) return { conflit: true, v: Number(L[r][1]), d: progTexte_(r) };
+    f = tableFeuille_(F_PROG, ENTETE_PG);
+    if (neuf) {
+      m = Number(c.get('GC') || 0); if (m >= PROG.CREATIONS) return { err: 'Beaucoup de demandes en ce moment. Réessayez dans dix minutes.' };
+      c.put('GC', String(m + 1), 600);
+      // Une place libre, ou celle d'une progression oubliée depuis deux ans.
+      for (i = 0; i < L.length && r < 0; i++) if (!L[i][0] || jours - Number(L[i][2]) > PROG.OUBLI) r = i;
+      if (r < 0) { if (L.length >= PROG.LIGNES) return { err: 'Il n’y a plus de place pour de nouvelles progressions.' }; r = L.length; }
+    }
+    var t = [0, 1, 2, 3].map(function (k) { return d.slice(k * PROG.BLOC, (k + 1) * PROG.BLOC); });
+    // Le format texte évite que Google Sheets prenne un contenu commençant par « + » pour une formule.
+    f.getRange(r + 2, 1, 1, 7).setNumberFormat('@').setValues([[id, String(v + 1), String(jours)].concat(t)]); SpreadsheetApp.flush();
+    c.put(cle, String(v + 1), 21600); return { v: v + 1 };
   });
 }
