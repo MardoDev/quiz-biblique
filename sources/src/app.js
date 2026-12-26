@@ -272,6 +272,14 @@ function partage(t, lien) {
   else toast('Le partage n’est pas disponible ici.');
 }
 
+/* Partager l'application elle-même : le lien, ou le code QR à montrer à quelqu'un près de soi. */
+function codeQR() { return h('div', { cl: 'qr', role: 'img', 'aria-label': 'Code QR vers le site', html: '<svg viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h33v33H0z"/><path fill="#000" d="' + QR + '"/></svg>' }); }
+function partageAppli() {
+  feuille('Partager l’application', [h('p', {}, 'Faites viser ce code avec l’appareil photo d’un autre téléphone, ou envoyez le lien.'), codeQR(), h('p', { cl: 'doux', style: 'text-align:center;overflow-wrap:anywhere' }, SITE.replace('https://', '').replace(/\/$/, ''))], [
+    B([ic('partage'), 'Envoyer le lien'], function () { partage('Découvrez la Bible en jouant avec Quiz biblique : questions, lecture des 66 livres et prières. Gratuit, sans publicité, même sans Internet.', SITE); }),
+    navigator.clipboard ? B('Copier le lien', function () { navigator.clipboard.writeText(SITE).then(function () { ferme(); toast('Lien copié.'); }, function () { toast(SITE); }); }, 'second') : null, B('Fermer', ferme, 'nu')]);
+}
+
 /* ---------- Écrans ---------- */
 var allume = -1;
 function tete() { var n = serie(), d = dujour(); return h('div', { cl: 'tete' }, h('div', { cl: 'serie num' + (d ? '' : ' froid'), role: 'img', 'aria-label': 'Série de ' + pl(n, 'jour') }, flamme(), String(n)), h('div', { cl: 'but' }, h('span', { cl: 'num' }, h('b', { style: 'font-weight:600' }, d >= S.but ? 'Objectif du jour atteint' : 'Objectif du jour'), Math.min(d, S.but) + '/' + S.but), jauge(d / S.but, 'Objectif du jour')), boutonM(), h('a', { cl: 'rond', href: '#/reglages', 'aria-label': 'Réglages' }, ic('roue'))); }
@@ -314,7 +322,7 @@ function ecranJouer() {
       g('mots', 'Le mot manquant', 'Dans toute la Bible', JEUX.manque), g('balance', 'Exact ou changé ?', 'Repérez le mot qui a été remplacé', JEUX.vrai), g('suite', 'La suite du verset', 'Quel verset vient juste après ?', JEUX.suite),
       g('livre', 'Quel livre ?', 'Un verset, quatre livres possibles', JEUX.livre), g('pile', 'Livres dans l’ordre', 'Rangez les livres de la Bible', JEUX.livres), g('refaire', 'Remettre en ordre', 'Un verset connu, en morceaux', JEUX.ordre), g('loupe', 'Où est-ce écrit ?', 'Retrouvez la référence', JEUX.ref)),
     h('h2', { cl: 'titre2' }, 'Par thème'), h('div', { cl: 'themes' }, Object.keys(THEMES).map(function (t) { return h('button', { type: 'button', clic: function () { theme(t); } }, typo(THEMES[t]), h('small', {}, pl(questions(function (q) { return q[2] === t; }).length, 'question'))); })),
-    h('h2', { cl: 'titre2' }, 'À plusieurs'), h('div', { cl: 'jeux' }, jeu('groupe', 'Jeu en groupe', 'Créez une partie ou rejoignez-en une avec un code et un mot de passe. Internet nécessaire.', '#/groupe', salle ? salle.code : ''))];
+    h('h2', { cl: 'titre2' }, 'À plusieurs'), h('div', { cl: 'jeux' }, jeu('groupe', 'Jeu en groupe', 'Créez une partie ou rejoignez-en une avec un code et un mot de passe. Internet nécessaire.', '#/groupe', salle ? salle.code : ''), jeu('partage', 'Partager l’application', 'Envoyez le lien à vos proches, ou montrez le code QR.', partageAppli))];
 }
 var cherche = '', favSeuls = false;
 function ecranVersets() {
@@ -347,7 +355,7 @@ function retour(o, t) { return h('div', { cl: 'retour' }, h('a', { cl: 'rond', h
 function ecranReglages() {
   var nom = h('input', { cl: 'champ', id: 'nom', value: S.nom, maxlength: 24, autocomplete: 'given-name', oninput: function () { S.nom = nom.value.trim(); garde(); } }), fichier = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: function () { var f = fichier.files[0]; if (!f) return; f.text().then(function (t) { var o = JSON.parse(t); if (!o || o.v !== 1 || !D.p[o.cat]) throw 0; S = fusion(o); P = null; garde(); apparence(); rend(); toast('Progression retrouvée.'); }).catch(function () { toast('Ce fichier n’est pas une sauvegarde du quiz.'); }); } });
   return [retour('#/', 'Réglages'), h('div', { cl: 'pile', style: 'gap:24px' },
-    installable() ? B([ic('installer'), 'Installer l’application'], installe) : null, apkPossible() ? B([ic('installer'), 'Télécharger l’APK Android'], proposeApk, 'second') : null,
+    installable() ? B([ic('installer'), 'Installer l’application'], installe) : null, apkPossible() ? B([ic('installer'), 'Télécharger l’APK Android'], proposeApk, 'second') : null, B([ic('partage'), 'Partager l’application'], partageAppli, 'second'),
     h('div', {}, h('label', { for: 'nom', style: 'display:block;font-weight:600;margin-bottom:8px' }, 'Prénom (facultatif)'), nom),
     seg('Questions', [['E', 'Enfants'], ['J', 'Jeunes et adultes']], S.cat, function (v) { if (v !== S.cat) { S.cat = v; P = null; S.cours = null; } }),
     h('div', { cl: 'pile', style: 'gap:8px' }, seg('Temps par question', [[0, 'Sans'], [20, '20 s'], [30, '30 s'], [45, '45 s'], [60, '60 s']], S.regl.duree, function (v) { S.regl.duree = v; }), h('p', { cl: 'doux petit' }, 'Une question expirée fait perdre ' + PERTE + ' points. Les jeux plus longs à lire laissent plus de temps.')),
@@ -408,7 +416,7 @@ function installe() {
   if (invite) { var i = invite; invite = null; ferme(); i.prompt(); return; }
   var copier = B('Copier l’adresse', function () { if (navigator.clipboard) navigator.clipboard.writeText(adresse()).then(function () { ferme(); toast('Adresse copiée.'); }, function () { toast(adresse()); }); else toast(adresse()); }, 'second');
   if (mobile() && integre()) { feuille('Ouvrez d’abord le site dans ' + (ios() ? 'Safari' : 'Chrome'), [h('p', {}, 'Vous êtes dans le navigateur d’une autre application, qui ne permet pas d’installer.'), h('ol', {}, h('li', {}, 'Copiez l’adresse.'), h('li', {}, 'Ouvrez ' + (ios() ? 'Safari' : 'Chrome') + ' et collez-la.'), h('li', {}, typo('Touchez « Installer ».')))], [copier, B('Fermer', ferme, 'nu')]); return; }
-  if (!mobile()) { feuille('Sur votre téléphone', [h('div', { cl: 'qr', role: 'img', 'aria-label': 'Code QR vers le site', html: '<svg viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h33v33H0z"/><path fill="#000" d="' + QR + '"/></svg>' }), h('p', {}, 'Visez ce code avec l’appareil photo du téléphone, puis touchez « Installer » sur le site.')], [copier, B('Fichier APK pour Android', proposeApk, 'second'), B('Fermer', ferme, 'nu')]); return; }
+  if (!mobile()) { feuille('Sur votre téléphone', [codeQR(), h('p', {}, 'Visez ce code avec l’appareil photo du téléphone, puis touchez « Installer » sur le site.')], [copier, B('Fichier APK pour Android', proposeApk, 'second'), B('Fermer', ferme, 'nu')]); return; }
   if (!ios()) { feuille('Installer sur Android', [h('ol', {}, h('li', {}, 'Ouvrez le menu du navigateur, souvent trois points en haut à droite.'), h('li', {}, typo('Choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».')), h('li', {}, 'Confirmez.'))], [B('Compris', ferme), B('Télécharger plutôt le fichier APK', proposeApk, 'second')]); return; }
   feuille('Installer sur iPhone ou iPad', [h('ol', {}, h('li', {}, 'Touchez le bouton Partager du navigateur.'), h('li', {}, typo('Choisissez « Sur l’écran d’accueil ».')), h('li', {}, typo('Touchez « Ajouter ».')))], [B('Compris', ferme)]);
 }
