@@ -447,8 +447,10 @@ applique(); apparence(); rend(); setTimeout(function () { nouveautes(); }, 1500)
 if (!NATIF && 'serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.APERCU) {
   var ancien = navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').then(function (g) {
-    function pret(w) { if (w && ancien) toast('Une nouvelle version est prête.', 'Actualiser', function () { w.postMessage('maintenant'); }); }
+    // Hors d'une partie ou d'une saisie, la nouvelle version s'installe seule ; sinon on la propose.
+    function pret(w) { if (!w || !ancien) return; if (!voile && !salle && !/^#\/(partie|mot|salle|groupe|alavoix|lecteurs|admin|pasteur|rendezvous|recueil|carte)/.test(location.hash)) { w.postMessage('maintenant'); return; } toast('Une nouvelle version est prête.', 'Actualiser', function () { w.postMessage('maintenant'); }); }
     if (g.waiting) pret(g.waiting);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { if (g.waiting) pret(g.waiting); else g.update().catch(function () {}); } });
     g.addEventListener('updatefound', function () { var w = g.installing; w.addEventListener('statechange', function () { if (w.state === 'installed') pret(w); }); });
   }).catch(function () {});
   navigator.serviceWorker.addEventListener('controllerchange', function () { if (ancien) location.reload(); ancien = true; });
