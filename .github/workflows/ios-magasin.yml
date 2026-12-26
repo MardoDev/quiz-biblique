@@ -1,0 +1,63 @@
+# Envoie l'application iPhone à App Store Connect (TestFlight), sans Mac. Se lance à la main seulement.
+# Il faut un compte Apple Developer et quatre secrets dans Settings > Secrets and variables > Actions :
+#   APPLE_EQUIPE (Team ID), ASC_CLE_ID (Key ID), ASC_EMETTEUR (Issuer ID), ASC_CLE (contenu du fichier .p8, rôle Admin).
+name: iPhone, envoi à Apple
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  envoi:
+    if: github.ref == 'refs/heads/main'
+    runs-on: xcode-27
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ios
+    env:
+      APPLE_EQUIPE: ${{ secrets.APPLE_EQUIPE }}
+      ASC_CLE_ID: ${{ secrets.ASC_CLE_ID }}
+      ASC_EMETTEUR: ${{ secrets.ASC_EMETTEUR }}
+    steps:
+      - name: Vérifier les secrets
+        working-directory: .
+        run: |
+          for x in APPLE_EQUIPE ASC_CLE_ID ASC_EMETTEUR; do [ -n "${!x}" ] || { echo "::error::Le secret $x manque."; exit 1; }; done
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Préparer le contenu
+        run: bash prepare.sh
+      - name: Déposer la clé
+        env:
+          ASC_CLE: ${{ secrets.ASC_CLE }}
+        run: |
+          [ -n "$ASC_CLE" ] || { echo "::error::Le secret ASC_CLE manque."; exit 1; }
+          umask 077; printf '%s\n' "$ASC_CLE" > "$RUNNER_TEMP/cle.p8"
+      - name: Construire et signer
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/quiz.xcarchive" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/cle.p8" -authenticationKeyID "$ASC_CLE_ID" -authenticationKeyIssuerID "$ASC_EMETTEUR" \
+            DEVELOPMENT_TEAM="$APPLE_EQUIPE" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" archive | tail -30
+      - name: Envoyer à App Store Connect
+        run: |
+          set -o pipefail
+          cat > "$RUNNER_TEMP/export.plist" <<P
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>destination</key><string>upload</string>
+          <key>signingStyle</key><string>automatic</string>
+          <key>teamID</key><string>$APPLE_EQUIPE</string>
+          </dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/quiz.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/sortie" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/cle.p8" -authenticationKeyID "$ASC_CLE_ID" -authenticationKeyIssuerID "$ASC_EMETTEUR" | tail -30
+      - name: Effacer la clé
+        if: always()
+        run: rm -f "$RUNNER_TEMP/cle.p8"

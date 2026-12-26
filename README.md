@@ -8,6 +8,7 @@ Adresse : https://mardodev.github.io/quiz-biblique/
 - `sources/` : le code lisible, la construction (`construit.py`) et les tests. Les chemins de construction sont ceux de la machine de développement.
 - `serveur/` : le serveur Apps Script (jeu en groupe, contenu ajouté, prières des pasteurs).
 - `android/` : le projet de l'application Android (voir `android/LISEZMOI.md`).
+- `ios/` : le projet de l’application iPhone et iPad (voir `ios/LISEZMOI.md`).
 
 ## Sources et limites
 - Texte biblique : Louis Segond 1910, domaine public, complété et comparé avec https://github.com/midvash/bible-data
