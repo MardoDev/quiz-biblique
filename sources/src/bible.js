@@ -51,7 +51,7 @@ function fenetre(t, i, max) { if (t.length <= max) return [t, i]; var a = Math.m
 function genere(id) {
   var g = id[0], r = hasard(graine(id)), k = id.slice(1), v, t, o, l, f;
   if (g === 'L') { l = melange(LIVRES.map(function (x, i) { return i; }), r); f = id[1] === 'E' ? l.filter(function (i) { return FACILES.indexOf(i + 1) >= 0; }).slice(0, 4) : l.slice(0, 5); f = f.sort(function (a, b) { return a - b; }).map(function (i) { return LIVRES[i][0]; }); return { id: id, k: 'ordre', gen: 1, t: 'Verset', consigne: 'Du premier au dernier dans la Bible', titre: 'Rangez ces livres', tu: f, v: ['', ''], sol: f.join(', ') }; }
-  if (g === 'A') { l = melange(Object.keys(D.i).filter(function (x) { return x[1] === id[1]; }), r).slice(0, 5).map(function (x) { return [D.i[x][1], D.i[x][8]]; }); return { id: id, k: 'paires', gen: 1, t: 'Devinette', q: 'Associez chaque nom à son indice', l: l, v: ['', ''] }; }
+  if (g === 'A') { l = melange(Object.keys(D.i).filter(function (x) { return D.i[x][0] === id[1]; }), r).slice(0, 5).map(function (x) { return [D.i[x][1], D.i[x][8]]; }); return { id: id, k: 'paires', gen: 1, t: 'Devinette', q: 'Associez chaque nom à son indice', l: l, v: ['', ''] }; }
   if (!/^\d+\.\d+\.\d+$/.test(k) || !(t = texte(k))) return null;
   v = [ref(k), t];
   if (g === 'M') return { id: id, k: 'ordre', gen: 1, t: 'Verset', v: v, cle: k };

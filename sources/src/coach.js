@@ -16,7 +16,7 @@ function entraine(k) {
   var th = k[0] === 't', v = k.slice(2), rates = Object.keys(S.revue).filter(function (id) { var e = exercice(id); return e && e.k !== 'paires' && (th ? e.t === v : estLivre(id, +v)); }), base;
   function pars(ids) { lance('entr', 'Entraînement : ' + nomAxe(k), ids.slice(0, 10), { axe: k, avant: taux(k) }); }
   if (th) {
-    base = v === 'Devinette' ? questions(function (q) { return q[2] === v; }).concat(Object.keys(D.i).filter(function (x) { return x[1] === S.cat; })) : questions(function (q) { return q[2] === v; });
+    base = v === 'Devinette' ? questions(function (q) { return q[2] === v; }).concat(Object.keys(D.i).filter(function (x) { return D.i[x][0] === S.cat; })) : questions(function (q) { return q[2] === v; });
     rates = melange(rates).slice(0, 5);
     // Du plus simple au plus difficile, pour reprendre confiance.
     pars(rates.concat(pioche(base.filter(function (x) { return rates.indexOf(x) < 0; }), 10 - rates.length).sort(function (a, b) { return (D.q[a] ? D.q[a][1] : 3) - (D.q[b] ? D.q[b][1] : 3); }))); return;
@@ -79,7 +79,7 @@ function ecranRendezvous() {
     h('ol', { cl: 'temps3' },
       h('li', {}, h('h2', {}, 'Lire'), p ? [h('p', {}, p[1] + ', ' + faits + ' chapitres sur ' + t.length + '.'), jauge(faits / t.length, p[1]), l.length ? h('div', { cl: 'pile', style: 'gap:10px' }, l.map(function (c) { var k = c.split('.'), f = luAujourdhui(c); return h('a', { cl: 'b' + (f ? ' second' : ''), href: '#/bible/' + k.join('/') }, f ? ic('coche') : null, nomLivre(+k[0]) + ' ' + k[1]); })) : h('p', { cl: 'note' }, 'Plan terminé. Choisissez-en un autre pour continuer.')] : [h('p', {}, 'Choisissez un plan de lecture, ou lisez le chapitre du verset du jour.'), h('a', { cl: 'b', href: '#/bible/' + v[2].replace(/\./g, '/') }, 'Lire ' + v[0].replace(/:\d+$/, '')), fait('l', 'J’ai lu', 'Lecture faite')], h('a', { cl: 'lien2', href: '#/plans' }, p ? 'Changer de plan' : 'Voir les plans de lecture')),
       h('li', {}, h('h2', {}, 'Méditer'), h('blockquote', { cl: 'cite' }, typo(v[1]), h('cite', {}, v[0])), h('p', { style: 'font-weight:600' }, typo(MEDITER[auj() % MEDITER.length])), h('label', { cl: 'et', for: 'nt' }, 'Mes notes, visibles sur ce téléphone seulement'), zone, fait('m', 'J’ai médité', 'Méditation faite'), B([ic('image'), 'Partager ce verset'], function () { carte(v[2], v[0], v[1]); }, 'nu')),
-      h('li', {}, h('h2', {}, 'Prier'), h('p', {}, PRIER[auj() % PRIER.length]), fait('p', 'J’ai prié', 'Temps de prière pris'))),
+      h('li', {}, h('h2', {}, 'Prier'), h('p', {}, PRIER[auj() % PRIER.length]), priereDuJour() ? h('div', { cl: 'jeux', style: 'margin:0' }, ligneP(priereDuJour())) : null, fait('p', 'J’ai prié', 'Temps de prière pris'))),
     Object.keys(S.notes).length ? h('a', { cl: 'lien2', href: '#/carnet' }, 'Relire mon carnet, ' + pl(Object.keys(S.notes).length, 'note')) : null];
 }
 function ecranPlans() {
