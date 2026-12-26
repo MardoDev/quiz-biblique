@@ -188,3 +188,5 @@ a.b{text-decoration:none}
  .voile{align-items:center}.feuille{border-radius:20px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+
+.air{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 0;text-align:left;border-top:1px solid var(--trait)}.air span{min-width:0;flex:1}.air b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.air small{font-size:.9375rem;color:var(--doux)}.air svg{flex:none;color:var(--doux)}.air[aria-checked=true] b,.air[aria-checked=true] svg{color:var(--or-t)}.airL{display:flex;align-items:center}.airL .rond{margin-right:-10px}.apk{grid-column:1/-1;min-height:44px;text-align:center;background:none}
