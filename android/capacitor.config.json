@@ -1,0 +1,7 @@
+{
+  "appId": "io.github.mardodev.quizbiblique",
+  "appName": "Quiz biblique",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "android": { "allowMixedContent": false }
+}

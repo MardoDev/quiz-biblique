@@ -9,7 +9,7 @@ def mini(s): return subprocess.run(['../nm/node_modules/.bin/terser','-c','-m'],
 js=mini(R('app.js').replace('/*__MODULES__*/',R('bible.js')+R('cartes.js')+R('coach.js'))); css=re.sub(r'\s*\n\s*','',re.sub(r'/\*.*?\*/','',R('app.css'))); don='window.DONNEES='+R('donnees.json'); html=R('index.html')
 v='2.0.'+hashlib.sha1((js+css+don+html+R('sw.js')+R('manifest.webmanifest')).encode()).hexdigest()[:6]; js=js.replace('__VERSION__',v)
 W=lambda f,s:open(f'{d}/{f}','w').write(s)
-W('app.js',js);W('app.css',css);W('donnees.js',don);W('index.html',html);W('manifest.webmanifest',R('manifest.webmanifest'))
+W('app.js',js);W('app.css',css);W('donnees.js',don);W('index.html',html);W('manifest.webmanifest',R('manifest.webmanifest'));W('confidentialite.html',R('confidentialite.html'))
 fs=['./']+sorted(os.path.relpath(os.path.join(r,f),d) for r,_,l in os.walk(d) for f in l if not f.endswith('.txt') and not r.endswith('bible') and f not in ('index.html','partage.png'))
 W('sw.js',R('sw.js').replace('__VERSION__',v).replace('__BIBLE__',HB).replace('__FICHIERS__',json.dumps(fs)))
 # aperçu : un seul fichier

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Quiz biblique</string>
+    <string name="title_activity_main">Quiz biblique</string>
+    <string name="package_name">io.github.mardodev.quizbiblique</string>
+    <string name="custom_url_scheme">io.github.mardodev.quizbiblique</string>
+</resources>

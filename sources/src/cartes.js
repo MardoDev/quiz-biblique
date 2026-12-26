@@ -82,11 +82,15 @@ function ecranCarte() {
       h('div', {}, h('label', { cl: 'et', for: 'cm' }, 'Votre message (facultatif)'), mot), h('div', {}, h('label', { cl: 'et', for: 'cn' }, 'Prénom sur la carte (facultatif)'), nom),
       h('div', { cl: 'pile', style: 'gap:10px' }, B([ic('partage'), 'Partager la carte'], function () { dessine(); envoiImage(cv, 'verset-' + C.k.replace(/\./g, '-') + '.png', '« ' + C.t + ' »\n' + C.r, adresse() ? adresse() + '#/v/' + C.k : '', C.k); }), B([ic('installer'), 'Enregistrer l’image'], function () { dessine(); enregistre(cv, 'verset-' + C.k.replace(/\./g, '-') + '.png', C.k); }, 'second'))))];
 }
-function adresse() { return /^https?:/.test(location.protocol) && !window.APERCU ? location.href.split('#')[0].split('?')[0] : ''; }
-function enregistre(cv, f, k) { if (window.APERCU) { toast('Disponible dans l’application en ligne.'); return; } cv.toBlob(function (b) { var u = URL.createObjectURL(b), a = h('a', { href: u, download: f }); document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 6e4); if (k) comptePart(k); if (!bulle || !bulle.isConnected) toast('Image enregistrée.'); }, 'image/png'); }
+function adresse() { return NATIF ? SITE : /^https?:/.test(location.protocol) && !window.APERCU ? location.href.split('#')[0].split('?')[0] : ''; }
+function base64(cv) { return cv.toDataURL('image/png').split(',')[1]; }
+function enregistre(cv, f, k) {
+  if (NATIF) { ecris('DOCUMENTS', 'Quiz biblique/' + f, base64(cv)).then(function () { if (k) comptePart(k); if (!bulle || !bulle.isConnected) toast('Image enregistrée dans Documents, dossier Quiz biblique.'); }, function () { toast('Le téléphone a refusé l’enregistrement. Utilisez Partager.'); }); return; }
+  if (window.APERCU) { toast('Disponible dans l’application en ligne.'); return; } cv.toBlob(function (b) { var u = URL.createObjectURL(b), a = h('a', { href: u, download: f }); document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 6e4); if (k) comptePart(k); if (!bulle || !bulle.isConnected) toast('Image enregistrée.'); }, 'image/png'); }
 /* Un partage est compté quand le téléphone confirme l'envoi, ou quand l'image est enregistrée. */
 function envoiImage(cv, f, t, u, k) {
   if (window.APERCU) { toast('Disponible dans l’application en ligne.'); return; }
+  if (NATIF) { adulte(function () { ecris('CACHE', f, base64(cv)).then(function (r) { return PL.Share.share({ files: [r.uri], text: t + (u ? '\n' + u : ''), dialogTitle: 'Partager' }); }).then(function () { if (k) comptePart(k); }, function (e) { if (!/cancel/i.test(e && e.message || '')) toast('Le partage n’a pas abouti.'); }); }); return; }
   cv.toBlob(function (b) {
     var fi = null; try { fi = new File([b], f, { type: 'image/png' }); } catch (e) {}
     var o = fi && navigator.canShare && navigator.canShare({ files: [fi] }) ? { files: [fi], text: t + (u ? '\n' + u : '') } : null;
