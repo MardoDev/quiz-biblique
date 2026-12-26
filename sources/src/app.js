@@ -10,7 +10,7 @@ var THEMES = { Devinette: 'Qui suis-je ?', Question: 'Culture biblique', Histoir
 var INTERVALLES = [1, 3, 7, 16, 35];
 
 /* ---------- Mémoire du téléphone ---------- */
-var CLE = 'quiz-biblique', NEUF = { v: 1, cat: '', nom: '', but: 10, pts: 0, etapes: { E: {}, J: {} }, jours: {}, q: {}, revue: {}, rec: {}, defi: {}, fav: [], badges: {}, regl: { son: true, vib: true, theme: 'sombre', taille: 1, duree: 30, commun: true }, cours: null, jeux: {}, lus: {}, dec: {}, rev: {}, part: {}, favt: {}, mot: { d: 0, l: [], fini: 0 }, motg: 0, libre: {}, tro: {}, niv: 0, der: '', carte: { s: 0, f: 'p' }, file: [], lac: {}, lire: {}, plan: {}, rdv: {}, notes: {}, inst: { d: 0, vu: 0, ok: 0 }, prie: {} };
+var CLE = 'quiz-biblique', NEUF = { v: 1, cat: '', nom: '', but: 10, pts: 0, etapes: { E: {}, J: {} }, jours: {}, q: {}, revue: {}, rec: {}, defi: {}, fav: [], badges: {}, regl: { son: true, vib: true, theme: 'sombre', taille: 1, duree: 30, commun: true }, cours: null, jeux: {}, lus: {}, dec: {}, rev: {}, part: {}, favt: {}, mot: { d: 0, l: [], fini: 0 }, motg: 0, libre: {}, tro: {}, niv: 0, der: '', carte: { s: 0, f: 'p' }, file: [], lac: {}, lire: {}, plan: {}, rdv: {}, notes: {}, deb: '', inst: { d: 0, vu: 0, ok: 0 }, prie: {} };
 var S = lis();
 function copie(o) { return JSON.parse(JSON.stringify(o)); }
 function fusion(o) { var n = copie(NEUF); if (o && typeof o === 'object') Object.keys(n).forEach(function (k) { if (o[k] !== undefined && (n[k] === null || o[k] === null || typeof o[k] === typeof n[k])) n[k] = n[k] && typeof n[k] === 'object' && !Array.isArray(n[k]) ? Object.assign(n[k], o[k]) : o[k]; }); return n; }
@@ -118,11 +118,20 @@ var P = null, minuteur = null;
 function lance(mode, titre, ids, plus) {
   P = Object.assign({ mode: mode, titre: titre, file: ids, i: 0, vus: ids.length, bons: 0, rates: [], traces: '', pts: 0, date: jour(), cat: S.cat }, plus || {});
   if (!ids.length) return;
+  if (ids.length > 1 && ids[0] === S.deb) { ids[0] = ids[1]; ids[1] = S.deb; }
+  S.deb = ids[0];
   if (mode === 'chrono') P.fin = Date.now() + 60000;
   sauve(); if (location.hash === '#/partie') rend(); else location.hash = '#/partie';
 }
+/* Une partie reprise ou rejouée ne présente jamais ses questions dans le même ordre. */
+function autreOrdre(l, premier) { var r = melange(l); if (r.length > 1 && r[0] === premier) r.push(r.shift()); return r; }
+function reprends() {
+  P = copie(S.cours); var i = P.i, n = Math.max(i, P.vus), f = P.file;
+  // Les questions manquées, ajoutées à la fin, restent à la fin.
+  P.file = f.slice(0, i).concat(autreOrdre(f.slice(i, n), f[i]), autreOrdre(f.slice(n), f[i])); sauve();
+}
 function sauve() { S.cours = P && P.mode !== 'chrono' && !P.fini ? copie(P) : null; garde(); }
-function etape(i) { lance('etape', CHAP[D.p[S.cat][i][0]], D.p[S.cat][i][1].slice(), { n: i }); }
+function etape(i) { lance('etape', CHAP[D.p[S.cat][i][0]], melange(D.p[S.cat][i][1]), { n: i }); }
 function saut(n) { var ids = questions(function (q) { return q[1] === n - 1; }); lance('saut', 'Test pour « ' + CHAP[n] + ' »', melange(ids).slice(0, 10), { n: n }); }
 var JEUX = {
   chrono: function () { lance('chrono', 'Contre la montre', pioche(questions(function (q) { return q[3].length < 130; }), 60)); },
@@ -177,7 +186,7 @@ function enonce(t) { var m = typo(t).split('______'), e = h('h1', { cl: 'q' + (t
 
 function ecranPartie() {
   clearInterval(minuteur); clearTimeout(minuteur); arrete();
-  if (!P && S.cours) P = copie(S.cours);
+  if (!P && S.cours) reprends();
   if (!P) { location.replace('#/'); return h('div'); }
   if (P.i >= P.file.length || (P.fin && Date.now() >= P.fin)) return bilan();
   var m = manque(P.file.slice(P.i, P.i + 1)); if (m.length) { chargeTous(manque(P.file)).then(rend, function () { P.file = P.file.filter(function (id, i) { return i < P.i || !manque([id]).length; }); P.vus = Math.min(P.vus, P.file.length); horsligne(); if (P.file.length > P.i) rend(); else quitte(); }); return h('main', { cl: 'partie' }, h('p', { cl: 'doux' }, 'Ouverture des textes…')); }
@@ -269,7 +278,7 @@ function tete() { var n = serie(), d = dujour(); return h('div', { cl: 'tete' },
 function ecranSentier() {
   var E = D.p[S.cat], T = S.etapes[S.cat], cur = E.findIndex(function (e, i) { return !T[i]; }), page = [tete(), inviter(), rendezvous()], PAS = 112;
   if (cur < 0) cur = E.length;
-  if (S.cours && S.cours.cat === S.cat && S.cours.i > 0) page.push(h('button', { cl: 'jeu phare', type: 'button', style: 'margin-top:12px', clic: function () { P = copie(S.cours); location.hash = '#/partie'; } }, ic('jouer', true), h('b', {}, 'Reprendre la partie'), h('small', {}, typo(S.cours.titre) + ', question ' + (S.cours.i + 1) + ' sur ' + S.cours.file.length)));
+  if (S.cours && S.cours.cat === S.cat && S.cours.i > 0) page.push(h('button', { cl: 'jeu phare', type: 'button', style: 'margin-top:12px', clic: function () { reprends(); location.hash = '#/partie'; } }, ic('jouer', true), h('b', {}, 'Reprendre la partie'), h('small', {}, typo(S.cours.titre) + ', question ' + (S.cours.i + 1) + ' sur ' + S.cours.file.length)));
   [1, 2, 3, 4].forEach(function (n) {
     var l = E.map(function (e, i) { return i; }).filter(function (i) { return E[i][0] === n; }), H = l.length * PAS + 10, ferme = cur < l[0];
     var pt = l.map(function (i, k) { return [190 + Math.sin(k * 1.05) * 96, 56 + k * PAS]; });
@@ -295,7 +304,7 @@ function ecranJouer() {
   var L = lacunes(), mj = S.mot.d === auj() && S.mot.fini;
   function g(i, t, x, f) { return h('button', { cl: 'tuileJ', type: 'button', clic: f }, ic(i), h('b', {}, typo(t)), h('small', {}, typo(x))); }
   return [h('h1', {}, 'Jouer'), h('div', { cl: 'jeux' },
-    jeu('calendrier', 'Défi du jour', fait ? 'Fait. Un nouveau défi vous attend demain.' : '10 questions, les mêmes pour tout le monde aujourd’hui.', function () { if (encours) { P = copie(S.cours); location.hash = '#/partie'; } else JEUX.defi(); }, d ? d.split('1').length - 1 + '/10' : '', d && !encours, !d),
+    jeu('calendrier', 'Défi du jour', fait ? 'Fait. Un nouveau défi vous attend demain.' : '10 questions, les mêmes pour tout le monde aujourd’hui.', function () { if (encours) { reprends(); location.hash = '#/partie'; } else JEUX.defi(); }, d ? d.split('1').length - 1 + '/10' : '', d && !encours, !d),
     jeu('grille', 'Mot mystère', mj ? 'Fait. Un nouveau mot vous attend demain.' : 'Trouvez le mot biblique du jour en six essais.', function () { location.hash = '#/mot'; }, mj ? (S.mot.l.length + '/6') : ''),
     jeu('cible', 'S’améliorer', L.length ? 'À travailler : ' + nomAxe(L[0]) + (L.length > 1 ? ' et ' + nomAxe(L[1]) : '') + '.' : 'Vos lacunes repérées, et l’entraînement qui convient.', function () { location.hash = '#/coach'; }, r ? String(r) : '')),
     questionnaires(S.cat).length ? [h('h2', { cl: 'titre2' }, 'Questionnaires'), h('div', { cl: 'jeux' }, questionnaires(S.cat).map(function (k) { var s = D.s[k], m = S.rec['s:' + k]; return jeu('pile', typo(s.txt), (s.a ? s.a.replace(/\.?$/, '. ') : '') + pl(s.l.length, 'question') + '.', function () { questionnaire(k); }, m ? m + '/' + s.l.length : ''); }))] : null,

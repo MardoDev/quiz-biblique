@@ -21,7 +21,8 @@ function nouveautes(force) {
   return appelle({ a: 'contenu', v: contenu.v }).then(function (r) { if (r.pareil) poseContenu(contenu.v, contenu.l); else if (r.l && r.v !== undefined) { poseContenu(r.v, r.l); if (/^#\/(jouer|versets|prieres|priere\/.*)?$/.test(location.hash)) rend(true); } }).catch(function () {});
 }
 function questionnaires(cat) { return Object.keys(D.s).filter(function (k) { return D.s[k].cat === cat; }); }
-function questionnaire(id) { var s = D.s[id]; if (s) lance('quest', s.txt, s.l.slice(), { qz: id }); }
+/* La première fois, l'ordre choisi par l'administrateur ; ensuite, un ordre différent. */
+function questionnaire(id) { var s = D.s[id]; if (!s) return; var deja = S.rec['o:' + id]; S.rec['o:' + id] = 1; lance('quest', s.txt, deja ? melange(s.l) : s.l.slice(), { qz: id }); }
 
 /* ---------- Espace administrateur ---------- */
 var CLEA = 'quiz-biblique-admin', adm = { code: litSession(), l: null, cherche: '', cat: '', etat: '', n: 40 };

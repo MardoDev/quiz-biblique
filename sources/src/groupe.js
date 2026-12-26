@@ -59,7 +59,7 @@ function ecranCreer() {
     gere(function () {
       ok.disabled = true; ok.textContent = 'Création…'; err.textContent = ''; var cle = secret();
       function non(t) { ok.disabled = false; ok.textContent = 'Créer la partie'; err.textContent = t; }
-      quitteAvant().then(function () { return insiste({ a: 'creer', hote: cle, mdp: m }, 3); }).then(function (r) { if (r.err || !r.code) { non(r.err || PANNE); return; } salle = { r: 'h', code: r.code, mdp: m, hote: cle, G: REGLES.nouvelle(reglG), pub: 0, qz: reglG.qz ? D.s[reglG.qz].l.slice() : [], cles: [] }; entreSalle(); }, function () { non(PANNE); });
+      quitteAvant().then(function () { return insiste({ a: 'creer', hote: cle, mdp: m }, 3); }).then(function (r) { if (r.err || !r.code) { non(r.err || PANNE); return; } salle = { r: 'h', code: r.code, mdp: m, hote: cle, G: REGLES.nouvelle(reglG), pub: 0, qz: reglG.qz ? D.s[reglG.qz].l.some(function (id) { return poses[id]; }) ? melange(D.s[reglG.qz].l) : D.s[reglG.qz].l.slice() : [], cles: [] }; entreSalle(); }, function () { non(PANNE); });
     }, 'Vous allez ouvrir une partie à d’autres joueurs. Un adulte doit répondre pour continuer.');
   } }, mdp, choixG('Questions', [['E', 'Enfants'], ['J', 'Jeunes et adultes']], 'cat'),
     Object.keys(D.s).length ? choixG('Commencer par un questionnaire', [['', 'Aucun']].concat(Object.keys(D.s).slice(0, 12).map(function (k) { return [k, typo(D.s[k].txt)]; })), 'qz', true) : null,
