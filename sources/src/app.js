@@ -182,7 +182,7 @@ function boutons(ex, fin) {
   });
   return h('div', { cl: 'choix' + (ex.serre ? ' serre' : '') }, l);
 }
-function enonce(t) { var m = typo(t).split('______'), e = h('h1', { cl: 'q' + (t.length > 95 ? ' long' : ''), tabindex: -1 }); m.forEach(function (x, i) { if (i) e.append(h('span', { cl: 'trou' }, h('span', { cl: 'vh' }, 'mots manquants'))); e.append(x); }); return e; }
+function enonce(t) { var m = typo(t).split('______'), e = h('h1', { cl: 'q' + (t.length > 95 ? ' long' : ''), tabindex: -1 }); m.forEach(function (x, i) { if (i) { var p = (/^[.,;:!?»…]+/.exec(x) || [''])[0]; x = x.slice(p.length); e.append(h('span', { style: 'white-space:nowrap' }, h('span', { cl: 'trou' }, h('span', { cl: 'vh' }, 'mots manquants')), p)); } e.append(x); }); return e; }
 
 function ecranPartie() {
   clearInterval(minuteur); clearTimeout(minuteur); arrete();

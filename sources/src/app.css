@@ -73,7 +73,7 @@ nav .pt{position:absolute;top:2px;left:calc(50% + 8px);min-width:18px;height:18p
 
 /* Partie */
 .partie{min-height:100dvh;max-width:660px;margin:0 auto;display:flex;flex-direction:column;padding:calc(10px + var(--safe-area-inset-top,env(safe-area-inset-top))) 20px calc(20px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))}
-.partie header{display:flex;align-items:center;gap:12px;margin:0 -8px 14px}
+.partie header{display:flex;align-items:center;gap:12px;margin:0 0 14px -8px}
 .partie .jauge{flex:1;height:14px;border-radius:7px}.partie .jauge i{border-radius:7px}
 .temps{font:700 1.5rem/1 var(--titre);min-width:2.2em;text-align:right}.temps.fin{color:var(--rouge-t)}
 .consigne{color:var(--doux);font-weight:600;font-size:.9375rem;margin-bottom:8px}
