@@ -157,7 +157,7 @@ function salleRepond_(c, code, o) {
  */
 var F_CONTENU = 'Contenu', ENTETE_C = ['N°', 'Type', 'État', 'Catégorie', 'Niveau', 'Thème', 'Question ou titre', 'Bonne réponse ou description', 'Mauvaise 1', 'Mauvaise 2', 'Mauvaise 3', 'Indice 1 (4 points)', 'Indice 2 (3 points)', 'Indice 3 (2 points)', 'Indice 4 (1 point)', 'Référence', 'Repère', 'Verset', 'Questions choisies', 'Modifié le'];
 var TYPES_C = { q: 'Question', d: 'Devinette', v: 'Verset', s: 'Questionnaire' }, ETATS_C = { publie: 'publié', brouillon: 'brouillon', masque: 'masqué', supprime: 'supprimé' };
-var THEMES_C = ['Question', 'Devinette', 'Histoire', 'Parabole', 'Âge', 'Verset'];
+var THEMES_C = ['Question', 'Devinette', 'Histoire', 'Parabole', 'Âge', 'Verset', 'Foi'];
 
 /** Ce que l'application vient chercher. Avec la même version, la réponse est presque vide. */
 function contenu_(o) {
@@ -241,7 +241,7 @@ function contenuEcrit_(c, l) {
   for (i = 0; i < l.length; i++) {
     x = l[i] || {};
     if (!TYPES_C[x.t] || !ETATS_C[x.e]) return { err: 'Élément non reconnu.', rang: i };
-    if (x.id && !/^(N[QDVS]\d{1,6}|[EJ][1-4]-\d{2}|F[EJ]-\d{2})$/.test(x.id)) return { err: 'Numéro non reconnu.', rang: i };
+    if (x.id && !/^(N[QDVS]\d{1,6}|[EJ][1-4]-\d{2,3}|F[EJ]-\d{2})$/.test(x.id)) return { err: 'Numéro non reconnu.', rang: i };
     if (/^N/.test(x.id || '') && !rang[x.id]) return { err: 'Cet élément n’existe plus.', rang: i };
     if (!x.id && (x.e === 'masque' || x.e === 'supprime')) return { err: 'Élément non reconnu.', rang: i };
     if (x.e === 'publie' && (e = contenuDefaut_(x))) return { err: e, rang: i };
