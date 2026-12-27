@@ -42,7 +42,9 @@ try {
   const site = JSON.parse(JSON.parse(await (await fetch('https://mardodev.github.io/quiz-biblique/maj.json')).text()).d);
   await lance(); ok(await attend("!!document.querySelector('#app *') && window.ANCIEN === 1"), "l'application embarquée démarre"); photo('1-embarquee');
   await js("localStorage.setItem('temoin','garde')");
-  ok(await attend('window.ANCIEN === undefined && !!document.querySelector("#app *")', 120000), 'la version du site remplace la version embarquée, sans rien toucher');
+  const bouton = "[...document.querySelectorAll('button')].find(function (b) { return b.textContent === 'Mettre à jour'; })";
+  ok(await attend(`!!${bouton}`, 120000), 'la nouvelle version est proposée'); photo('1b-proposee'); await js(`${bouton}.click()`).catch(() => {});
+  ok(await attend('window.ANCIEN === undefined && !!document.querySelector("#app *")', 60000), 'le bouton « Mettre à jour » lance la version du site');
   await d(2500); ok(nombre('actif') === site.n && /name="confirme" value="true"/.test(prefs()), `version ${site.v} active et confirmée`); photo('2-a-jour');
   ok(await js("localStorage.getItem('temoin')") === 'garde', 'la progression du téléphone est gardée');
   let bons = 0; for (const f of ['app.js', 'app.css', 'bible/66.json', 'musique/matin.mp3']) { const b = execFileSync('adb', ['exec-out', 'run-as', ID, 'cat', `files/maj/${site.n}/${f}`], { maxBuffer: 5e7 }); if (createHash('sha256').update(b).digest('hex') === site.f[f][0]) bons++; }
@@ -53,7 +55,7 @@ try {
 
   // 2. Versions d'essai, depuis un serveur simulé.
   adb('shell', 'pm', 'clear', ID); await lance(LOCAL); await attend("!!document.querySelector('#app *')");
-  await attend('window.V === 2', 60000); ok(await js('window.V') === 2, 'version 2 en place'); await d(2000);
+  ok(await cherche() === 'prete', 'version 2 téléchargée'); await js('Capacitor.Plugins.Maj.applique()').catch(() => {}); ok(await attend('window.V === 2', 60000), 'version 2 en place'); await d(2000);
   version = 'modifiee'; ok(await cherche() === 'refus', 'un fichier modifié est refusé');
   version = 'malsignee'; ok(await cherche() === 'refus', 'une liste mal signée est refusée');
   version = 'bonne'; ok(await cherche() === 'rien', 'la même version n’est pas reprise');
@@ -65,7 +67,7 @@ try {
   const avis = () => adb('shell', 'dumpsys', 'notification', '--noredact').includes('Nouvelle version du Quiz biblique'); const tache = async () => { adb('shell', 'cmd', 'jobscheduler', 'run', '-f', ID, '41'); await d(5000); };
   await tache(); ok(!avis(), 'aucun avis quand la version est à jour');
   version = 'cassee'; adb('shell', 'input', 'keyevent', 'HOME'); await d(1000); await tache(); ok(avis(), 'avis reçu quand le site change'); adb('shell', 'cmd', 'statusbar', 'expand-notifications'); await d(1500); photo('8-avis'); adb('shell', 'cmd', 'statusbar', 'collapse');
-  ok((await js("Capacitor.Plugins.Avis.coupe()")).actif === false && !adb('shell', 'dumpsys', 'jobscheduler', ID).includes('/41'), 'avis coupé, plus de tâche'); adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`); await d(1500);
+  ok((await js("Capacitor.Plugins.Avis.coupe()")).actif === false && /unknown/.test(adb('shell', `cmd jobscheduler get-job-state ${ID} 41 2>&1; true`)), 'avis coupé, plus de tâche'); adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`); await d(1500);
 
   // Lecture paisible : « Ne pas déranger » suit la lecture et revient toujours.
   const zen = () => adb('shell', 'settings', 'get', 'global', 'zen_mode').trim(), calme = (m) => js(`Capacitor.Plugins.Calme.${m}()`);
