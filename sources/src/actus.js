@@ -25,7 +25,7 @@ function ecranActus() {
       h('p', { cl: 'doux petit' }, 'Les titres arrivent automatiquement de sept médias : Vatican News, ACI Afrique, Regards protestants, Réforme, Evangeliques.info, Christianisme Aujourd’hui et Orthodoxie.com. Ils n’engagent que leurs auteurs, et leur choix ne représente pas toutes les Églises.'))];
 }
 /* ---------- Contact ---------- */
-var CONTACT = { tel: '+242 06 602 17 33', mail: 'ndoloamour2000@gmail.com', git: 'https://github.com/MardoDev', tube: '' };
+var CONTACT = { tel: '+242 06 602 17 33', mail: 'ndoloamour2000@gmail.com', git: 'https://github.com/MardoDev', tube: 'https://www.youtube.com/@mardodev2.0' };
 function copieT(t, dit) { if (!navigator.clipboard) { toast('La copie n’est pas possible ici.'); return; } return navigator.clipboard.writeText(t).then(function () { toast(dit); }, function () { toast('La copie n’a pas abouti.'); }); }
 function ecranContact() {
   function ligne(t, v, u, a, dit) { return h('section', { cl: 'contact' }, h('h2', {}, t), h('p', { style: 'overflow-wrap:anywhere' }, v), h('div', { cl: 'voisins' }, h('a', { cl: 'b', href: u, target: /^https/.test(u) ? '_blank' : null, rel: 'noopener noreferrer', style: 'text-decoration:none', clic: function (e) { if (NATIF && S.cat === 'E') { e.preventDefault(); adulte(function () { location.href = u; }); } } }, a), dit ? B('Copier', function () { return copieT(v, dit); }, 'second') : null)); }
