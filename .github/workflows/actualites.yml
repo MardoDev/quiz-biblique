@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       essai: { type: boolean, default: false, description: Lire les flux sans rien publier }
-  #schedule:
-    #- cron: '23 4,10,16,21 * * *'
+  schedule:
+    - cron: '23 4,10,16,21 * * *'
 permissions:
   contents: write
   pages: write

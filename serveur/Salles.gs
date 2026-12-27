@@ -1,6 +1,7 @@
 /**
  * Salles.gs : serveur de l'application (à ajouter aux fichiers existants, sans rien remplacer).
- *   1. le jeu en groupe ; 2. le contenu ajouté par l'administrateur ; 3. les prières des pasteurs ; 4. la progression chiffrée.
+ *   1. le jeu en groupe ; 2. le contenu ajouté par l'administrateur ; 3. les prières des pasteurs ; 4. la progression chiffrée ;
+ *   5. le défi de lecture en 365 jours : compteur commun et groupes de lecture.
  *
  * JEU EN GROUPE
  * Le téléphone du modérateur dirige la partie : il choisit les questions et applique les règles.
@@ -23,6 +24,7 @@ function salle_(o) {
   if (o.a === 'pasteur') return pasteur_(c, o);
   if (o.a === 'prie') return prie_(c, o);
   if (o.a === 'progres') return progres_(c, o);
+  if (o.a === 'defi') return defi_(c, o);
   if (o.a === 'creer') return salleVerrou_(function () { return salleCree_(c, o); });
   if (!/^\d{4}$/.test(code)) return { err: 'Le code a 4 chiffres.' };
   if (o.a === 'entrer') return salleVerrou_(function () { return salleEntre_(c, code, o); });
@@ -408,5 +410,75 @@ function progres_(c, o) {
     // Le format texte évite que Google Sheets prenne un contenu commençant par « + » pour une formule.
     f.getRange(r + 2, 1, 1, 7).setNumberFormat('@').setValues([[id, String(v + 1), String(jours)].concat(t)]); SpreadsheetApp.flush();
     c.put(cle, String(v + 1), 21600); return { v: v + 1 };
+  });
+}
+
+/* ==================================================================================================
+ * 5. LE DÉFI : LA BIBLE EN 365 JOURS
+ * Une ligne par participant, sous un numéro tiré au hasard : jour du départ, chapitres et jours lus.
+ * Le prénom n'est gardé que pour les personnes entrées dans un groupe, et seuls ses membres le voient.
+ * Onglets « Défi » et « Groupes ».
+ */
+var F_DEFI = 'Défi', ENTETE_DE = ['Numéro', 'Départ', 'Chapitres lus', 'Jours complets', 'Dernier passage', 'Groupe', 'Prénom'];
+var F_GROUPES = 'Groupes', ENTETE_GR = ['Code', 'Nom', 'Créé le', 'Responsable'];
+var DEFI = { LIGNES: 9000, OUBLI: 400, GROUPE: 60, CREATIONS: 60, ECRITURES: 12, LETTRES: 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789' };
+
+function defiLis_() { return tableLis_(F_DEFI, ENTETE_DE.length); }
+function defiRang_(L, id) { for (var i = 0; i < L.length; i++) if (L[i][0] === id) return i; return -1; }
+function defiGroupe_(code) { var L = tableLis_(F_GROUPES, ENTETE_GR.length); for (var i = 0; i < L.length; i++) if (L[i][0] === code) return { rang: i, nom: L[i][1], chef: L[i][3] }; return null; }
+function defiTotal_(c, L) {
+  var t = L ? null : c.get('DT'); if (t) return JSON.parse(t);
+  L = L || defiLis_(); t = { p: 0, c: 0 };
+  L.forEach(function (l) { if (l[0]) { t.p++; t.c += Number(l[2]) || 0; } });
+  c.put('DT', JSON.stringify(t), 300); return t;
+}
+/** Ce que voit un membre : jamais les numéros des autres, qui servent de clé. */
+function defiMembres_(L, code, id, g) {
+  return { code: code, nom: g.nom, chef: g.chef === id, l: L.filter(function (l) { return l[0] && l[5] === code; }).map(function (l) { return { nom: l[6], n: Number(l[2]) || 0, j: Number(l[3]) || 0, moi: l[0] === id ? 1 : 0, r: defiRepere_(l[0]) }; }) };
+}
+/** Un repère court, qui désigne un membre sans révéler son numéro. */
+function defiRepere_(id) { var h = 7; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 2147483647; return h.toString(36); }
+function defiEcrit_(L, r, l) { L[r] = l; tableEcrit_(F_DEFI, ENTETE_DE, r, l); }
+
+function defi_(c, o) {
+  var id = String(o.id || '');
+  if (o.quoi === 'total') return { t: defiTotal_(c) };
+  if (!/^[0-9a-f]{32}$/.test(id)) return { err: 'Demande non reconnue.' };
+  var k = Number(c.get('DN|' + id) || 0); if (k >= DEFI.ECRITURES) return { err: 'Trop de demandes à la fois. Réessayez dans une minute.' };
+  c.put('DN|' + id, String(k + 1), 60);
+  return salleVerrou_(function () {
+    var L = defiLis_(), r = defiRang_(L, id), jour = Math.floor(Date.now() / 864e5), code, g, i, n, nom;
+    if (o.quoi === 'efface') { if (r >= 0) { defiEcrit_(L, r, ['', '', '', '', '', '', '']); SpreadsheetApp.flush(); } return { ok: true, t: defiTotal_(c, L) }; }
+    var d = Math.floor(Number(o.d)), ch = Math.floor(Number(o.n)), js = Math.floor(Number(o.j));
+    if (!(d > 20000 && Math.abs(d - jour) < 800 && ch >= 0 && ch <= 1189 && js >= 0 && js <= 365)) return { err: 'Demande non reconnue.' };
+    if (r < 0) {
+      n = Number(c.get('DC') || 0); if (n >= DEFI.CREATIONS * 5) return { err: 'Beaucoup de demandes en ce moment. Réessayez dans dix minutes.' };
+      c.put('DC', String(n + 1), 600);
+      for (i = 0; i < L.length && r < 0; i++) if (!L[i][0] || jour - Number(L[i][4]) > DEFI.OUBLI) r = i;
+      if (r < 0) { if (L.length >= DEFI.LIGNES) return { err: 'Il n’y a plus de place pour de nouveaux participants.' }; r = L.length; }
+      L[r] = [id, '', '', '', '', '', ''];
+    }
+    var l = [id, String(d), String(ch), String(js), String(jour), L[r][5] || '', L[r][6] || ''];
+    if (o.quoi === 'creer' || o.quoi === 'entrer') { nom = salleNom_(o.nom); if (!nom) return { err: 'Écrivez votre prénom.' }; }
+    if (o.quoi === 'creer') {
+      var titre = String(o.titre || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40); if (!titre) return { err: 'Donnez un nom au groupe.' };
+      n = Number(c.get('DG') || 0); if (n >= DEFI.CREATIONS) return { err: 'Beaucoup de demandes en ce moment. Réessayez dans dix minutes.' }; c.put('DG', String(n + 1), 600);
+      do { code = ''; for (i = 0; i < 6; i++) code += DEFI.LETTRES.charAt(Math.floor(Math.random() * 32)); } while (defiGroupe_(code));
+      tableEcrit_(F_GROUPES, ENTETE_GR, -1, [code, titre, jourUtc_(), id]); l[5] = code; l[6] = nom;
+    } else if (o.quoi === 'entrer') {
+      code = String(o.code || '').toUpperCase(); n = Number(c.get('DE') || 0); if (n >= 200) return { err: 'Beaucoup de demandes en ce moment. Réessayez dans dix minutes.' };
+      if (!/^[A-Z2-9]{6}$/.test(code) || !defiGroupe_(code)) { c.put('DE', String(n + 1), 600); return { err: 'Ce code de groupe n’existe pas. Vérifiez chaque caractère.' }; }
+      var autres = L.filter(function (x) { return x[0] && x[0] !== id && x[5] === code; });
+      if (autres.length >= DEFI.GROUPE) return { err: 'Ce groupe est complet.' };
+      if (autres.some(function (x) { return salleCleNom_(x[6]) === salleCleNom_(nom); })) return { err: 'Ce prénom est déjà pris dans le groupe. Ajoutez une initiale.' };
+      l[5] = code; l[6] = nom;
+    } else if (o.quoi === 'quitter') { l[5] = ''; l[6] = ''; }
+    else if (o.quoi === 'retirer') {
+      g = l[5] && defiGroupe_(l[5]); if (!g || g.chef !== id) return { err: 'Seul le responsable du groupe peut retirer un membre.' };
+      for (i = 0; i < L.length; i++) if (L[i][5] === l[5] && L[i][0] !== id && defiRepere_(L[i][0]) === o.r) defiEcrit_(L, i, L[i].slice(0, 5).concat(['', '']));
+    } else if (o.quoi !== 'maj') return { err: 'Demande non reconnue.' };
+    if (l.join('|') !== (L[r] || []).join('|')) { defiEcrit_(L, r, l); SpreadsheetApp.flush(); }
+    g = l[5] ? defiGroupe_(l[5]) : null;
+    return { ok: true, t: defiTotal_(c, L), g: g ? defiMembres_(L, l[5], id, g) : null };
   });
 }
