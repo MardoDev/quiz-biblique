@@ -55,6 +55,7 @@ function reunit(b, l, r, neuf, k, prof) {
   if (typeof l !== 'object') return l;
   if (k === 'revue' && Array.isArray(l)) return r[1] > l[1] ? r : l;
   if (k === 'mot' && !prof) return r.d !== l.d ? (r.d > l.d ? r : l) : r.fini > l.fini || (r.fini === l.fini && r.l.length > l.l.length) ? r : l;
+  if (k === 'an' && !prof) { if (!l.d) return b && b.d ? l : r; if (!r.d) return b && b.d ? r : l; if (l.d !== r.d) return l; return Object.assign({}, r, l, { f: ' ' + (String(l.f || '') + String(r.f || '')).split(' ').filter(function (c, i, t) { return c && t.indexOf(c) === i; }).join(' ') + ' ', q: Object.assign({}, r.q, l.q) }); }
   if (k === 'plan' && !prof && l.id && l.id === r.id) return Object.assign({}, l, { faits: ' ' + (String(l.faits || '') + String(r.faits || '')).split(' ').filter(function (c, i, t) { return c && t.indexOf(c) === i; }).join(' ') + ' ' });
   if ((k === 'plan' || k === 'libre' || k === 'carte') && !prof) return Object.keys(l).length ? l : r;
   if (Array.isArray(l)) {

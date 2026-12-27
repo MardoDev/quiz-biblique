@@ -155,9 +155,9 @@ function ecranLivre(l) {
 function voisin(l, c, s) { c += s; if (c < 1) { l--; if (!l) return null; c = LIVRES[l - 1][3].length; } else if (c > LIVRES[l - 1][3].length) { l++; if (l > 66) return null; c = 1; } return [l, c]; }
 function ecranChapitre(l, c, cible) {
   var k = l + '.' + c, corps = h('div', { cl: 'lecture' }, h('p', { cl: 'doux' }, 'Ouverture du chapitre…')), pied = h('div', { cl: 'pile', style: 'margin-top:26px;gap:10px' }), a = voisin(l, c, -1), z = voisin(l, c, 1); S.der = k; garde();
-  function lu() { var neuf = !S.lus[k]; S.lus[k] = S.lus[k] || jour(); delete S.dec[k]; delete S.lire[k]; marquePlan(k); if (neuf) S.pts += 10; S.jours[jour()] = dujour() + 1; son([660, 880]); annonceBadges(); garde(); fin(); if (neuf && lusLivre(l) === LIVRES[l - 1][3].length) felicite(l); }
+  function lu() { var neuf = !S.lus[k]; S.lus[k] = S.lus[k] || jour(); delete S.dec[k]; delete S.lire[k]; marquePlan(k); if (!lu365(k)) { marque365(k); annonce365(20000); } if (neuf) S.pts += 10; S.jours[jour()] = dujour() + 1; son([660, 880]); annonceBadges(); if (!garde()) return; fin(); if (neuf && lusLivre(l) === LIVRES[l - 1][3].length) felicite(l); }
   function fin() {
-    var relire = S.lire[k] || (S.plan.id && portion().indexOf(k) >= 0 && !luAujourdhui(k));
+    var relire = S.lire[k] || (S.plan.id && portion().indexOf(k) >= 0 && !luAujourdhui(k)) || (S.an.d && !lu365(k));
     pied.replaceChildren(S.lus[k] && !relire ? h('p', { cl: 'note' }, 'Chapitre lu : ' + pl(long(l, c), 'verset découvert', 'versets découverts') + '.' + (S.rev[k] ? ' Révision : ' + pl(S.rev[k], 'étoile') + ' sur 3.' : '')) : B([ic('coche'), S.lus[k] ? 'J’ai relu ce chapitre' : 'J’ai lu ce chapitre'], lu),
       B([ic('refaire'), 'Réviser ce chapitre'], function () { revise(l, c); }, S.lus[k] ? '' : 'second'),
       h('div', { cl: 'voisins' }, a ? h('a', { cl: 'b second', href: '#/bible/' + a.join('/') }, nomLivre(a[0]) + ' ' + a[1]) : h('span'), z ? h('a', { cl: 'b second', href: '#/bible/' + z.join('/') }, nomLivre(z[0]) + ' ' + z[1]) : h('span')));

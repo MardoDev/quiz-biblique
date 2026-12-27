@@ -3,7 +3,7 @@
 var CLES = 'quiz-biblique-salle', salle = lisSalle(), vg = null, recu = null, repG = {}, decal = null, trajet = 1e9, choisi = null, erreursG = 0, occupeG = false, signeG = '', minG = null, enCoursG = false, batG = null, depuis = 0, trouveA = 0, quoiG = '', veille = null;
 function lisSalle() { try { return JSON.parse(localStorage.getItem(CLES)); } catch (e) { return null; } }
 function gardeSalle() { try { if (salle) localStorage.setItem(CLES, JSON.stringify(salle)); else localStorage.removeItem(CLES); } catch (e) {} }
-function secret() { var a = new Uint8Array(20); crypto.getRandomValues(a); return [].map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+function secretG() { var a = new Uint8Array(20); crypto.getRandomValues(a); return [].map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
 function heure() { return Date.now() + (decal || 0); }
 function appelle(o) {
   var t0 = Date.now(), c = window.AbortController ? new AbortController() : null, m = setTimeout(function () { if (c) c.abort(); }, 15000);
@@ -57,7 +57,7 @@ function ecranCreer() {
   var f = h('form', { cl: 'pile', style: 'gap:24px', onsubmit: function (e) {
     e.preventDefault(); var m = mdp.querySelector('input').value.trim(); if (m.length < 4) { err.textContent = 'Le mot de passe a au moins 4 caractères.'; return; }
     gere(function () {
-      ok.disabled = true; ok.textContent = 'Création…'; err.textContent = ''; var cle = secret();
+      ok.disabled = true; ok.textContent = 'Création…'; err.textContent = ''; var cle = secretG();
       function non(t) { ok.disabled = false; ok.textContent = 'Créer la partie'; err.textContent = t; }
       quitteAvant().then(function () { return insiste({ a: 'creer', hote: cle, mdp: m }, 3); }).then(function (r) { if (r.err || !r.code) { non(r.err || PANNE); return; } salle = { r: 'h', code: r.code, mdp: m, hote: cle, G: REGLES.nouvelle(reglG), pub: 0, qz: reglG.qz ? D.s[reglG.qz].l.some(function (id) { return poses[id]; }) ? melange(D.s[reglG.qz].l) : D.s[reglG.qz].l.slice() : [], cles: [] }; entreSalle(); }, function () { non(PANNE); });
     }, 'Vous allez ouvrir une partie à d’autres joueurs. Un adulte doit répondre pour continuer.');
@@ -73,7 +73,7 @@ function ecranEntrer(code, reprise) {
   return [retour('#/groupe', 'Rejoindre une partie'), reprise ? h('div', { cl: 'jeux', style: 'margin:0 0 24px' }, reprise) : null, h('form', { cl: 'pile', style: 'gap:20px', onsubmit: function (e) {
     e.preventDefault(); if (!/^\d{4}$/.test(v(c))) { err.textContent = 'Le code a 4 chiffres.'; return; } if (!v(m) || !v(n)) { err.textContent = !v(m) ? 'Écrivez le mot de passe.' : 'Écrivez votre prénom.'; return; }
     gere(function () {
-      ok.disabled = true; ok.textContent = 'Entrée…'; err.textContent = ''; var o = { a: 'entrer', code: v(c), mdp: v(m), nom: v(n), pid: salle && salle.r === 'j' && salle.code === v(c) ? salle.pid : secret() };
+      ok.disabled = true; ok.textContent = 'Entrée…'; err.textContent = ''; var o = { a: 'entrer', code: v(c), mdp: v(m), nom: v(n), pid: salle && salle.r === 'j' && salle.code === v(c) ? salle.pid : secretG() };
       function non(t) { ok.disabled = false; ok.textContent = 'Entrer dans la partie'; err.textContent = t; }
       quitteAvant(o.code).then(function () { return insiste(o, 5); }).then(function (r) { if (r.err || r.i === undefined) { non(r.err || PANNE); return; } salle = { r: 'j', code: o.code, mdp: o.mdp, nom: r.nom, pid: o.pid, i: r.i }; entreSalle(); }, function () { non(PANNE); });
     });
@@ -174,7 +174,7 @@ function pilote() {
 function ecranSalle() {
   if (!salle) { location.replace('#/groupe'); return h('div'); }
   if (salle.r === 'h') montre();
-  clearInterval(batG); batG = setInterval(ticG, 200); signeG = signature(); setTimeout(boucleG, 0); eveille(); return vueSalle();
+  clearInterval(batG); batG = setInterval(ticG, 200); signeG = signatureG(); setTimeout(boucleG, 0); eveille(); return vueSalle();
 }
 function vueSalle() { return h('main', { cl: 'partie salle' }, salle.r === 'h' ? vueHote() : vueJoueur()); }
 /* L'écran reste allumé pendant la partie. */
@@ -183,11 +183,11 @@ function ticG() {
   if (!ici() || !salle) { clearInterval(batG); clearTimeout(minG); enCoursG = false; if (veille) veille.release(); return; }
   dessineG(); if (!salle) return; animeG(); if (salle.r === 'h') pilote();
 }
-function signature() {
+function signatureG() {
   var x = [phase(), vg && vg.v, erreursG > 2, occupeG, zoneG(), choisi && choisi.n + choisi.etat, recu && recu.total, recu && recu.rep, salle.code]; if (salle.r === 'h') x.push(Object.keys(repG).length, salle.G.J.length); else x.push(!!(recu && recu.moi)); return JSON.stringify(x);
 }
 function dessineG() {
-  if (!salle || !ici()) return; var s = signature(); if (s === signeG) return; signeG = s;
+  if (!salle || !ici()) return; var s = signatureG(); if (s === signeG) return; signeG = s;
   var y = scrollY, a = document.activeElement, id = a && a.id, avantG = app.dataset.phase, p = phase(); if (voile) { signeG = ''; return; }
   var ouverts = [].map.call(app.querySelectorAll('details'), function (d) { return d.open; }); app.replaceChildren(vueSalle()); [].forEach.call(app.querySelectorAll('details'), function (d, i) { d.open = !!ouverts[i]; });
   scrollTo(0, p === avantG ? y : 0); app.dataset.phase = p; if (id && document.getElementById(id)) document.getElementById(id).focus({ preventScroll: true }); animeG();

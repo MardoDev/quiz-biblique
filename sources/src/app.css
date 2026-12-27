@@ -199,3 +199,14 @@ a.b{text-decoration:none}
 .ouverture svg{width:88px;height:auto}
 .ouverture .nom{margin-top:14px;font:700 2.5rem/1 var(--titre)}
 .ouverture .signature{position:absolute;bottom:calc(36px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));left:0;right:0;margin:0}
+.mois{display:flex;align-items:center;justify-content:space-between;gap:8px}.mois h2{text-align:center}.mois .rond:disabled{opacity:.35}
+.chapitres button{height:54px;display:grid;place-content:center;border-radius:10px;background:var(--plan);color:inherit;font:700 1.2rem/1 var(--titre)}.chapitres button.lu{background:var(--or);color:var(--sur-or)}.chapitres button.tard{box-shadow:inset 0 0 0 2px var(--trait)}.chapitres button.auj{box-shadow:inset 0 0 0 3px var(--rouge)}
+.ligneA{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 18px;margin-top:10px;border-radius:var(--r);background:var(--plan);color:inherit;text-decoration:none;font-weight:600}.ligneA svg{width:24px;height:24px;color:var(--or-t);flex:none}
+.rdv+.rdv{margin-top:10px}
+.actu{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--trait);color:inherit;text-decoration:none}.actu b{font:700 1.25rem/1.2 var(--titre)}.actu small{font-size:.9375rem;color:var(--doux)}
+.puces button{min-height:42px;padding:6px 14px;border-radius:21px;box-shadow:inset 0 0 0 2px var(--trait);font-weight:600}.puces button[aria-pressed=true]{background:var(--or);color:var(--sur-or);box-shadow:none}
+.erreur{color:var(--rouge-t);font-weight:600}.erreur:empty{display:none}
+.contact{display:grid;gap:8px;padding:18px 0;border-bottom:1px solid var(--trait)}
+.bandeau{display:grid;gap:10px;margin-bottom:12px;padding:16px 18px;border-radius:var(--r);background:var(--plan2);box-shadow:inset 0 0 0 2px var(--or)}.bandeau>b{font:700 1.3rem/1.15 var(--titre)}.bandeau ul{margin:0;padding-left:20px}
+.membres{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+[aria-busy=true]{opacity:.7}

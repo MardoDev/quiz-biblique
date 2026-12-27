@@ -10,12 +10,14 @@ var THEMES = { Devinette: 'Qui suis-je ?', Question: 'Culture biblique', Histoir
 var INTERVALLES = [1, 3, 7, 16, 35];
 
 /* ---------- Mémoire du téléphone ---------- */
-var CLE = 'quiz-biblique', NEUF = { v: 1, cat: '', nom: '', but: 10, pts: 0, etapes: { E: {}, J: {} }, jours: {}, q: {}, revue: {}, rec: {}, defi: {}, fav: [], badges: {}, regl: { son: true, vib: true, theme: 'sombre', taille: 1, duree: 30, commun: true, mus: true, air: 'tous', volm: 2 }, cours: null, jeux: {}, lus: {}, dec: {}, rev: {}, part: {}, favt: {}, mot: { d: 0, l: [], fini: 0 }, motg: 0, libre: {}, tro: {}, niv: 0, der: '', carte: { s: 0, f: 'p' }, file: [], lac: {}, lire: {}, plan: {}, rdv: {}, notes: {}, deb: '', inst: { d: 0, vu: 0, ok: 0 }, prie: {} };
+var CLE = 'quiz-biblique', NEUF = { v: 1, cat: '', nom: '', but: 10, pts: 0, etapes: { E: {}, J: {} }, jours: {}, q: {}, revue: {}, rec: {}, defi: {}, fav: [], badges: {}, regl: { son: true, vib: true, theme: 'sombre', taille: 1, duree: 30, commun: true, mus: true, air: 'tous', volm: 2 }, cours: null, jeux: {}, lus: {}, dec: {}, rev: {}, part: {}, favt: {}, mot: { d: 0, l: [], fini: 0 }, motg: 0, libre: {}, tro: {}, niv: 0, der: '', carte: { s: 0, f: 'p' }, file: [], lac: {}, lire: {}, plan: {}, rdv: {}, notes: {}, deb: '', inst: { d: 0, vu: 0, ok: 0 }, prie: {}, an: {} };
 var S = lis();
 function copie(o) { return JSON.parse(JSON.stringify(o)); }
 function fusion(o) { var n = copie(NEUF); if (o && typeof o === 'object') Object.keys(n).forEach(function (k) { if (o[k] !== undefined && (n[k] === null || o[k] === null || typeof o[k] === typeof n[k])) n[k] = n[k] && typeof n[k] === 'object' && !Array.isArray(n[k]) ? Object.assign(n[k], o[k]) : o[k]; }); return n; }
 function lis() { try { return fusion(JSON.parse(localStorage.getItem(CLE))); } catch (e) { return copie(NEUF); } }
-function garde() { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} if (typeof bientot === 'function' && suivi) bientot(20000); }
+/* Rend faux, et le dit une fois par minute, si le téléphone refuse d'enregistrer. */
+var panneG = 0;
+function garde() { var ok = true; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) { ok = false; if (Date.now() - panneG > 6e4) { panneG = Date.now(); setTimeout(function () { toast('Le téléphone n’a pas pu enregistrer. Libérez de la place, puis réessayez.'); }, 50); } } if (typeof bientot === 'function' && suivi) bientot(20000); return ok; }
 
 /* ---------- Outils ---------- */
 function h(nom, p) {
@@ -36,10 +38,11 @@ function auj() { return numero(jour()); }
 function dejour(n) { return new Date(n * 864e5).toISOString().slice(0, 10); }
 function hasard(graine) { return function () { graine = (graine + 0x6D2B79F5) | 0; var t = Math.imul(graine ^ graine >>> 15, 1 | graine); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function melange(l, r) { l = l.slice(); r = r || Math.random; for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
-var DESSINS = { note: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z', muet: 'M9 18V9m0-4l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM3 3l18 18', plus: 'M12 5v14M5 12h14', sentier: 'M4 21h9a4 4 0 0 0 0-8h-3a4 4 0 0 1 0-8h5M19 5h.010', jouer: 'M7 4l13 8-13 8z', livre: 'M12 6c-2-2-5-2-9-2v15c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zm0 0v15', courbe: 'M4 20V10m6 10V4m6 16v-7m5 7H3', roue: 'M4 7h10m4 0h2M4 17h2m4 0h10M16 4.500v5M8 14.500v5', croix: 'M6 6l12 12M18 6L6 18', coche: 'M4 12.500l5.500 5.500L20 7', etoile: 'M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z', temps: 'M12 8v5l3 2M9 2h6M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z', calendrier: 'M4 6h16v14H4zM4 11h16M8 3v4m8-4v4', refaire: 'M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5', oeil: 'M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', entrer: 'M13 4h6v16h-6M3 12h11m-4-4l4 4-4 4', voix: 'M5 9v6h4l6 4V5L9 9zM18 9a4 4 0 0 1 0 6', groupe: 'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zm-7 9c0-4 3-6 7-6s7 2 7 6M16 4.500a3.500 3.500 0 0 1 0 6.500m2 3.500c2.500.7 4 2.500 4 5.500', coeur: 'M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 20z', partage: 'M12 15V3m0 0L8 7m4-4l4 4M5 12v8h14v-8', gauche: 'M15 5l-7 7 7 7', mots: 'M3 5h8v6H3zM14 5h7v6h-7zM3 14h5v6H3zM11 14h10v6H11z', loupe: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm5-2l5 5', cadenas: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3', image: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.500 9h.010', hasard: 'M4 4h16v16H4zM8.500 8.500h.010M15.500 8.500h.010M12 12h.010M8.500 15.500h.010M15.500 15.500h.010', ruban: 'M12 14a5.500 5.500 0 1 0 0-11 5.500 5.500 0 0 0 0 11zM8.500 13L7 21l5-2.500L17 21l-1.500-8', cible: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-4.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zm0-4.500h.010', rond: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16z', paires: 'M3 4h8v7H3zM13 13h8v7h-8zM15 7.500h5M4 16.500h5', balance: 'M3 12.500l3.500 3.500L12 9M14 9l6 7M20 9l-6 7', suite: 'M4 6h16M4 11h9M4 18h6m4 0h6m0 0l-3-3m3 3l-3 3', pile: 'M4 5h4v15H4zM10 5h4v15h-4zM16.500 5.500l3.500-1 3 14-3.500 1z', grille: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', installer: 'M12 3v11m0 0l-4-4m4 4l4-4M5 20h14' };
+var DESSINS = { droite: 'M9 5l7 7-7 7', monde: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', lettre: 'M3 6h18v12H3zM3 7l9 7 9-7', note: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z', muet: 'M9 18V9m0-4l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM3 3l18 18', plus: 'M12 5v14M5 12h14', sentier: 'M4 21h9a4 4 0 0 0 0-8h-3a4 4 0 0 1 0-8h5M19 5h.010', jouer: 'M7 4l13 8-13 8z', livre: 'M12 6c-2-2-5-2-9-2v15c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zm0 0v15', courbe: 'M4 20V10m6 10V4m6 16v-7m5 7H3', roue: 'M4 7h10m4 0h2M4 17h2m4 0h10M16 4.500v5M8 14.500v5', croix: 'M6 6l12 12M18 6L6 18', coche: 'M4 12.500l5.500 5.500L20 7', etoile: 'M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z', temps: 'M12 8v5l3 2M9 2h6M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z', calendrier: 'M4 6h16v14H4zM4 11h16M8 3v4m8-4v4', refaire: 'M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5', oeil: 'M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', entrer: 'M13 4h6v16h-6M3 12h11m-4-4l4 4-4 4', voix: 'M5 9v6h4l6 4V5L9 9zM18 9a4 4 0 0 1 0 6', groupe: 'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zm-7 9c0-4 3-6 7-6s7 2 7 6M16 4.500a3.500 3.500 0 0 1 0 6.500m2 3.500c2.500.7 4 2.500 4 5.500', coeur: 'M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 20z', partage: 'M12 15V3m0 0L8 7m4-4l4 4M5 12v8h14v-8', gauche: 'M15 5l-7 7 7 7', mots: 'M3 5h8v6H3zM14 5h7v6h-7zM3 14h5v6H3zM11 14h10v6H11z', loupe: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm5-2l5 5', cadenas: 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3', image: 'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.500 9h.010', hasard: 'M4 4h16v16H4zM8.500 8.500h.010M15.500 8.500h.010M12 12h.010M8.500 15.500h.010M15.500 15.500h.010', ruban: 'M12 14a5.500 5.500 0 1 0 0-11 5.500 5.500 0 0 0 0 11zM8.500 13L7 21l5-2.500L17 21l-1.500-8', cible: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-4.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zm0-4.500h.010', rond: 'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16z', paires: 'M3 4h8v7H3zM13 13h8v7h-8zM15 7.500h5M4 16.500h5', balance: 'M3 12.500l3.500 3.500L12 9M14 9l6 7M20 9l-6 7', suite: 'M4 6h16M4 11h9M4 18h6m4 0h6m0 0l-3-3m3 3l-3 3', pile: 'M4 5h4v15H4zM10 5h4v15h-4zM16.500 5.500l3.500-1 3 14-3.500 1z', grille: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', installer: 'M12 3v11m0 0l-4-4m4 4l4-4M5 20h14' };
 function ic(n, plein) { var s = h('span', { html: '<svg class="i' + (plein ? ' plein' : '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + DESSINS[n] + '"/></svg>' }); return s.firstChild; }
 function flamme() { return h('span', { html: '<svg viewBox="0 0 34 46" aria-hidden="true"><path fill="#d3202e" d="M17 0c3 10 14 15 14 29a14 14 0 0 1-28 3c0-9 6-11 8-18 2 3 3 5 3 8 4-6 5-13 3-22z"/><path fill="#f2b705" d="M18 14c1 9 8 11 8 19a9 9 0 0 1-18 0c0-7 8-9 10-19z"/><path fill="#fff6df" d="M17.500 27c.5 4 4 5 4 9a4.500 4.500 0 0 1-9 0c0-4 4-5 5-9z"/></svg>' }).firstChild; }
-function B(t, f, cl, plus) { return h('button', Object.assign({ cl: 'b' + (cl ? ' ' + cl : ''), type: 'button', clic: f }, plus || {}), t); }
+/* Si l'action prend du temps, le bouton attend sa fin avant de répondre à nouveau. */
+function B(t, f, cl, plus) { return h('button', Object.assign({ cl: 'b' + (cl ? ' ' + cl : ''), type: 'button', clic: function (e) { var b = this, r = f && f.call(b, e); if (r && r.then) { b.disabled = true; b.setAttribute('aria-busy', 'true'); var fin = function () { b.disabled = false; b.removeAttribute('aria-busy'); }; r.then(fin, fin); } } }, plus || {}), t); }
 function jauge(p, nom) { return h('div', { cl: 'jauge', role: 'progressbar', 'aria-label': nom, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': Math.round(p * 100) }, h('i', { style: 'transform:scaleX(' + Math.min(1, p) + ')' })); }
 
 /* Sons courts, fabriqués sur place */
@@ -143,7 +146,7 @@ var JEUX = {
 };
 /*__MODULES__*/
 function theme(t) { lance('theme', THEMES[t], pioche(questions(function (q) { return q[2] === t; }), 10), { t: t }); }
-function rejoue() { var p = P; if (p.mode === 'etape') etape(p.n); else if (p.mode === 'theme') theme(p.t); else if (p.mode === 'saut') saut(p.n); else if (p.mode === 'chap') revise(p.l, p.c); else if (p.mode === 'entr') entraine(p.axe); else if (p.mode === 'quest') questionnaire(p.qz); else JEUX[p.mode](); }
+function rejoue() { var p = P; if (p.mode === 'etape') etape(p.n); else if (p.mode === 'theme') theme(p.t); else if (p.mode === 'saut') saut(p.n); else if (p.mode === 'chap') revise(p.l, p.c); else if (p.mode === 'entr') entraine(p.axe); else if (p.mode === 'quest') questionnaire(p.qz); else if (p.mode === 'jour365') quiz365(p.n365); else JEUX[p.mode](); }
 
 var PERTE = 5;
 function repondu(ex, juste, pts, expire) {
@@ -235,7 +238,7 @@ function ordonne(ex, fin) {
   dessine();
   return [h('p', { cl: 'consigne' }, ex.consigne || 'Remettez le verset dans l’ordre'), h('h1', { cl: 'q', tabindex: -1 }, ex.titre || ex.v[0]), haut, bas, h('div', { style: 'margin-top:auto;padding-top:20px' }, ok)];
 }
-function quitte() { clearInterval(minuteur); clearTimeout(minuteur); arrete(); var k = P ? P.mode : '', o = k === 'chap' ? '#/bible/' + P.l + '/' + P.c : k === 'entr' ? '#/coach'  : !k || k === 'etape' || k === 'saut' ? '#/' : '#/jouer'; if (P && (P.fini || k === 'chrono')) P = null; location.hash = o; }
+function quitte() { clearInterval(minuteur); clearTimeout(minuteur); arrete(); var k = P ? P.mode : '', o = k === 'chap' ? '#/bible/' + P.l + '/' + P.c : k === 'entr' ? '#/coach' : k === 'jour365' ? '#/defi365' : !k || k === 'etape' || k === 'saut' ? '#/' : '#/jouer'; if (P && (P.fini || k === 'chrono')) P = null; location.hash = o; }
 
 /* ---------- Bilan ---------- */
 function bilan() {
@@ -247,6 +250,7 @@ function bilan() {
     if (p.mode === 'chrono') { p.record = p.bons > (S.rec.chrono || 0); if (p.record) S.rec.chrono = p.bons; }
     if (p.mode === 'chap') { p.et = err === 0 ? 3 : err <= 2 ? 2 : p.bons ? 1 : 0; var kc = p.l + '.' + p.c; if (p.et) S.rev[kc] = Math.max(S.rev[kc] || 0, p.et); }
     if (p.mode === 'quest') S.rec['s:' + p.qz] = Math.max(S.rec['s:' + p.qz] || 0, p.bons);
+    if (p.mode === 'jour365' && S.an.d) { S.an.q = S.an.q || {}; if (!S.an.q[p.n365] || +S.an.q[p.n365].split('/')[0] < p.bons) S.an.q[p.n365] = p.bons + '/' + n; }
     p.badges = gains(); S.cours = null; garde(); son([523, 659, 784]);
   }
   if (p.mode === 'etape') { titre = p.et === 3 ? 'Étape parfaite' : 'Étape réussie'; haut = h('div', { cl: 'grandes', role: 'img', 'aria-label': pl(p.et, 'étoile') + ' sur 3' }, [1, 2, 3].map(function (i) { return ic('etoile', i <= p.et); })); txt = p.et === 3 ? 'Aucune erreur : la lumière avance sur le sentier.' : 'Les questions manquées reviendront dans vos révisions.'; }
@@ -264,10 +268,12 @@ function bilan() {
     err ? h('div', {}, h('h2', { style: 'margin-bottom:10px' }, 'À retenir'), p.rates.slice(0, 12).map(function (id) { var e = exercice(id); return !e || e.k === 'paires' ? null : h('details', {}, h('summary', {}, typo(e.k === 'ordre' ? e.titre || e.v[0] : e.k === 'ind' ? 'Qui suis-je ? ' + e.ind[3] : e.q)), h('div', {}, e.a ? h('b', {}, typo(e.a)) : null, h('p', { cl: 'doux' }, typo(e.v[1] || e.sol || 'À lire : ' + e.v[0])), e.v[1] ? h('cite', { cl: 'petit doux' }, e.v[0]) : null)); })) : null,
     h('div', { cl: 'pile', style: 'gap:10px' }, B('Continuer', quitte, '', { id: 'finir' }), p.mode === 'defi' ? B([ic('partage'), 'Partager mon résultat'], function () { partage('Quiz biblique, défi du ' + new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) + ' : ' + p.bons + '/' + n + '\n' + p.traces.replace(/1/g, '🟨').replace(/0/g, '⬛')); }, 'second') : B('Rejouer', rejoue, 'second'), p.mode === 'chrono' ? null : B([ic('coeur'), 'Méditer et prier un instant'], function () { recueille(p); }, 'nu'))));
 }
+/* Fermer la fenêtre de partage n'est pas une panne ; tout autre échec est dit. */
+function rateP(e) { if (e && (e.name === 'AbortError' || /cancel/i.test(e.message || ''))) return; toast('Le partage n’a pas abouti.'); }
 function partage(t, lien) {
   var u = lien || adresse();
-  if (NATIF) { adulte(function () { PL.Share.share({ text: t + '\n' + u, dialogTitle: 'Partager' }).catch(function () {}); }); return; }
-  if (navigator.share) navigator.share({ text: t, url: u || undefined }).catch(function () {});
+  if (NATIF) { adulte(function () { PL.Share.share({ text: t + '\n' + u, dialogTitle: 'Partager' }).catch(rateP); }); return; }
+  if (navigator.share) navigator.share({ text: t, url: u || undefined }).catch(rateP);
   else if (navigator.clipboard) navigator.clipboard.writeText(t + (u ? '\n' + u : '')).then(function () { toast('Copié. Vous pouvez le coller dans un message.'); }, function () { toast('Le partage n’est pas disponible ici.'); });
   else toast('Le partage n’est pas disponible ici.');
 }
@@ -284,7 +290,7 @@ function partageAppli() {
 var allume = -1;
 function tete() { var n = serie(), d = dujour(); return h('div', { cl: 'tete' }, h('div', { cl: 'serie num' + (d ? '' : ' froid'), role: 'img', 'aria-label': 'Série de ' + pl(n, 'jour') }, flamme(), String(n)), h('div', { cl: 'but' }, h('span', { cl: 'num' }, h('b', { style: 'font-weight:600' }, d >= S.but ? 'Objectif du jour atteint' : 'Objectif du jour'), Math.min(d, S.but) + '/' + S.but), jauge(d / S.but, 'Objectif du jour')), boutonM(), h('a', { cl: 'rond', href: '#/reglages', 'aria-label': 'Réglages' }, ic('roue'))); }
 function ecranSentier() {
-  var E = D.p[S.cat], T = S.etapes[S.cat], cur = E.findIndex(function (e, i) { return !T[i]; }), page = [tete(), inviter(), rendezvous()], PAS = 112;
+  var E = D.p[S.cat], T = S.etapes[S.cat], cur = E.findIndex(function (e, i) { return !T[i]; }), page = [tete(), bandeau(), inviter(), rendezvous(), carte365(), S.cat === 'J' ? h('a', { cl: 'ligneA', href: '#/actus' }, ic('monde'), 'Actualités chrétiennes') : null], PAS = 112;
   if (cur < 0) cur = E.length;
   if (S.cours && S.cours.cat === S.cat && S.cours.i > 0) page.push(h('button', { cl: 'jeu phare', type: 'button', style: 'margin-top:12px', clic: function () { reprends(); location.hash = '#/partie'; } }, ic('jouer', true), h('b', {}, 'Reprendre la partie'), h('small', {}, typo(S.cours.titre) + ', question ' + (S.cours.i + 1) + ' sur ' + S.cours.file.length)));
   [1, 2, 3, 4].forEach(function (n) {
@@ -362,12 +368,13 @@ function ecranReglages() {
     seg('Objectif par jour', [[10, '10'], [20, '20'], [30, '30'], [50, '50']], S.but, function (v) { S.but = v; }),
     seg('Apparence', [['sombre', 'Sombre'], ['clair', 'Clair'], ['auto', 'Automatique']], S.regl.theme, function (v) { S.regl.theme = v; }),
     seg('Taille du texte', [[1, 'Normale'], [1.15, 'Grande'], [1.3, 'Très grande']], S.regl.taille, function (v) { S.regl.taille = v; }),
-    h('div', {}, inter('Sons', 'son'), inter('Vibrations', 'vib'), inter('Compteurs communs (partages, prières)', 'commun')),
+    h('div', {}, inter('Sons', 'son'), inter('Vibrations', 'vib'), inter('Compteurs communs (partages, prières, défi)', 'commun'), interAvis()),
     musicale() ? h('a', { cl: 'b second', href: '#/musique', style: 'text-decoration:none' }, ic('note'), 'Musique de fond') : null,
     h('div', { cl: 'pile', style: 'gap:10px' }, h('h2', {}, 'Sauvegarde'), h('p', { cl: 'doux' }, suivi ? 'Votre progression se synchronise entre vos appareils avec votre code personnel.' : 'Votre progression reste sur ce téléphone. Synchronisez-la, ou enregistrez-la dans un fichier avant de changer d’appareil.'), suiviPossible() ? h('a', { cl: 'b second', href: '#/suivi', style: 'text-decoration:none' }, 'Ma progression partout') : null, B('Enregistrer ma progression', exporte, 'second'), B('Retrouver une progression', function () { fichier.click(); }, 'second'), fichier, B('Tout effacer', effacer, 'nu')),
+    B([ic('refaire'), 'Chercher une mise à jour'], chercheVersion, 'second'), h('a', { cl: 'b second', href: '#/contact', style: 'text-decoration:none' }, ic('lettre'), 'Nous contacter'),
     h('a', { cl: 'b second', href: '#/apropos', style: 'text-decoration:none' }, 'À propos, sources et vie privée'), h('div', { cl: 'voisins' }, h('a', { cl: 'b nu', href: '#/admin' }, 'Administrateur'), h('a', { cl: 'b nu', href: '#/pasteur' }, 'Pasteur'))), signature()];
 }
-function exporte() { if (window.APERCU) { toast('Disponible dans l’application installée.'); return; } if (NATIF) { ecris('CACHE', 'quiz-biblique-' + jour() + '.json', btoa(unescape(encodeURIComponent(JSON.stringify(S))))).then(function (r) { return PL.Share.share({ files: [r.uri], dialogTitle: 'Enregistrer ma progression' }); }).catch(function () {}); return; } var a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })), download: 'quiz-biblique-' + jour() + '.json' }); document.body.append(a); a.click(); a.remove(); }
+function exporte() { if (window.APERCU) { toast('Disponible dans l’application installée.'); return; } if (NATIF) { ecris('CACHE', 'quiz-biblique-' + jour() + '.json', btoa(unescape(encodeURIComponent(JSON.stringify(S))))).then(function (r) { return PL.Share.share({ files: [r.uri], dialogTitle: 'Enregistrer ma progression' }); }).catch(function (e) { if (!/cancel/i.test(e && e.message || '')) toast('L’enregistrement n’a pas abouti.'); }); return; } var a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })), download: 'quiz-biblique-' + jour() + '.json' }); document.body.append(a); a.click(); a.remove(); }
 function effacer() { feuille('Effacer toute la progression ?', [h('p', {}, 'Étapes, points, lectures, notes et versets gardés seront supprimés de ce téléphone. On ne peut pas revenir en arrière.' + (suivi ? ' La copie en ligne reste : notez votre code ' + beauCode(suivi.code) + ' pour la retrouver, ou supprimez-la d’abord dans « Ma progression partout ».' : ''))], [B('Tout effacer', function () { suivi = null; gardeSuivi(); S = copie(NEUF); P = null; oublie(); poses = {}; try { localStorage.removeItem(CLES + '-poses'); } catch (e) {} garde(); apparence(); ferme(); location.hash = '#/'; rend(); }), B('Annuler', ferme, 'second')]); }
 /* Le logo a des parties blanches : il garde un fond noir, même sur l'écran clair. */
 function signature() { return h('div', { cl: 'signature' }, h('img', { src: 'icones/wm.png', alt: '', width: 90, height: 59 }), h('p', {}, 'Développé par ', h('b', {}, 'W&M Enterprise'))); }
@@ -390,7 +397,7 @@ function ecranAPropos() {
 }
 var choixCat = '';
 function ecranAccueil() {
-  var ok = B('Commencer', function () { S.cat = choixCat; garde(); location.hash = '#/'; rend(); }, '', { disabled: !choixCat }), deja = suiviPossible() ? h('a', { cl: 'lien2', href: '#/suivi', style: 'justify-self:center;text-align:center' }, 'J’ai déjà une progression') : null;
+  var ok = B('Commencer', function () { S.cat = choixCat; garde(); if (!/^#\/(defi365|cercle)/.test(location.hash)) location.hash = '#/'; rend(); }, '', { disabled: !choixCat }), deja = suiviPossible() ? h('a', { cl: 'lien2', href: '#/suivi', style: 'justify-self:center;text-align:center' }, 'J’ai déjà une progression') : null;
   return h('main', { cl: 'accueil' }, inviter(), h('div', { cl: 'lampe' }, flamme()), h('div', { cl: 'pile', style: 'gap:10px' }, h('h1', { tabindex: -1 }, 'Quiz biblique'), h('p', {}, typo('« Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. »')), h('p', { cl: 'doux' }, 'Psaume 119:105'), h('p', {}, 'Jouez, découvrez des versets, lisez toute la Bible, et prenez chaque jour un moment avec Dieu.')),
     h('div', { cl: 'gc', style: 'margin-top:auto' }, h('p', { style: 'font-weight:600' }, typo('Pour qui sont les questions ?')), [['E', 'Enfants', 'Personnages et récits les plus connus'], ['J', 'Jeunes et adultes', 'Des bases aux passages moins connus']].map(function (c) { return h('button', { type: 'button', 'aria-pressed': String(choixCat === c[0]), clic: function () { choixCat = c[0]; [].forEach.call(this.parentNode.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', 'false'); }); this.setAttribute('aria-pressed', 'true'); ok.disabled = false; } }, h('b', {}, c[1]), h('small', {}, c[2])); })), ok, deja, signature());
 }
@@ -420,7 +427,7 @@ function ios() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigat
 var APK = SITE + 'telecharger/quiz-biblique.apk';
 function apkPossible() { return !NATIF && !ios() && !window.APERCU; }
 function proposeApk() {
-  feuille('Installer le fichier APK', [h('ol', {}, h('li', {}, mobile() ? 'Téléchargez le fichier, puis ouvrez-le.' : 'Ouvrez ce site sur votre téléphone Android, ou envoyez-lui le fichier.'), h('li', {}, typo('Si Android le demande, autorisez votre navigateur à installer des applications.')), h('li', {}, typo('Touchez « Installer ».'))), h('p', { cl: 'doux' }, 'Environ __APK__ Mo, pour Android 8 ou plus récent. Musiques et Bible comprises, sans Internet. Pour y retrouver votre progression, activez d’abord « Ma progression partout » ici, puis écrivez votre code dans l’application. Ce fichier ne se met pas à jour seul, contrairement au site installé.')], [h('a', { cl: 'b', href: APK, download: 'quiz-biblique.apk', style: 'text-decoration:none' }, ic('installer'), 'Télécharger l’APK'), B('Fermer', ferme, 'nu')]);
+  feuille('Installer le fichier APK', [h('ol', {}, h('li', {}, mobile() ? 'Téléchargez le fichier, puis ouvrez-le.' : 'Ouvrez ce site sur votre téléphone Android, ou envoyez-lui le fichier.'), h('li', {}, typo('Si Android le demande, autorisez votre navigateur à installer des applications.')), h('li', {}, typo('Touchez « Installer ».'))), h('p', { cl: 'doux' }, 'Environ __APK__ Mo, pour Android 8 ou plus récent. Musiques et Bible comprises, sans Internet. Pour y retrouver votre progression, activez d’abord « Ma progression partout » ici, puis écrivez votre code dans l’application. Il se met ensuite à jour depuis l’application.')], [h('a', { cl: 'b', href: APK, download: 'quiz-biblique.apk', style: 'text-decoration:none' }, ic('installer'), 'Télécharger l’APK'), B('Fermer', ferme, 'nu')]);
 }
 function installable() { return !NATIF && !autonome() && !window.APERCU; }
 function installe() {
@@ -438,7 +445,7 @@ var bulle, finBulle;
 function toast(t, lib, f) { if (bulle) bulle.remove(); clearTimeout(finBulle); bulle = h('div', { cl: 'toast', role: 'status' }, t, lib ? h('button', { type: 'button', clic: f }, lib) : null); document.body.append(bulle); if (!lib) finBulle = setTimeout(function () { bulle.remove(); }, 3200); }
 
 /* ---------- Navigation ---------- */
-var ROUTES = { '': ecranSentier, jouer: ecranJouer, versets: ecranVersets, bible: ecranBible, recherche: ecranRecherche, carte: ecranCarte, v: ecranVerset, mot: ecranMot, coach: ecranCoach, recompenses: ecranRecompenses, certificat: ecranCertificat, rendezvous: ecranRendezvous, plans: ecranPlans, carnet: ecranCarnet, progres: ecranProgres, admin: ecranAdmin, pasteur: ecranPasteur, prieres: ecranPrieres, priere: ecranPriere, recueil: ecranRecueil, groupe: ecranGroupe, alavoix: ecranVoix, lecteurs: ecranLecteurs, reglages: ecranReglages, musique: ecranMusique, suivi: ecranSuivi, apropos: ecranAPropos };
+var ROUTES = { '': ecranSentier, jouer: ecranJouer, versets: ecranVersets, bible: ecranBible, recherche: ecranRecherche, carte: ecranCarte, v: ecranVerset, mot: ecranMot, coach: ecranCoach, recompenses: ecranRecompenses, certificat: ecranCertificat, rendezvous: ecranRendezvous, plans: ecranPlans, carnet: ecranCarnet, progres: ecranProgres, admin: ecranAdmin, pasteur: ecranPasteur, prieres: ecranPrieres, priere: ecranPriere, recueil: ecranRecueil, groupe: ecranGroupe, alavoix: ecranVoix, lecteurs: ecranLecteurs, reglages: ecranReglages, musique: ecranMusique, defi365: ecranDefi365, cercle: ecranCercle, actus: ecranActus, contact: ecranContact, suivi: ecranSuivi, apropos: ecranAPropos };
 var ONGLETS = [['', 'Sentier', 'sentier'], ['jouer', 'Jouer', 'jouer'], ['bible', 'Bible', 'livre'], ['versets', 'Versets', 'coeur'], ['progres', 'Progrès', 'courbe']];
 function rend(garder) {
   var r = location.hash.replace(/^#\/?/, ''), y = scrollY, p = r.split('/'), vue; ferme(); r = p[0];
@@ -479,31 +486,30 @@ function ecris(ou, nom, b64) { return PL.Filesystem.writeFile({ path: nom, data:
 var dernier = jour(); document.addEventListener('visibilitychange', function () { if (!document.hidden && jour() !== dernier) { dernier = jour(); if (location.hash !== '#/partie' && !ici()) rend(true); } });
 matchMedia('(prefers-color-scheme:light)').addEventListener('change', apparence);
 addEventListener('online', function () { envoie(); nouveautes(); });
-applique(); apparence(); rend(); ouverture(); setTimeout(function () { nouveautes(); }, 1500);
+applique(); apparence(); rend(); ouverture(); if (S.an.d) annonce365(4000); setTimeout(function () { nouveautes(); }, 1500);
 /* Hors d'une partie ou d'une saisie, une nouvelle version peut s'installer seule. */
-function libre() { return !voile && !salle && !/^#\/(partie|mot|salle|groupe|alavoix|lecteurs|admin|pasteur|rendezvous|recueil|carte)/.test(location.hash); }
-/* Android : la version suivante est téléchargée et vérifiée par Maj.java, puis lancée à l'accueil ou au prochain démarrage. */
+function libre() { return !voile && !salle && !/^#\/(cercle|partie|mot|salle|groupe|alavoix|lecteurs|admin|pasteur|rendezvous|recueil|carte)/.test(location.hash); }
+/* Android : la version suivante est téléchargée et vérifiée par Maj.java, puis lancée par le bouton « Mettre à jour » ou au prochain démarrage. */
 if (NATIF && PL.Maj) {
-  var vuMaj = 0, majPrete = false, lanceMaj = function () { if (majPrete && libre() && !location.hash.replace(/^#\/?/, '')) { majPrete = false; PL.Maj.applique(); } };
-  var chercheMaj = function () {
-    if (majPrete) { lanceMaj(); return; }
-    if (Date.now() - vuMaj < 6e5) return;
-    vuMaj = Date.now(); PL.Maj.cherche().then(function (r) { if (r.etat === 'prete') { majPrete = true; lanceMaj(); } else if (r.etat === 'apk') toast('Une nouvelle version Android est à télécharger sur le site.'); }).catch(function () { vuMaj = 0; });
+  var vuMaj = 0, chercheMaj = function () {
+    if (majEtat || Date.now() - vuMaj < 6e5) return;
+    vuMaj = Date.now(); PL.Maj.cherche().then(function (r) { if (r.etat === 'prete') majPreteA(function () { PL.Maj.applique(); }); else if (r.etat === 'apk') toast('Une nouvelle version Android est à télécharger sur le site.'); }).catch(function () { vuMaj = 0; });
   };
   setTimeout(function () { if (app.firstElementChild) PL.Maj.demarree(); }, 1200);
-  setTimeout(chercheMaj, 5000); addEventListener('online', chercheMaj); addEventListener('hashchange', function () { setTimeout(lanceMaj, 300); });
+  setTimeout(chercheMaj, 5000); addEventListener('online', chercheMaj);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) chercheMaj(); });
 }
 if (!NATIF && 'serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.APERCU) {
   var ancien = navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').then(function (g) {
-    // La nouvelle version s'installe seule si rien n'est en cours ; sinon on la propose.
-    function pret(w) { if (!w || !ancien) return; if (libre()) { w.postMessage('maintenant'); return; } toast('Une nouvelle version est prête.', 'Actualiser', function () { w.postMessage('maintenant'); }); }
+    // La nouvelle version attend le bouton « Mettre à jour ». Sans réponse, elle s'installe à la prochaine ouverture.
+    function pret(w) { if (!w || !ancien) return; majPreteA(function () { (g.waiting || w).postMessage('maintenant'); }); }
     if (g.waiting) pret(g.waiting);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { if (g.waiting) pret(g.waiting); else g.update().catch(function () {}); } });
     g.addEventListener('updatefound', function () { var w = g.installing; w.addEventListener('statechange', function () { if (w.state === 'installed') pret(w); }); });
   }).catch(function () {});
   navigator.serviceWorker.addEventListener('controllerchange', function () { if (ancien) location.reload(); ancien = true; });
+  if (avisPossible()) veilleMaj();
   // La Bible entière arrive ensuite en arrière-plan, pour la lire sans Internet.
   var co = navigator.connection; if (!co || !co.saveData) navigator.serviceWorker.ready.then(function (g) { setTimeout(function () { if (g.active) g.active.postMessage('bible'); }, 4000); });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
