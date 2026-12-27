@@ -46,7 +46,7 @@ function ecranGroupe(p) {
   if (c || p[1] === 'entrer') return ecranEntrer(c, reprise);
   return [retour(S.cat ? '#/jouer' : '#/', 'Jeu en groupe'), h('p', {}, 'Chacun joue sur son téléphone, tous sur la même question. Les erreurs éliminent, jusqu’à la finale à trois.'),
     h('div', { cl: 'jeux' }, reprise || null, jeu('groupe', 'Créer une partie', 'Vous êtes le modérateur : vous invitez, vous lancez les questions et vous voyez les réponses.', '#/groupe/creer', '', false, !reprise), jeu('entrer', 'Rejoindre une partie', 'Avec le code et le mot de passe envoyés par le modérateur.', '#/groupe/entrer')),
-    h('h2', { cl: 'titre2' }, 'Sans téléphone pour les joueurs'), h('div', { cl: 'jeux' }, jeu('voix', 'Lire les questions', 'À voix haute, une par une, avec la réponse sous vos yeux.', '#/alavoix'), jeu('livre', 'Lecteurs de la Bible', 'Un verset connu tiré au hasard, à lire ou à retrouver.', '#/lecteurs'))];
+    h('h2', { cl: 'titre2' }, 'Sans téléphone pour les joueurs'), h('div', { cl: 'jeux' }, jeu('voix', 'Lire les questions', 'À voix haute, une par une, avec la réponse sous vos yeux.', '#/alavoix'), jeu('pile', 'Liste des questions et réponses', 'Toutes les questions, avec la réponse et le verset, par thème et par niveau.', '#/questions'), jeu('livre', 'Lecteurs de la Bible', 'Un verset connu tiré au hasard, à lire ou à retrouver.', '#/lecteurs'))];
 }
 var MOTS = ['agneau', 'arche', 'berger', 'blé', 'cèdre', 'colombe', 'désert', 'étoile', 'figuier', 'harpe', 'jardin', 'jourdain', 'lampe', 'lion', 'lumière', 'manne', 'moisson', 'olivier', 'palmier', 'pêcheur', 'perle', 'rocher', 'semeur', 'source', 'temple', 'trompette', 'vigne', 'voile'].map(nu);
 var reglG = { cat: '', aff: 'complet', dur: 20, ind: 7, cible: 12, auto: true, qz: '' };
@@ -255,7 +255,7 @@ function vueHote() {
     corps = [h('dl', { cl: 'sesame' }, h('div', {}, h('dt', {}, 'Code'), h('dd', { cl: 'num' }, salle.code)), h('div', {}, h('dt', {}, 'Mot de passe'), h('dd', {}, salle.mdp))), B([ic('partage'), 'Envoyer l’invitation'], invitation, 'second'),
       h('h2', { cl: 'titre2' }, presents.length ? pl(presents.length, 'joueur') : 'Personne pour le moment'), presents.length ? h('ul', { cl: 'joueurs' }, presents.map(function (j) { return h('li', {}, h('b', {}, j.nom), h('button', { cl: 'rond', type: 'button', 'aria-label': 'Retirer ' + j.nom, clic: function () { agis('retirer', j.p); } }, ic('croix'))); })) : h('p', { cl: 'doux', style: 'margin-top:8px' }, 'Les joueurs apparaissent ici dès qu’ils entrent. Il en faut au moins deux, quatre ou plus pour les tours avant la finale.')];
     act.push(bouton('Commencer', 'commencer', '', presents.length < 2));
-    return [haut, corps, h('div', { cl: 'actions' }, act), lenteur()];
+    return [haut, corps, h('div', { cl: 'actions' }, act, B('Questions et réponses', feuilleL, 'nu')), lenteur()];
   }
   if (p === 'podium') return [haut, h('div', { cl: 'centre' }, podiumG(vg.cl)), h('div', { cl: 'actions' }, bouton([ic('coeur'), 'Méditer et prier ensemble'], 'prier'), B('Fermer la partie', function () { fermeSalle(); }, 'second'), h('p', { cl: 'doux petit' }, 'Les prénoms seront effacés du serveur.'))];
   if (p === 'recueil') return [haut, h('div', { cl: 'centre' }, pageMoment(G.mom), G.sil ? silenceP('') : null), h('div', { cl: 'actions' }, G.sil ? null : bouton('Une minute de silence pour tous', 'silence', 'second'), B('Fermer la partie', function () { fermeSalle(); }))];
@@ -274,7 +274,7 @@ function vueHote() {
   }
   var ETAT = { jeu: 'En jeu', barrage: 'Barrage', sorti: 'Éliminé' };
   function inverse(t, k) { return h('button', { cl: 'inter', type: 'button', role: 'switch', id: 'c_' + k, 'aria-checked': String(!!G[k]), clic: function () { agis(k); } }, t, h('i')); }
-  return [haut, corps, h('div', { cl: 'actions' }, act), lenteur(), h('div', { style: 'margin-top:20px' }, inverse('Avancer automatiquement', 'auto'), inverse('Une erreur élimine, dès le tour 3', 'strict')),
+  return [haut, corps, h('div', { cl: 'actions' }, act), lenteur(), h('div', { style: 'margin-top:20px' }, inverse('Avancer automatiquement', 'auto'), inverse('Une erreur élimine, dès le tour 3', 'strict'), B('Questions et réponses', feuilleL, 'nu')),
     h('details', {}, h('summary', {}, 'Joueurs et points'), h('div', {}, h('ul', { cl: 'joueurs' }, G.J.slice().sort(function (a, b) { return (a.vie === 'sorti') - (b.vie === 'sorti') || b.fp - a.fp || b.pts - a.pts; }).map(function (j) {
       return h('li', {}, h('b', {}, j.nom), h('small', {}, (j.parti ? 'Parti' : j.tard ? 'Arrivé après le début' : ETAT[j.vie] + (j.vie === 'jeu' && j.err ? ', 1 erreur' : '')) + ', ' + pl(j.pts, 'point')), j.parti ? null : j.libre ? h('small', {}, 'Nom libéré') : h('button', { cl: 'lien2', type: 'button', 'aria-label': 'Libérer le nom de ' + j.nom, clic: function () { agis('liberer', j.p); } }, 'Libérer'));
     })), h('p', { cl: 'doux petit' }, typo('« Libérer » permet à un joueur de revenir avec un autre téléphone, sous le même nom.')))) ];
@@ -292,6 +292,7 @@ var lect = { cat: '', niv: 0, L: [], i: -1, cache: false, vu: false };
 /* Difficulté croissante : un niveau de plus toutes les cinq questions. */
 function litSuivante() { if (lect.i < lect.L.length - 1) lect.i++; else { var d = lect.L[lect.L.length - 1], q = tire(lect.cat, lect.niv || Math.min(4, 1 + Math.floor(lect.L.length / 5)), d && d.type, lect.L.map(function (x) { return x.id; })); if (!q) { toast('Toutes les questions ont été lues.'); return; } lect.L.push(q); lect.i = lect.L.length - 1; } lect.vu = false; rend(); }
 function ecranVoix() {
+  if (joueurG()) return refuseG('Lire les questions');
   lect.cat = lect.cat || S.cat || 'J'; var q = lect.L[lect.i], voit = !lect.cache || lect.vu;
   function choix(t, l, k) { return h('fieldset', {}, h('legend', {}, t), h('div', { cl: 'seg' + (l.length > 4 ? ' trois3' : '') }, l.map(function (o) { return h('button', { type: 'button', 'aria-pressed': String(lect[k] === o[0]), clic: function () { if (k === 'cat' && lect.cat !== o[0]) { lect.L = []; lect.i = -1; } lect[k] = o[0]; lect.vu = false; rend(true); } }, o[1]); }))); }
   return [retour('#/groupe', 'Lire les questions'), q ? h('section', { cl: 'voix' }, h('p', { cl: 'consigne' }, 'Question ' + (lect.i + 1) + (q.n === 'F' ? ', devinette' : ', niveau ' + q.n)), questionG(q.q), q.ind ? h('ol', { cl: 'indices' }, q.ind.map(function (x, i) { return h('li', {}, h('b', {}, String(4 - i)), typo(x)); })) : null,

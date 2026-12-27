@@ -445,7 +445,7 @@ var bulle, finBulle;
 function toast(t, lib, f) { if (bulle) bulle.remove(); clearTimeout(finBulle); bulle = h('div', { cl: 'toast', role: 'status' }, t, lib ? h('button', { type: 'button', clic: f }, lib) : null); document.body.append(bulle); if (!lib) finBulle = setTimeout(function () { bulle.remove(); }, 3200); }
 
 /* ---------- Navigation ---------- */
-var ROUTES = { '': ecranSentier, jouer: ecranJouer, versets: ecranVersets, bible: ecranBible, recherche: ecranRecherche, carte: ecranCarte, v: ecranVerset, mot: ecranMot, coach: ecranCoach, recompenses: ecranRecompenses, certificat: ecranCertificat, rendezvous: ecranRendezvous, plans: ecranPlans, carnet: ecranCarnet, progres: ecranProgres, admin: ecranAdmin, pasteur: ecranPasteur, prieres: ecranPrieres, priere: ecranPriere, recueil: ecranRecueil, groupe: ecranGroupe, alavoix: ecranVoix, lecteurs: ecranLecteurs, reglages: ecranReglages, musique: ecranMusique, defi365: ecranDefi365, cercle: ecranCercle, actus: ecranActus, contact: ecranContact, suivi: ecranSuivi, apropos: ecranAPropos };
+var ROUTES = { '': ecranSentier, jouer: ecranJouer, versets: ecranVersets, bible: ecranBible, recherche: ecranRecherche, carte: ecranCarte, v: ecranVerset, mot: ecranMot, coach: ecranCoach, recompenses: ecranRecompenses, certificat: ecranCertificat, rendezvous: ecranRendezvous, plans: ecranPlans, carnet: ecranCarnet, progres: ecranProgres, admin: ecranAdmin, pasteur: ecranPasteur, prieres: ecranPrieres, priere: ecranPriere, recueil: ecranRecueil, groupe: ecranGroupe, questions: ecranQuestions, alavoix: ecranVoix, lecteurs: ecranLecteurs, reglages: ecranReglages, musique: ecranMusique, defi365: ecranDefi365, cercle: ecranCercle, actus: ecranActus, contact: ecranContact, suivi: ecranSuivi, apropos: ecranAPropos };
 var ONGLETS = [['', 'Sentier', 'sentier'], ['jouer', 'Jouer', 'jouer'], ['bible', 'Bible', 'livre'], ['versets', 'Versets', 'coeur'], ['progres', 'Progrès', 'courbe']];
 function rend(garder) {
   var r = location.hash.replace(/^#\/?/, ''), y = scrollY, p = r.split('/'), vue; ferme(); r = p[0];
@@ -453,6 +453,7 @@ function rend(garder) {
   if (!S.cat && r === 'pasteur') { app.replaceChildren(h('main', { cl: 'page' }, ecranPasteur(p))); return; }
   if (!S.cat && r === 'v') { app.replaceChildren(h('main', { cl: 'page' }, ecranVerset(p))); return; }
   if (!S.cat && r === 'suivi') { app.replaceChildren(h('main', { cl: 'page' }, ecranSuivi(p))); return; }
+  if (!S.cat && /^(questions|alavoix|lecteurs)$/.test(r)) { app.replaceChildren(h('main', { cl: 'page' }, ROUTES[r](p))); return; }
   if (!S.cat && r === 'groupe') { app.replaceChildren(h('main', { cl: 'page' }, ecranGroupe(p))); return; }
   if (r === 'salle') { clearInterval(minuteur); clearTimeout(minuteur); arrete(); app.replaceChildren(ecranSalle()); app.dataset.phase = phase(); animeG(); scrollTo(0, 0); return; }
   if (!S.cat) { app.replaceChildren(ecranAccueil()); return; }
