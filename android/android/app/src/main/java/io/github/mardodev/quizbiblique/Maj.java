@@ -109,14 +109,29 @@ final class Maj {
         p.edit().putInt("essais", ESSAIS).commit();
     }
 
-    /** Cherche une version plus récente et la prépare. Rend « rien », « prete » ou « apk » (nouvel APK nécessaire). */
-    String cherche() throws Exception {
+    /** La liste des fichiers en ligne, refusée si sa signature n'est pas la nôtre. */
+    private JSONObject liste() throws Exception {
         JSONObject enveloppe = new JSONObject(new String(telecharge("maj.json?t=" + System.currentTimeMillis(), 1 << 20), StandardCharsets.UTF_8));
         byte[] texte = enveloppe.getString("d").getBytes(StandardCharsets.UTF_8);
         if (!signe(texte, Base64.decode(enveloppe.getString("s"), Base64.DEFAULT))) throw new IOException("signature");
-        JSONObject d = new JSONObject(new String(texte, StandardCharsets.UTF_8));
+        return new JSONObject(new String(texte, StandardCharsets.UTF_8));
+    }
+
+    private boolean plusRecente(long n) {
+        return n > Math.max(embarque(), actif()) && n > p.getLong("refuse", 0);
+    }
+
+    /** Numéro de la version plus récente en ligne, sans la télécharger, ou 0. */
+    long nouvelle() throws Exception {
+        long n = liste().getLong("n");
+        return plusRecente(n) ? n : 0;
+    }
+
+    /** Cherche une version plus récente et la prépare. Rend « rien », « prete » ou « apk » (nouvel APK nécessaire). */
+    String cherche() throws Exception {
+        JSONObject d = liste();
         long n = d.getLong("n");
-        if (n <= Math.max(embarque(), actif()) || n <= p.getLong("refuse", 0)) return "rien";
+        if (!plusRecente(n)) return "rien";
         if (d.getInt("a") > NIVEAU) return "apk";
         if (n == p.getLong("pret", 0) && present(n)) return "prete";
 

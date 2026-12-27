@@ -18,6 +18,8 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         if (BuildConfig.DEBUG && getIntent().hasExtra("site")) Maj.site = getIntent().getStringExtra("site");
         registerPlugin(MajPlugin.class);
+        registerPlugin(CalmePlugin.class);
+        registerPlugin(AvisPlugin.class);
         String dossier = new Maj(this).demarre();
         if (dossier != null) bridgeBuilder.setServerPath(new ServerPath(ServerPath.PathType.BASE_PATH, dossier));
         super.onCreate(savedInstanceState);

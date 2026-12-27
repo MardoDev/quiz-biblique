@@ -58,6 +58,24 @@ try {
   version = 'malsignee'; ok(await cherche() === 'refus', 'une liste mal signée est refusée');
   version = 'bonne'; ok(await cherche() === 'rien', 'la même version n’est pas reprise');
   await lance(LOCAL); ok(await attend('window.V === 2'), 'version 2 toujours là après un redémarrage'); await d(1500);
+
+  // Avis de nouvelle version, application en arrière-plan.
+  ok((await js("Capacitor.Plugins.Avis.etat()")).actif === false, 'l’avis est éteint tant que la personne ne l’active pas');
+  adb('shell', 'pm', 'grant', ID, 'android.permission.POST_NOTIFICATIONS'); ok((await js("Capacitor.Plugins.Avis.active()")).actif === true, 'avis activé'); await d(3000);
+  const avis = () => adb('shell', 'dumpsys', 'notification', '--noredact').includes('Nouvelle version du Quiz biblique'); const tache = async () => { adb('shell', 'cmd', 'jobscheduler', 'run', '-f', ID, '41'); await d(5000); };
+  await tache(); ok(!avis(), 'aucun avis quand la version est à jour');
+  version = 'cassee'; adb('shell', 'input', 'keyevent', 'HOME'); await d(1000); await tache(); ok(avis(), 'avis reçu quand le site change'); adb('shell', 'cmd', 'statusbar', 'expand-notifications'); await d(1500); photo('8-avis'); adb('shell', 'cmd', 'statusbar', 'collapse');
+  ok((await js("Capacitor.Plugins.Avis.coupe()")).actif === false && !adb('shell', 'dumpsys', 'jobscheduler', ID).includes('/41'), 'avis coupé, plus de tâche'); adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`); await d(1500);
+
+  // Lecture paisible : « Ne pas déranger » suit la lecture et revient toujours.
+  const zen = () => adb('shell', 'settings', 'get', 'global', 'zen_mode').trim(), calme = (m) => js(`Capacitor.Plugins.Calme.${m}()`);
+  let e = await calme('entre'); ok(!e.droit && !e.coupe && zen() === '0', 'sans l’accès, rien n’est coupé et l’application le sait');
+  adb('shell', 'cmd', 'notification', 'allow_dnd', ID); e = await calme('entre'); ok(e.droit && e.coupe && zen() !== '0', 'notifications coupées pendant la lecture'); photo('9-calme');
+  adb('shell', 'input', 'keyevent', 'HOME'); await d(1500); ok(zen() === '0', 'rendu dès que l’application n’est plus à l’écran');
+  adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`); await d(1500); ok(zen() !== '0', 'repris au retour'); await calme('sort'); await d(800); ok(zen() === '0', 'rendu à la fin de la lecture');
+  await calme('entre'); await d(500); adb('shell', 'run-as', ID, 'kill', '-9', adb('shell', 'pidof', ID).trim()); await d(1500); await lance(LOCAL); await attend('window.V === 2'); await d(1000); ok(zen() === '0', 'rendu après un arrêt brutal');
+  adb('shell', 'cmd', 'notification', 'set_dnd', 'priority'); await d(500); await calme('entre'); await calme('sort'); await d(800); ok(zen() !== '0', 'le « Ne pas déranger » de la personne est gardé'); adb('shell', 'cmd', 'notification', 'set_dnd', 'off');
+  adb('shell', 'cmd', 'notification', 'disallow_dnd', ID); await d(500); await lance(LOCAL); await attend('window.V === 2'); await d(1500);
   version = 'cassee'; ok(await cherche() === 'prete', 'version cassée, mais bien signée, téléchargée');
   await js('Capacitor.Plugins.Maj.applique()').catch(() => {}); ok(await attend('window.V === 3', 15000), 'version cassée lancée');
   ok(await attend('window.V === 2', 60000), 'retour automatique à la version 2'); photo('4-retour');
@@ -67,7 +85,8 @@ try {
   // 3. L'APK public, tel que les gens l'installent : il doit passer seul à la version du site.
   adb('uninstall', ID); adb('install', new URL('../../docs/telecharger/quiz-biblique.apk', import.meta.url).pathname); adb('logcat', '-c');
   adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`); await d(1500); photo('5-apk-public-ouverture'); await d(28000); photo('6-apk-public-apres');
-  const trace = adb('logcat', '-d', '-s', 'QuizMaj'); console.log(trace); ok(trace.includes(`/maj/${site.n}`), `l'APK public passe seul à la version ${site.v}`);
+  const trace = adb('logcat', '-d', '-s', 'QuizMaj'); console.log(trace); const dedans = JSON.parse(JSON.parse(execFileSync('unzip', ['-p', new URL('../../docs/telecharger/quiz-biblique.apk', import.meta.url).pathname, 'assets/public/maj.json'], { encoding: 'utf8' })).d).n;
+  if (dedans >= site.n) ok(trace.includes('recherche : rien'), 'l’APK public contient déjà la version du site'); else ok(trace.includes(`/maj/${site.n}`), `l'APK public passe seul à la version ${site.v}`);
   adb('shell', 'am', 'force-stop', ID); await d(1000); adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`); await d(900); photo('7-apk-public-relance');
 } catch (e) { ok(false, 'arrêt : ' + e.message); }
 writeFileSync(ICI + 'sortie/journal.txt', adb('logcat', '-d', '-t', '4000')); 
