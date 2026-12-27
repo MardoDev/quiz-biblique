@@ -71,7 +71,17 @@ function chercheVersion() {
 function avisPossible() { return !NATIF && !window.APERCU && 'Notification' in window && 'serviceWorker' in navigator; }
 function avisActif() { return avisPossible() && Notification.permission === 'granted' && S.regl.avis !== false; }
 function veilleMaj() { return navigator.serviceWorker.ready.then(function (g) { if (!g.periodicSync) return; return avisActif() ? g.periodicSync.register('maj', { minInterval: 432e5 }) : g.periodicSync.unregister('maj'); }).catch(function () {}); }
+/* APK : l'état vient du téléphone, il s'affiche dès qu'il est connu. */
+function interAvisN() {
+  function dit(r) { b.disabled = false; b.setAttribute('aria-checked', String(!!r.actif)); return r; }
+  var b = h('button', { cl: 'inter', type: 'button', role: 'switch', 'aria-checked': 'false', disabled: true, clic: function () {
+    var on = b.getAttribute('aria-checked') !== 'true'; b.disabled = true;
+    (on ? PL.Avis.active() : PL.Avis.coupe()).then(dit).then(function (r) { if (on && !r.actif) toast('Android bloque les notifications. Autorisez-les dans les réglages du téléphone.'); }, function () { b.disabled = false; toast('Le réglage n’a pas pu être changé.'); });
+  } }, 'M’avertir des nouvelles versions', h('i', {}));
+  PL.Avis.etat().then(dit, function () {}); return b;
+}
 function interAvis() {
+  if (PL.Avis) return interAvisN();
   if (!avisPossible()) return null;
   var b = h('button', { cl: 'inter', type: 'button', role: 'switch', 'aria-checked': String(avisActif()), clic: function () {
     if (avisActif()) { S.regl.avis = false; garde(); b.setAttribute('aria-checked', 'false'); veilleMaj(); return; }

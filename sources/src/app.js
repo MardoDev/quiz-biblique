@@ -6,7 +6,7 @@ var D = window.DONNEES, VERSION = '__VERSION__', COMPTE = 'https://script.google
 var NATIF = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()), PL = NATIF ? window.Capacitor.Plugins : {}, SITE = 'https://mardodev.github.io/quiz-biblique/';
 var app = document.getElementById('app'), annonce = document.getElementById('annonce'), LETTRES = 'ABCD';
 var CHAP = ['', 'Premiers pas', 'En chemin', 'Plus loin', 'Les hauteurs'];
-var THEMES = { Devinette: 'Qui suis-je ?', Question: 'Culture biblique', Histoire: 'Récits', Parabole: 'Paraboles', 'Âge': 'Âges', Verset: 'Versets' };
+var THEMES = { Devinette: 'Qui suis-je ?', Question: 'Culture biblique', Histoire: 'Récits', Parabole: 'Paraboles', 'Âge': 'Âges', Foi: 'Vivre avec Dieu', Verset: 'Versets' };
 var INTERVALLES = [1, 3, 7, 16, 35];
 
 /* ---------- Mémoire du téléphone ---------- */
@@ -65,8 +65,8 @@ function dujour() { return S.jours[jour()] || 0; }
 function dues() { var a = auj(); return Object.keys(S.revue).filter(function (id) { return S.revue[id][1] <= a && (/^[TSFBM]\d+\.\d+\.\d+$/.test(id) || exercice(id)); }); }
 function note(id, juste) {
   // Les exercices tirés du texte sont comptés ensemble, pour ne pas remplir la mémoire.
-  var g = /^(?:[TSBMLA]|F\d)/.test(id), c = g ? 'BIBLE' : id, s = S.q[c] = S.q[c] || [0, 0], r = S.revue[id]; s[juste ? 0 : 1]++;
-  if (/^[LA]/.test(id)) { S.jours[jour()] = dujour() + 1; return; }
+  var g = /^(?:[TSBMLAH]|F\d)/.test(id), c = g ? 'BIBLE' : id, s = S.q[c] = S.q[c] || [0, 0], r = S.revue[id]; s[juste ? 0 : 1]++;
+  if (/^[LAH]/.test(id)) { S.jours[jour()] = dujour() + 1; return; }
   if (!juste) S.revue[id] = [0, auj()];
   else if (r && r[1] <= auj()) { if (r[0] >= INTERVALLES.length) delete S.revue[id]; else S.revue[id] = [r[0] + 1, auj() + INTERVALLES[r[0]]]; }
   S.jours[jour()] = dujour() + 1;
@@ -90,7 +90,7 @@ function nouveauxBadges() { return BADGES.filter(function (b) { if (!S.badges[b[
 
 /* ---------- Exercices ---------- */
 function exercice(id) {
-  var q, n, v; if (/^(?:[TSBMLA]|F\d)/.test(id)) return genere(id);
+  var q, n, v; if (/^(?:[TSBMLAH]|F\d)/.test(id)) return genere(id);
   if ((q = D.q[id])) return { id: id, k: 'qcm', t: q[2], q: q[3], a: q[4], x: q.slice(5, 8), v: [q[9] || q[8], q[10] || ''], cle: q[11] };
   if ((q = D.i[id])) return { id: id, k: 'ind', t: 'Devinette', q: 'Qui suis-je ?', a: q[1], x: q.slice(2, 5), ind: q.slice(5, 9), v: [q[9], ''] };
   n = +id.slice(1); v = D.v[n]; if (!v) return null;
@@ -326,7 +326,7 @@ function ecranJouer() {
       g('temps', 'Contre la montre', S.rec.chrono ? 'Record : ' + S.rec.chrono + ' en 60 secondes' : 'Le plus de réponses en 60 secondes', JEUX.chrono),
       g('oeil', 'Devinettes à indices', 'Trouvez qui parle au plus tôt', JEUX.indices), g('paires', 'Paires', 'Reliez chaque nom à son indice', JEUX.paires),
       g('mots', 'Le mot manquant', 'Dans toute la Bible', JEUX.manque), g('balance', 'Exact ou changé ?', 'Repérez le mot qui a été remplacé', JEUX.vrai), g('suite', 'La suite du verset', 'Quel verset vient juste après ?', JEUX.suite),
-      g('livre', 'Quel livre ?', 'Un verset, quatre livres possibles', JEUX.livre), g('pile', 'Livres dans l’ordre', 'Rangez les livres de la Bible', JEUX.livres), g('refaire', 'Remettre en ordre', 'Un verset connu, en morceaux', JEUX.ordre), g('loupe', 'Où est-ce écrit ?', 'Retrouvez la référence', JEUX.ref)),
+      g('livre', 'Quel livre ?', 'Un verset, quatre livres possibles', JEUX.livre), g('pile', 'Livres dans l’ordre', 'Rangez les livres de la Bible', JEUX.livres), g('calendrier', 'Le fil de l’histoire', 'Rangez les événements dans l’ordre', JEUX.fil), g('refaire', 'Remettre en ordre', 'Un verset connu, en morceaux', JEUX.ordre), g('loupe', 'Où est-ce écrit ?', 'Retrouvez la référence', JEUX.ref)),
     h('h2', { cl: 'titre2' }, 'Par thème'), h('div', { cl: 'themes' }, Object.keys(THEMES).map(function (t) { return h('button', { type: 'button', clic: function () { theme(t); } }, typo(THEMES[t]), h('small', {}, pl(questions(function (q) { return q[2] === t; }).length, 'question'))); })),
     h('h2', { cl: 'titre2' }, 'À plusieurs'), h('div', { cl: 'jeux' }, jeu('groupe', 'Jeu en groupe', 'Créez une partie ou rejoignez-en une avec un code et un mot de passe. Internet nécessaire.', '#/groupe', salle ? salle.code : ''), jeu('partage', 'Partager l’application', 'Envoyez le lien à vos proches, ou montrez le code QR.', partageAppli))];
 }
@@ -368,7 +368,7 @@ function ecranReglages() {
     seg('Objectif par jour', [[10, '10'], [20, '20'], [30, '30'], [50, '50']], S.but, function (v) { S.but = v; }),
     seg('Apparence', [['sombre', 'Sombre'], ['clair', 'Clair'], ['auto', 'Automatique']], S.regl.theme, function (v) { S.regl.theme = v; }),
     seg('Taille du texte', [[1, 'Normale'], [1.15, 'Grande'], [1.3, 'Très grande']], S.regl.taille, function (v) { S.regl.taille = v; }),
-    h('div', {}, inter('Sons', 'son'), inter('Vibrations', 'vib'), inter('Compteurs communs (partages, prières, défi)', 'commun'), interAvis()),
+    h('div', {}, inter('Sons', 'son'), inter('Vibrations', 'vib'), inter('Compteurs communs (partages, prières, défi)', 'commun'), interAvis(), interCalme(), h('p', { cl: 'doux petit' }, 'Lecture paisible : pendant la lecture et la prière, la musique et les messages de l’application se taisent.')),
     musicale() ? h('a', { cl: 'b second', href: '#/musique', style: 'text-decoration:none' }, ic('note'), 'Musique de fond') : null,
     h('div', { cl: 'pile', style: 'gap:10px' }, h('h2', {}, 'Sauvegarde'), h('p', { cl: 'doux' }, suivi ? 'Votre progression se synchronise entre vos appareils avec votre code personnel.' : 'Votre progression reste sur ce téléphone. Synchronisez-la, ou enregistrez-la dans un fichier avant de changer d’appareil.'), suiviPossible() ? h('a', { cl: 'b second', href: '#/suivi', style: 'text-decoration:none' }, 'Ma progression partout') : null, B('Enregistrer ma progression', exporte, 'second'), B('Retrouver une progression', function () { fichier.click(); }, 'second'), fichier, B('Tout effacer', effacer, 'nu')),
     B([ic('refaire'), 'Chercher une mise à jour'], chercheVersion, 'second'), h('a', { cl: 'b second', href: '#/contact', style: 'text-decoration:none' }, ic('lettre'), 'Nous contacter'),
@@ -488,7 +488,7 @@ matchMedia('(prefers-color-scheme:light)').addEventListener('change', apparence)
 addEventListener('online', function () { envoie(); nouveautes(); });
 applique(); apparence(); rend(); ouverture(); if (S.an.d) annonce365(4000); setTimeout(function () { nouveautes(); }, 1500);
 /* Hors d'une partie ou d'une saisie, une nouvelle version peut s'installer seule. */
-function libre() { return !voile && !salle && !/^#\/(cercle|partie|mot|salle|groupe|alavoix|lecteurs|admin|pasteur|rendezvous|recueil|carte)/.test(location.hash); }
+function libre() { return !calme() && !voile && !salle && !/^#\/(cercle|partie|mot|salle|groupe|alavoix|lecteurs|admin|pasteur|rendezvous|recueil|carte)/.test(location.hash); }
 /* Android : la version suivante est téléchargée et vérifiée par Maj.java, puis lancée par le bouton « Mettre à jour » ou au prochain démarrage. */
 if (NATIF && PL.Maj) {
   var vuMaj = 0, chercheMaj = function () {

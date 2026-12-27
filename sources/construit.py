@@ -17,7 +17,7 @@ for f in MODS:
         if n in NOMS and (n,f)!=('LETTRES','suivi.js'): print('NOM EN DOUBLE',n,NOMS[n],f); DOUBLE=1
         NOMS[n]=f
 assert 'DOUBLE' not in globals(), 'noms en double'
-js=mini(R('app.js').replace('/*__MODULES__*/',R('bible.js')+R('cartes.js')+R('coach.js')+R('regles.js')+R('groupe.js')+R('admin.js')+R('priere.js')+R('musique.js')+R('suivi.js')+R('defi365.js')+R('cercle.js')+R('actus.js')).replace('__NOUV__',R('nouveautes.json').strip()).replace('__APK__',os.environ.get('APK','5'))); css=re.sub(r'\s*\n\s*','',re.sub(r'/\*.*?\*/','',R('app.css'))); don='window.DONNEES='+R('donnees.json'); html=R('index.html')
+js=mini(R('app.js').replace('/*__MODULES__*/',R('bible.js')+R('cartes.js')+R('coach.js')+R('regles.js')+R('groupe.js')+R('admin.js')+R('priere.js')+R('musique.js')+R('suivi.js')+R('defi365.js')+R('cercle.js')+R('actus.js')+R('calme.js')).replace('__NOUV__',R('nouveautes.json').strip()).replace('__APK__',os.environ.get('APK','5'))); css=re.sub(r'\s*\n\s*','',re.sub(r'/\*.*?\*/','',R('app.css'))); don='window.DONNEES='+R('donnees.json'); html=R('index.html')
 v='2.0.'+hashlib.sha1((js+css+don+html+R('sw.js')+R('manifest.webmanifest')).encode()).hexdigest()[:6]; js=js.replace('__VERSION__',v)
 W=lambda f,s:open(f'{d}/{f}','w').write(s)
 W('app.js',js);W('app.css',css);W('donnees.js',don);W('index.html',html);W('manifest.webmanifest',R('manifest.webmanifest'));W('nouveautes.json',R('nouveautes.json'));W('confidentialite.html',R('confidentialite.html'))

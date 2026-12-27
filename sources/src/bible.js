@@ -48,9 +48,12 @@ function intrus(k, r, n) {
   return autres.length < n ? null : { m: m, x: autres };
 }
 function fenetre(t, i, max) { if (t.length <= max) return [t, i]; var a = Math.max(0, i - Math.floor(max * .6)); if (a) a = t.indexOf(' ', a) + 1; var s = t.slice(a), pre = a ? '… ' : ''; return [pre + coupe(s, max), i - a + pre.length]; }
+/* Les grands événements, dans l'ordre du récit biblique ; 1 : connus des enfants. */
+var FIL = [['La création', 'Genèse 1', 1], ['Le meurtre d’Abel', 'Genèse 4', 0], ['Le déluge', 'Genèse 7', 1], ['La tour de Babel', 'Genèse 11', 1], ['L’appel d’Abraham', 'Genèse 12', 1], ['La naissance d’Isaac', 'Genèse 21', 1], ['Le rêve de l’échelle de Jacob', 'Genèse 28', 0], ['Joseph vendu par ses frères', 'Genèse 37', 1], ['Le buisson en feu', 'Exode 3', 1], ['La traversée de la mer Rouge', 'Exode 14', 1], ['Les dix commandements', 'Exode 20', 1], ['Le veau d’or', 'Exode 32', 0], ['L’envoi des douze espions', 'Nombres 13', 0], ['La mort de Moïse', 'Deutéronome 34', 0], ['La chute de Jéricho', 'Josué 6', 1], ['La victoire de Gédéon', 'Juges 7', 0], ['La naissance de Samuel', '1 Samuel 1', 0], ['L’onction de Saül', '1 Samuel 10', 0], ['David contre Goliath', '1 Samuel 17', 1], ['David, roi de tout Israël', '2 Samuel 5', 0], ['Le temple de Salomon', '1 Rois 6', 1], ['La division du royaume', '1 Rois 12', 0], ['Élie au mont Carmel', '1 Rois 18', 1], ['La chute de Samarie', '2 Rois 17', 0], ['La réforme de Josias', '2 Rois 23', 0], ['La destruction de Jérusalem par Babylone', '2 Rois 25', 0], ['L’écriture sur le mur de Belschatsar', 'Daniel 5', 0], ['Le retour d’exil sous Cyrus', 'Esdras 1', 0], ['La reconstruction des murailles par Néhémie', 'Néhémie 6', 0], ['La naissance de Jean-Baptiste', 'Luc 1', 0], ['La naissance de Jésus', 'Luc 2', 1], ['Le baptême de Jésus', 'Matthieu 3', 1], ['L’entrée de Jésus à Jérusalem', 'Matthieu 21', 1], ['La crucifixion de Jésus', 'Matthieu 27', 1], ['La résurrection de Jésus', 'Matthieu 28', 1], ['La Pentecôte', 'Actes 2', 1], ['La mort d’Étienne', 'Actes 7', 0], ['La conversion de Saul', 'Actes 9', 1], ['Le baptême de Corneille', 'Actes 10', 0], ['Le naufrage de Paul', 'Actes 27', 0]];
 function genere(id) {
   var g = id[0], r = hasard(graine(id)), k = id.slice(1), v, t, o, l, f;
   if (g === 'L') { l = melange(LIVRES.map(function (x, i) { return i; }), r); f = id[1] === 'E' ? l.filter(function (i) { return FACILES.indexOf(i + 1) >= 0; }).slice(0, 4) : l.slice(0, 5); f = f.sort(function (a, b) { return a - b; }).map(function (i) { return LIVRES[i][0]; }); return { id: id, k: 'ordre', gen: 1, t: 'Verset', consigne: 'Du premier au dernier dans la Bible', titre: 'Rangez ces livres', tu: f, v: ['', ''], sol: f.join(', ') }; }
+  if (g === 'H') { l = melange(FIL.map(function (x, i) { return i; }).filter(function (i) { return id[1] === 'J' || FIL[i][2]; }), r).slice(0, id[1] === 'E' ? 3 : 4).sort(function (a, b) { return a - b; }); f = l.map(function (i) { return FIL[i][0]; }); return { id: id, k: 'ordre', gen: 1, t: 'Histoire', consigne: 'Du plus ancien au plus récent', titre: 'Rangez ces événements', tu: f, v: ['', ''], sol: l.map(function (i) { return FIL[i][0] + ' (' + FIL[i][1] + ')'; }).join(', puis ') + '.' }; }
   if (g === 'A') { l = melange(Object.keys(D.i).filter(function (x) { return D.i[x][0] === id[1]; }), r).slice(0, 5).map(function (x) { return [D.i[x][1], D.i[x][8]]; }); return { id: id, k: 'paires', gen: 1, t: 'Devinette', q: 'Associez chaque nom à son indice', l: l, v: ['', ''] }; }
   if (!/^\d+\.\d+\.\d+$/.test(k) || !(t = texte(k))) return null;
   v = [ref(k), t];
@@ -86,6 +89,7 @@ Object.assign(JEUX, {
   vrai: function () { tirage('F', 'vrai', 'Exact ou changé ?', 8); },
   suite: function () { tirage('S', 'suite', 'La suite du verset', 8); },
   livre: function () { tirage('B', 'livre', 'Quel livre ?', 8); },
+  fil: function () { lance('fil', 'Le fil de l’histoire', graines('H', 5)); },
   livres: function () { lance('livres', 'Livres dans l’ordre', graines('L', 5)); },
   paires: function () { lance('paires', 'Paires', graines('A', 3)); }
 });
@@ -166,7 +170,7 @@ function ecranChapitre(l, c, cible) {
     corps.replaceChildren.apply(corps, TEXTES[l][c - 1].map(function (t, i) { var q = k + '.' + (i + 1), r = ref(q); return h('button', { type: 'button', id: 'v' + (i + 1), cl: (S.fav.indexOf(r) >= 0 ? 'garde' : '') + (+cible === i + 1 ? ' cible' : ''), clic: function () { verset(q, this); } }, h('sup', { cl: 'num' }, String(i + 1)), typo(t)); })); fin();
     if (+cible) setTimeout(function () { var e = document.getElementById('v' + cible); if (e) e.scrollIntoView({ block: 'center' }); }, 0);
   }, function () { corps.replaceChildren(h('p', {}, 'Ce livre n’est pas encore sur le téléphone. Connectez-vous à Internet une première fois, puis réessayez.'), B('Réessayer', function () { rend(); })); });
-  return [retour('#/bible/' + l, nomLivre(l) + ' ' + c), corps, pied];
+  return [retour('#/bible/' + l, nomLivre(l) + ' ' + c), blocCalme(), corps, pied];
 }
 function garder(r, t) { var i = S.fav.indexOf(r); if (i >= 0) { S.fav.splice(i, 1); delete S.favt[r]; } else { S.fav.push(r); if (t && !D.v.some(function (x) { return x[0] === r; })) S.favt[r] = t; } garde(); return i < 0; }
 function verset(k, el) {

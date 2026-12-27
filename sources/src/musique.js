@@ -24,7 +24,7 @@ function sonM(id) {
   return rangeM('readonly', function (s) { return s.get(id); }).then(function (x) { if (!x) throw 0; return x.son; });
 }
 /* Silence quand l'application n'est plus à l'écran, et avant le premier toucher. */
-function permisM() { return musicale() && S.regl.mus && pretM && !document.hidden; }
+function permisM() { return musicale() && S.regl.mus && !calme() && pretM && !document.hidden; }
 function joueM(id) {
   var n = ++demandeM; airM = id;
   sonM(id).then(function (b) {
