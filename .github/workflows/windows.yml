@@ -58,4 +58,4 @@ jobs:
         run: |
           mkdir -p docs/telecharger; cp "$RUNNER_TEMP/quiz-biblique-windows.exe" docs/telecharger/; sha256sum docs/telecharger/quiz-biblique-windows.exe
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/telecharger/quiz-biblique-windows.exe; git commit -qm "Installateur Windows, essayé [skip ci]"; git pull -q --rebase origin "$GITHUB_REF_NAME"; git push -q origin "HEAD:$GITHUB_REF_NAME"
+          git add docs/telecharger/quiz-biblique-windows.exe; git commit -qm "Installateur Windows, essayé [skip ci]"; git pull -q --rebase --autostash origin "$GITHUB_REF_NAME"; git push -q origin "HEAD:$GITHUB_REF_NAME"

@@ -104,6 +104,11 @@ try {
   await js("location.href = 'https://example.com/'").catch(() => {}); await d(2500); ok(await js("location.host") === 'quiz.localhost', 'un lien extérieur ne remplace pas l’application');
   await js("location.hash = '#/actus'"); ok(await attend("document.querySelectorAll('.actu').length > 5", 30000), 'actualités chargées'); photo('9-actualites');
   const deux = spawn(exe, [], { stdio: 'ignore' }); await d(4000); ok(vivant() === '1' && deux.exitCode !== null, 'un second lancement ramène la même fenêtre');
+  await js("location.hash = '#/bible/43/3'"); await attend("/Nicodème/.test(document.body.textContent)", 15000); await js("[...document.querySelectorAll('#app button,#app p,#app span')].filter(function (e) { return /Car Dieu a tant aimé/.test(e.textContent); }).pop().click()"); await d(600);
+  await js(`${texte('Faire une carte à partager')}.click()`); await d(1500); await js(`${texte('Partager la carte')}.click()`); await d(2000); photo('9b-carte');
+  ok(await js("/Image copiée/.test(document.body.textContent)") && ps('Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Clipboard]::ContainsImage()') === 'True', 'carte copiée, prête à coller dans un message');
+  const serveur = readFileSync(join(ICI, '../../docs/app.js'), 'utf8').match(/https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/)[0];
+  ok(await js(`fetch('${serveur}?api=partages', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (o) { return !!o; })`), 'le serveur des groupes et de la progression répond');
   const r = await cherche(); console.log('recherche :', r); ok(['rien', 'prete'].includes(r), 'recherche de mise à jour possible');
   await arrete();
   execFileSync(join(dossier, 'uninstall.exe'), ['/S'], { timeout: 120000 }); await d(6000); ok(!existsSync(exe), 'désinstallation propre'); ok(readdirSync(range).length === 2, 'les fichiers de la personne sont gardés');
