@@ -1,242 +1,232 @@
 [
  [
-  "La Croix Africa",
-  "Catholique, Afrique",
-  "https://africa.la-croix.com/feed/"
+  "Missions Étrangères EA",
+  "Asie",
+  "https://missionsetrangeres.com/category/eglises-asie/feed/"
  ],
  [
-  "Agence Fides",
-  "Catholique, monde",
-  "https://www.fides.org/fr/rss"
+  "Missions Étrangères EA2",
+  "Asie",
+  "https://missionsetrangeres.com/eglises-dasie/feed/"
  ],
  [
-  "Agence Fides 2",
-  "Catholique, monde",
-  "http://www.fides.org/fr/news/rss"
+  "Missions Étrangères EA3",
+  "Asie",
+  "https://missionsetrangeres.com/feed/?post_type=eda"
  ],
  [
-  "Églises d’Asie",
-  "Catholique, Asie",
-  "https://missionsetrangeres.com/eglises-asie/feed/"
+  "UCA News 2",
+  "Asie",
+  "https://www.ucanews.com/feed"
  ],
  [
-  "Églises d’Asie 2",
-  "Catholique, Asie",
-  "https://missionsetrangeres.com/feed/"
+  "UCA News 3",
+  "Asie",
+  "https://www.ucanews.com/rss/news"
  ],
  [
-  "Églises d’Asie 3",
-  "Catholique, Asie",
-  "https://eglasie.mepasie.org/feed/"
+  "CBCP News",
+  "Philippines",
+  "https://cbcpnews.net/cbcpnews/feed/"
  ],
  [
-  "Présence",
-  "Québec",
-  "https://presence-info.ca/feed/"
+  "Licas",
+  "Asie",
+  "https://www.licas.news/feed/"
  ],
  [
-  "Le Verbe",
-  "Québec",
-  "https://www.le-verbe.com/feed/"
+  "Matters India",
+  "Inde",
+  "https://mattersindia.com/feed/"
  ],
  [
-  "Portes Ouvertes",
-  "Évangélique, monde",
-  "https://www.portesouvertes.fr/feed"
+  "Christian Today India",
+  "Inde",
+  "https://www.christiantoday.co.in/rss.xml"
  ],
  [
-  "Portes Ouvertes 2",
-  "Évangélique, monde",
-  "https://www.portesouvertes.fr/rss.xml"
+  "Christianity Today",
+  "monde",
+  "https://www.christianitytoday.com/feed/"
  ],
  [
-  "Portes Ouvertes CH",
-  "Évangélique, monde",
-  "https://www.portesouvertes.ch/feed/"
+  "Christian Post",
+  "USA",
+  "https://www.christianpost.com/rss"
  ],
  [
-  "Info Chrétienne",
-  "Évangélique, monde",
-  "https://www.infochretienne.com/feed/"
+  "Mission Network News",
+  "monde",
+  "https://www.mnnonline.org/feed/"
  ],
  [
-  "Info Chrétienne 2",
-  "Évangélique, monde",
-  "https://infochretienne.com/feed/"
+  "Anglican Communion",
+  "monde",
+  "https://www.anglicannews.org/rss.aspx"
  ],
  [
-  "Chrétiens Today",
-  "Évangélique, monde",
-  "https://www.chretienstoday.com/feed/"
+  "Living Church",
+  "monde",
+  "https://livingchurch.org/feed/"
  ],
  [
-  "Christianity Today FR",
-  "Évangélique, monde",
-  "https://fr.christianitytoday.com/feed/"
+  "ACI Africa",
+  "Afrique",
+  "https://www.aciafrica.org/rss"
  ],
  [
-  "Christianity Today FR2",
-  "Évangélique, monde",
-  "https://www.christianitytoday.com/fr/feed/"
+  "CISA",
+  "Afrique",
+  "https://cisanewsafrica.com/feed/"
  ],
  [
-  "COE",
-  "Protestant, monde",
-  "https://www.oikoumene.org/fr/rss.xml"
+  "AllAfrica religion",
+  "Afrique",
+  "https://fr.allafrica.com/tools/headlines/rdf/religion/headlines.rdf"
  ],
  [
-  "COE 2",
-  "Protestant, monde",
-  "https://www.oikoumene.org/fr/news/rss.xml"
+  "Lutheran World",
+  "monde",
+  "https://www.lutheranworld.org/rss.xml"
  ],
  [
-  "COE 3",
-  "Protestant, monde",
-  "https://www.oikoumene.org/rss.xml"
+  "CNA",
+  "monde",
+  "https://www.catholicnewsagency.com/rss/news.xml"
  ],
  [
-  "FLM",
-  "Protestant, monde",
-  "https://lutheranworld.org/fr/rss.xml"
+  "Sat7",
+  "Moyen-Orient",
+  "https://sat7.org/feed/"
  ],
  [
-  "DEFAP",
-  "Protestant, monde",
-  "https://www.defap.fr/feed/"
+  "Protestante Digital",
+  "Amérique latine",
+  "https://www.protestantedigital.com/rss"
  ],
  [
-  "Cevaa",
-  "Protestant, monde",
-  "https://www.cevaa.org/feed"
+  "Evangelico Digital",
+  "Amérique latine",
+  "https://www.evangelicodigital.com/rss"
  ],
  [
-  "ALC",
-  "Protestant, Afrique",
-  "https://alc-noticias.net/fr/feed/"
+  "CELAM ADN",
+  "Amérique latine",
+  "https://adn.celam.org/feed/"
  ],
  [
-  "Terre Sainte Magazine",
-  "Catholique, Moyen-Orient",
-  "https://www.terresainte.net/feed/"
+  "Bibles et missions",
+  "monde",
+  "https://www.alliancebiblique.fr/feed/"
  ],
  [
-  "Custodie",
-  "Catholique, Moyen-Orient",
-  "https://www.custodia.org/fr/rss.xml"
+  "Alliance biblique 2",
+  "monde",
+  "https://www.la-bible.net/feed/"
  ],
  [
-  "Oeuvre d’Orient",
-  "Catholique, Moyen-Orient",
-  "https://oeuvre-orient.fr/feed/"
+  "Wycliffe FR",
+  "monde",
+  "https://wycliffe.fr/feed/"
  ],
  [
-  "AED",
-  "Catholique, monde",
-  "https://aed-france.org/feed/"
+  "SIM FR",
+  "monde",
+  "https://www.sim.org/feed"
  ],
  [
-  "Zenit",
-  "Catholique, monde",
-  "https://fr.zenit.org/feed/"
+  "CNEF",
+  "France",
+  "https://www.lecnef.org/feed"
  ],
  [
-  "Cath.ch",
-  "Catholique, Suisse",
-  "https://www.cath.ch/feed/"
+  "Eternity",
+  "Australie",
+  "https://www.eternitynews.com.au/feed/"
  ],
  [
-  "Aleteia",
-  "Catholique, monde",
-  "https://fr.aleteia.org/feed/"
+  "Baptist Press",
+  "USA",
+  "https://www.baptistpress.com/feed/"
  ],
  [
-  "CEC",
-  "Catholique, Canada",
-  "https://www.cccb.ca/fr/feed/"
+  "BWA",
+  "monde",
+  "https://baptistworld.org/feed/"
  ],
  [
-  "ACI Prensa",
-  "es",
-  "https://www.aciprensa.com/rss/news"
+  "CMF",
+  "monde",
+  "https://www.mennoworld.org/feed/"
  ],
  [
-  "CENCO",
-  "Catholique, RDC",
-  "https://www.cenco.org/feed/"
+  "AG News",
+  "USA",
+  "https://news.ag.org/rss"
  ],
  [
-  "LCA",
-  "Catholique, Afrique",
-  "https://lepelerin.com/feed/"
+  "Gospel Coalition Afrique FR",
+  "Afrique",
+  "https://evangile21.thegospelcoalition.org/feed/"
  ],
  [
-  "Afrique Orthodoxe",
-  "Orthodoxe, Afrique",
-  "https://basilica.ro/fr/feed/"
+  "World Watch Monitor",
+  "monde",
+  "https://www.worldwatchmonitor.org/feed/"
  ],
  [
-  "Orthodox Times",
-  "Orthodoxe, monde",
-  "https://orthodoxtimes.com/feed/"
+  "ICC",
+  "monde",
+  "https://persecution.org/feed/"
  ],
  [
-  "Evangelical Focus",
-  "Évangélique, Europe",
-  "https://evangelicalfocus.com/rss"
+  "CSW",
+  "monde",
+  "https://www.csw.org.uk/rss.xml"
  ],
  [
-  "Christian Daily",
-  "Évangélique, monde",
-  "https://www.christiandaily.com/rss"
+  "Église de Yaounde",
+  "Cameroun",
+  "https://www.leffortcamerounais.com/feeds/posts/default"
  ],
  [
-  "UCA News",
-  "Catholique, Asie",
-  "https://www.ucanews.com/rss"
+  "La Croix du Bénin",
+  "Bénin",
+  "https://croixdubenin.com/feed/"
  ],
  [
-  "AsiaNews",
-  "Catholique, Asie",
-  "https://www.asianews.it/index.php?l=en&art=1&size=0"
+  "Radio Espoir CI",
+  "Côte d'Ivoire",
+  "https://radioespoir.ci/feed/"
  ],
  [
-  "Morning Star News",
-  "Évangélique, monde",
-  "https://morningstarnews.org/feed/"
+  "Catholique Abidjan",
+  "CI",
+  "https://www.eglisecatholique-ci.org/feed/"
  ],
  [
-  "TopChrétien",
-  "Évangélique, monde",
-  "https://www.topchretien.com/feed/"
+  "Seneweb",
+  "Sénégal",
+  "https://www.eglise.sn/feed/"
  ],
  [
-  "Actu-Chretienne",
-  "Évangélique, monde",
-  "https://actu-chretienne.net/feed/"
+  "ECC",
+  "RDC",
+  "https://ecc-rdc.org/feed/"
  ],
  [
-  "SIR",
-  "Évangélique",
-  "https://www.lafree.info/feed"
+  "Orthodox Africa",
+  "Afrique",
+  "https://www.patriarchateofalexandria.com/feed/"
  ],
  [
-  "La Free",
-  "Évangélique, Suisse",
-  "https://lafree.ch/feed"
+  "Bénin EPMB",
+  "Bénin",
+  "https://www.beninrevele.com/feed/"
  ],
  [
-  "Adventiste",
-  "Protestant",
-  "https://adventist.news/fr/rss"
- ],
- [
-  "Adventiste Afrique",
-  "Protestant",
-  "https://adventiste.org/feed/"
- ],
- [
-  "Haiti",
-  "Haïti",
-  "https://www.radioteleluciole.com/feed/"
+  "Église kinshasa",
+  "RDC",
+  "https://archidiocesedekinshasa.org/feed/"
  ]
 ]
