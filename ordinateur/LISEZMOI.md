@@ -11,8 +11,7 @@ Fait avec [Tauri 2](https://v2.tauri.app/) et WebView2, le moteur déjà présen
 ## Construire
 
 Sur GitHub, Actions > « Windows, essai » > Run workflow, avec « ranger » coché : le programme est construit, essayé sur
-une machine Windows, puis rangé dans `docs/telecharger/quiz-biblique-windows.exe`. Lancer ensuite la publication de Pages
-(Actions > Actualités > Run workflow le fait aussi), car un envoi fait par la machine ne reconstruit pas le site seul.
+une machine Windows, puis rangé dans `docs/telecharger/quiz-biblique-windows.exe`. Le site est ensuite republié.
 
 Un changement du site n'oblige pas à reconstruire : les programmes installés le reçoivent seuls. Il faut un nouvel
 installateur seulement si ce dossier change. Dans ce cas, augmenter `version` dans `tauri.conf.json` et `Cargo.toml`.

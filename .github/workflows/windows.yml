@@ -12,6 +12,7 @@ on:
     paths: ['ordinateur/**', '.github/workflows/windows.yml']
 permissions:
   contents: write
+  pages: write
 jobs:
   essai:
     runs-on: windows-latest
@@ -55,7 +56,10 @@ jobs:
           P
       - name: Ranger l'installateur essayé
         if: inputs.ranger || github.ref != 'refs/heads/main'
+        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           mkdir -p docs/telecharger; cp "$RUNNER_TEMP/quiz-biblique-windows.exe" docs/telecharger/; sha256sum docs/telecharger/quiz-biblique-windows.exe
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add docs/telecharger/quiz-biblique-windows.exe; git commit -qm "Installateur Windows, essayé [skip ci]"; git pull -q --rebase --autostash origin "$GITHUB_REF_NAME"; git push -q origin "HEAD:$GITHUB_REF_NAME"
+          # Un envoi fait par ce jeton ne reconstruit pas le site tout seul.
+          [ "$GITHUB_REF_NAME" != main ] || gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
