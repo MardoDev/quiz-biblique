@@ -7,7 +7,7 @@ function charge(l) {
 }
 function chargeTous(l) { return Promise.all(l.map(charge)); }
 function manque(ids) { var m = {}; ids.forEach(function (id) { var x = /^[TSBFM](\d+)\./.exec(id); if (x && LIVRES[x[1] - 1] && !TEXTES[x[1]]) m[x[1]] = 1; }); return Object.keys(m).map(Number); }
-function horsligne() { toast('Ce livre n’est pas encore sur le téléphone. Connectez-vous à Internet une première fois.'); }
+function horsligne() { toast(selon('Ce livre n’est pas encore sur le téléphone. Connectez-vous à Internet une première fois.')); }
 function cle(k) { return k.split('.').map(Number); }
 function nomLivre(l) { return l === 19 ? 'Psaume' : LIVRES[l - 1][0]; }
 function ref(k) { var p = cle(k); return nomLivre(p[0]) + ' ' + p[1] + ':' + p[2]; }
@@ -169,7 +169,7 @@ function ecranChapitre(l, c, cible) {
   charge(l).then(function () {
     corps.replaceChildren.apply(corps, TEXTES[l][c - 1].map(function (t, i) { var q = k + '.' + (i + 1), r = ref(q); return h('button', { type: 'button', id: 'v' + (i + 1), cl: (S.fav.indexOf(r) >= 0 ? 'garde' : '') + (+cible === i + 1 ? ' cible' : ''), clic: function () { verset(q, this); } }, h('sup', { cl: 'num' }, String(i + 1)), typo(t)); })); fin();
     if (+cible) setTimeout(function () { var e = document.getElementById('v' + cible); if (e) e.scrollIntoView({ block: 'center' }); }, 0);
-  }, function () { corps.replaceChildren(h('p', {}, 'Ce livre n’est pas encore sur le téléphone. Connectez-vous à Internet une première fois, puis réessayez.'), B('Réessayer', function () { rend(); })); });
+  }, function () { corps.replaceChildren(h('p', {}, selon('Ce livre n’est pas encore sur le téléphone. Connectez-vous à Internet une première fois, puis réessayez.')), B('Réessayer', function () { rend(); })); });
   return [retour('#/bible/' + l, nomLivre(l) + ' ' + c), blocCalme(), corps, pied];
 }
 function garder(r, t) { var i = S.fav.indexOf(r); if (i >= 0) { S.fav.splice(i, 1); delete S.favt[r]; } else { S.fav.push(r); if (t && !D.v.some(function (x) { return x[0] === r; })) S.favt[r] = t; } garde(); return i < 0; }

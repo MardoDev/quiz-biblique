@@ -181,6 +181,7 @@ a.b{text-decoration:none}
 @media(max-height:640px){.q{font-size:1.45rem}.q.long{font-size:1.2rem}.rep{min-height:50px;font-size:1.0625rem;padding-block:6px}.choix{gap:8px;padding-top:14px}.indices li{font-size:1.1rem}.pose{min-height:112px}}
 @media(max-width:350px){nav .pt{left:auto;right:0}nav a{font-size:.75rem}.page,.partie{padding-inline:14px}.avis{margin-inline:-14px;padding-inline:14px}.tete{gap:12px}.seg{grid-auto-flow:row}.trophees li{grid-template-columns:40px 1fr}.trophees em{grid-column:2;text-align:left}.coupe svg{width:40px}}
 @media(min-width:900px){
+ html{scrollbar-color:var(--doux) transparent}
  nav{inset:0 auto 0 0;width:210px;flex-direction:column;gap:6px;border-top:0;border-right:1px solid var(--trait);padding:28px 14px}
  nav a{flex:none;grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:14px;padding:12px 14px;font-size:1.0625rem}nav a[aria-current]{background:var(--plan)}nav .pt{left:auto;right:12px;top:16px}
  .page{margin-left:max(230px,calc(50vw - 330px));margin-right:auto;padding-top:28px;padding-bottom:48px}.toast{bottom:24px}

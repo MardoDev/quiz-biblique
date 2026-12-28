@@ -67,7 +67,7 @@ function chercheVersion() {
   if (majEtat) return faitMaj();
   if (!navigator.onLine) { toast('Il faut Internet pour chercher une mise à jour.'); return; }
   var rien = function () { if (!majEtat) toast('Vous avez la dernière version.'); }, rate = function () { toast('La recherche n’a pas abouti. Réessayez plus tard.'); };
-  if (NATIF && PL.Maj) return PL.Maj.cherche().then(function (r) { if (r.etat === 'prete') majPreteA(function () { PL.Maj.applique(); }); else if (r.etat === 'apk') toast('Une nouvelle version Android est à télécharger sur le site.'); else rien(); }, rate);
+  if (NATIF && PL.Maj) return PL.Maj.cherche().then(function (r) { if (r.etat === 'prete') majPreteA(function () { PL.Maj.applique(); }); else if (r.etat === 'apk') toast('Une nouvelle version ' + (ORDI ? 'pour ordinateur' : 'Android') + ' est à télécharger sur le site.'); else rien(); }, rate);
   if (NATIF || !navigator.serviceWorker) { toast('Les mises à jour arrivent par le magasin d’applications.'); return; }
   return navigator.serviceWorker.getRegistration().then(function (g) { if (!g) throw 0; return g.update().then(function () { var w = g.installing || g.waiting; if (!w) { rien(); return; } if (w.state === 'installed') return; return new Promise(function (ok) { w.addEventListener('statechange', function () { ok(); }); }); }); }).catch(rate);
 }

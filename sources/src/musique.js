@@ -98,7 +98,7 @@ function ecranMusique() {
     ios() ? h('p', { cl: 'doux' }, 'Sur iPhone et iPad, réglez le volume avec les boutons de l’appareil.') : seg('Volume', [[1, 'Doux'], [2, 'Moyen'], [3, 'Fort']], S.regl.volm, function (v) { S.regl.volm = v; if (lecteurM) lecteurM.volume = VOLM[v]; }),
     h('div', { role: 'radiogroup', 'aria-label': 'Musiques de l’application' }, h('h2', {}, 'Musiques de l’application'), choix('tous', 'Toutes, à la suite', 'Et la plus calme pendant la prière'), AIRS.map(function (a) { return choix(a[0], a[1], a[2]); })),
     h('div', { cl: 'pile', style: 'gap:12px' }, h('h2', {}, 'Mes instrumentaux'), miensM.length ? h('div', { role: 'radiogroup', 'aria-label': 'Mes instrumentaux' }, miensM.length > 1 ? choix('miens', 'Tous mes morceaux, à la suite', pl(miensM.length, 'morceau', 'morceaux')) : null, miensM.map(function (x) { return h('div', { cl: 'airL' }, choix(x.id, x.nom, (x.o / 1e6).toFixed(1).replace('.', ',') + ' Mo'), h('button', { cl: 'rond', type: 'button', 'aria-label': 'Retirer ' + x.nom, clic: function () { retireM(x); } }, ic('croix'))); })) : null,
-      aj, fich, h('p', { cl: 'doux petit' }, 'Choisissez des fichiers audio de ce téléphone. Ils restent dans l’application, sans être envoyés ni partagés, et se jouent sans Internet.')))];
+      aj, fich, h('p', { cl: 'doux petit' }, selon('Choisissez des fichiers audio de ce téléphone. Ils restent dans l’application, sans être envoyés ni partagés, et se jouent sans Internet.'))))];
 }
 if (musicale()) {
   // Les navigateurs n'autorisent le son qu'après un premier geste.

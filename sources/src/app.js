@@ -4,6 +4,8 @@
 var D = window.DONNEES, VERSION = '__VERSION__', COMPTE = 'https://script.google.com/macros/s/AKfycbyLZuM5TCplbz47sKNplRrJ8XrqL1wuAk8aFw41jtM0IASRLiMXtDJBZb9sahY4wbrpeQ/exec';
 /* Dans l'application des magasins, le partage et les fichiers passent par le téléphone. */
 var NATIF = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()), PL = NATIF ? window.Capacitor.Plugins : {}, SITE = 'https://mardodev.github.io/quiz-biblique/';
+/* Programme pour ordinateur (dossier ordinateur/ du dépôt) : même pont que sur téléphone. */
+var ORDI = NATIF && !!window.Capacitor.ordinateur;
 var app = document.getElementById('app'), annonce = document.getElementById('annonce'), LETTRES = 'ABCD';
 var CHAP = ['', 'Premiers pas', 'En chemin', 'Plus loin', 'Les hauteurs'];
 var THEMES = { Devinette: 'Qui suis-je ?', Question: 'Culture biblique', Histoire: 'Récits', Parabole: 'Paraboles', 'Âge': 'Âges', Foi: 'Vivre avec Dieu', Verset: 'Versets' };
@@ -17,7 +19,7 @@ function fusion(o) { var n = copie(NEUF); if (o && typeof o === 'object') Object
 function lis() { try { return fusion(JSON.parse(localStorage.getItem(CLE))); } catch (e) { return copie(NEUF); } }
 /* Rend faux, et le dit une fois par minute, si le téléphone refuse d'enregistrer. */
 var panneG = 0;
-function garde() { var ok = true; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) { ok = false; if (Date.now() - panneG > 6e4) { panneG = Date.now(); setTimeout(function () { toast('Le téléphone n’a pas pu enregistrer. Libérez de la place, puis réessayez.'); }, 50); } } if (typeof bientot === 'function' && suivi) bientot(20000); return ok; }
+function garde() { var ok = true; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) { ok = false; if (Date.now() - panneG > 6e4) { panneG = Date.now(); setTimeout(function () { toast(selon('Le téléphone n’a pas pu enregistrer. Libérez de la place, puis réessayez.')); }, 50); } } if (typeof bientot === 'function' && suivi) bientot(20000); return ok; }
 
 /* ---------- Outils ---------- */
 function h(nom, p) {
@@ -272,8 +274,8 @@ function bilan() {
 function rateP(e) { if (e && (e.name === 'AbortError' || /cancel/i.test(e.message || ''))) return; toast('Le partage n’a pas abouti.'); }
 function partage(t, lien) {
   var u = lien || adresse();
-  if (NATIF) { adulte(function () { PL.Share.share({ text: t + '\n' + u, dialogTitle: 'Partager' }).catch(rateP); }); return; }
-  if (navigator.share) navigator.share({ text: t, url: u || undefined }).catch(rateP);
+  if (NATIF && !ORDI) { adulte(function () { PL.Share.share({ text: t + '\n' + u, dialogTitle: 'Partager' }).catch(rateP); }); return; }
+  if (navigator.share && !ORDI) navigator.share({ text: t, url: u || undefined }).catch(rateP);
   else if (navigator.clipboard) navigator.clipboard.writeText(t + (u ? '\n' + u : '')).then(function () { toast('Copié. Vous pouvez le coller dans un message.'); }, function () { toast('Le partage n’est pas disponible ici.'); });
   else toast('Le partage n’est pas disponible ici.');
 }
@@ -361,21 +363,21 @@ function retour(o, t) { return h('div', { cl: 'retour' }, h('a', { cl: 'rond', h
 function ecranReglages() {
   var nom = h('input', { cl: 'champ', id: 'nom', value: S.nom, maxlength: 24, autocomplete: 'given-name', oninput: function () { S.nom = nom.value.trim(); garde(); } }), fichier = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: function () { var f = fichier.files[0]; if (!f) return; f.text().then(function (t) { var o = JSON.parse(t); if (!o || o.v !== 1 || !D.p[o.cat]) throw 0; S = fusion(o); P = null; if (suivi) { suivi.base = ''; suivi.v = suivi.v ? -1 : 0; gardeSuivi(); } garde(); apparence(); rend(); toast('Progression retrouvée.'); }).catch(function () { toast('Ce fichier n’est pas une sauvegarde du quiz.'); }); } });
   return [retour('#/', 'Réglages'), h('div', { cl: 'pile', style: 'gap:24px' },
-    installable() ? B([ic('installer'), 'Installer l’application'], installe) : null, apkPossible() ? B([ic('installer'), 'Télécharger l’APK Android'], proposeApk, 'second') : null, B([ic('partage'), 'Partager l’application'], partageAppli, 'second'),
+    installable() ? B([ic('installer'), 'Installer l’application'], installe) : null, exePossible() ? B([ic('installer'), 'Télécharger pour Windows'], proposeExe, 'second') : null, apkPossible() ? B([ic('installer'), 'Télécharger l’APK Android'], proposeApk, 'second') : null, B([ic('partage'), 'Partager l’application'], partageAppli, 'second'),
     h('div', {}, h('label', { for: 'nom', style: 'display:block;font-weight:600;margin-bottom:8px' }, 'Prénom (facultatif)'), nom),
     seg('Questions', [['E', 'Enfants'], ['J', 'Jeunes et adultes']], S.cat, function (v) { if (v !== S.cat) { S.cat = v; P = null; S.cours = null; } }),
     h('div', { cl: 'pile', style: 'gap:8px' }, seg('Temps par question', [[0, 'Sans'], [20, '20 s'], [30, '30 s'], [45, '45 s'], [60, '60 s']], S.regl.duree, function (v) { S.regl.duree = v; }), h('p', { cl: 'doux petit' }, 'Une question expirée fait perdre ' + PERTE + ' points. Les jeux plus longs à lire laissent plus de temps.')),
     seg('Objectif par jour', [[10, '10'], [20, '20'], [30, '30'], [50, '50']], S.but, function (v) { S.but = v; }),
     seg('Apparence', [['sombre', 'Sombre'], ['clair', 'Clair'], ['auto', 'Automatique']], S.regl.theme, function (v) { S.regl.theme = v; }),
     seg('Taille du texte', [[1, 'Normale'], [1.15, 'Grande'], [1.3, 'Très grande']], S.regl.taille, function (v) { S.regl.taille = v; }),
-    h('div', {}, inter('Sons', 'son'), inter('Vibrations', 'vib'), inter('Compteurs communs (partages, prières, défi)', 'commun'), interAvis(), interCalme(), h('p', { cl: 'doux petit' }, 'Lecture paisible : pendant la lecture et la prière, la musique et les messages de l’application se taisent.')),
+    h('div', {}, inter('Sons', 'son'), ORDI ? null : inter('Vibrations', 'vib'), inter('Compteurs communs (partages, prières, défi)', 'commun'), interAvis(), interCalme(), h('p', { cl: 'doux petit' }, 'Lecture paisible : pendant la lecture et la prière, la musique et les messages de l’application se taisent.')),
     musicale() ? h('a', { cl: 'b second', href: '#/musique', style: 'text-decoration:none' }, ic('note'), 'Musique de fond') : null,
-    h('div', { cl: 'pile', style: 'gap:10px' }, h('h2', {}, 'Sauvegarde'), h('p', { cl: 'doux' }, suivi ? 'Votre progression se synchronise entre vos appareils avec votre code personnel.' : 'Votre progression reste sur ce téléphone. Synchronisez-la, ou enregistrez-la dans un fichier avant de changer d’appareil.'), suiviPossible() ? h('a', { cl: 'b second', href: '#/suivi', style: 'text-decoration:none' }, 'Ma progression partout') : null, B('Enregistrer ma progression', exporte, 'second'), B('Retrouver une progression', function () { fichier.click(); }, 'second'), fichier, B('Tout effacer', effacer, 'nu')),
+    h('div', { cl: 'pile', style: 'gap:10px' }, h('h2', {}, 'Sauvegarde'), h('p', { cl: 'doux' }, suivi ? 'Votre progression se synchronise entre vos appareils avec votre code personnel.' : selon('Votre progression reste sur ce téléphone. Synchronisez-la, ou enregistrez-la dans un fichier avant de changer d’appareil.')), suiviPossible() ? h('a', { cl: 'b second', href: '#/suivi', style: 'text-decoration:none' }, 'Ma progression partout') : null, B('Enregistrer ma progression', exporte, 'second'), B('Retrouver une progression', function () { fichier.click(); }, 'second'), fichier, B('Tout effacer', effacer, 'nu')),
     B([ic('refaire'), 'Chercher une mise à jour'], chercheVersion, 'second'), h('a', { cl: 'b second', href: '#/contact', style: 'text-decoration:none' }, ic('lettre'), 'Nous contacter'),
     h('a', { cl: 'b second', href: '#/apropos', style: 'text-decoration:none' }, 'À propos, sources et vie privée'), h('div', { cl: 'voisins' }, h('a', { cl: 'b nu', href: '#/admin' }, 'Administrateur'), h('a', { cl: 'b nu', href: '#/pasteur' }, 'Pasteur'))), signature()];
 }
-function exporte() { if (window.APERCU) { toast('Disponible dans l’application installée.'); return; } if (NATIF) { ecris('CACHE', 'quiz-biblique-' + jour() + '.json', btoa(unescape(encodeURIComponent(JSON.stringify(S))))).then(function (r) { return PL.Share.share({ files: [r.uri], dialogTitle: 'Enregistrer ma progression' }); }).catch(function (e) { if (!/cancel/i.test(e && e.message || '')) toast('L’enregistrement n’a pas abouti.'); }); return; } var a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })), download: 'quiz-biblique-' + jour() + '.json' }); document.body.append(a); a.click(); a.remove(); }
-function effacer() { feuille('Effacer toute la progression ?', [h('p', {}, 'Étapes, points, lectures, notes et versets gardés seront supprimés de ce téléphone. On ne peut pas revenir en arrière.' + (suivi ? ' La copie en ligne reste : notez votre code ' + beauCode(suivi.code) + ' pour la retrouver, ou supprimez-la d’abord dans « Ma progression partout ».' : ''))], [B('Tout effacer', function () { suivi = null; gardeSuivi(); S = copie(NEUF); P = null; oublie(); poses = {}; try { localStorage.removeItem(CLES + '-poses'); } catch (e) {} garde(); apparence(); ferme(); location.hash = '#/'; rend(); }), B('Annuler', ferme, 'second')]); }
+function exporte() { if (window.APERCU) { toast('Disponible dans l’application installée.'); return; } if (ORDI) { ecris('DOCUMENTS', 'quiz-biblique-' + jour() + '.json', btoa(unescape(encodeURIComponent(JSON.stringify(S))))).then(function () { toast('Fichier enregistré dans Documents, dossier Quiz biblique.'); }, function () { toast('L’enregistrement n’a pas abouti.'); }); return; } if (NATIF) { ecris('CACHE', 'quiz-biblique-' + jour() + '.json', btoa(unescape(encodeURIComponent(JSON.stringify(S))))).then(function (r) { return PL.Share.share({ files: [r.uri], dialogTitle: 'Enregistrer ma progression' }); }).catch(function (e) { if (!/cancel/i.test(e && e.message || '')) toast('L’enregistrement n’a pas abouti.'); }); return; } var a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })), download: 'quiz-biblique-' + jour() + '.json' }); document.body.append(a); a.click(); a.remove(); }
+function effacer() { feuille('Effacer toute la progression ?', [h('p', {}, selon('Étapes, points, lectures, notes et versets gardés seront supprimés de ce téléphone. On ne peut pas revenir en arrière.') + (suivi ? ' La copie en ligne reste : notez votre code ' + beauCode(suivi.code) + ' pour la retrouver, ou supprimez-la d’abord dans « Ma progression partout ».' : ''))], [B('Tout effacer', function () { suivi = null; gardeSuivi(); S = copie(NEUF); P = null; oublie(); poses = {}; try { localStorage.removeItem(CLES + '-poses'); } catch (e) {} garde(); apparence(); ferme(); location.hash = '#/'; rend(); }), B('Annuler', ferme, 'second')]); }
 /* Le logo a des parties blanches : il garde un fond noir, même sur l'écran clair. */
 function signature() { return h('div', { cl: 'signature' }, h('img', { src: 'icones/wm.png', alt: '', width: 90, height: 59 }), h('p', {}, 'Développé par ', h('b', {}, 'W&M Enterprise'))); }
 /* À l'ouverture, la signature s'affiche un instant. Elle ne bloque aucun geste. */
@@ -392,7 +394,7 @@ function ecranAPropos() {
     h('section', { cl: 'pile', style: 'gap:8px' }, h('h2', {}, 'Le contenu'), h('p', {}, Object.keys(D.q).length + ' questions à quatre choix, toute la Bible (66 livres, 1 189 chapitres, 31 102 versets), ' + Object.keys(D.i).length + ' devinettes à indices et ' + D.v.length + ' versets à connaître. Chaque réponse donne sa référence, pour vérifier dans la Bible.')),
     h('section', { cl: 'pile', style: 'gap:8px' }, h('h2', {}, 'Les sources'), h('p', {}, 'Texte biblique : Louis Segond 1910, domaine public, complété et comparé avec la copie du projet bible-data (github.com/midvash/bible-data). Les numéros de versets peuvent varier d’une édition à l’autre, surtout dans les Psaumes.'), h('p', {}, 'Questions rédigées avec l’aide d’une intelligence artificielle, puis reliées à leur passage biblique. Les exercices tirés du texte (mot manquant, suite du verset, mot changé) sont fabriqués automatiquement : un choix peut parfois sembler possible alors que seul le texte de Segond compte. Une erreur reste possible : la Bible fait foi.')),
     h('section', { cl: 'pile', style: 'gap:8px' }, h('h2', {}, 'Les choix faits'), h('p', {}, typo('Le canon suivi est celui de la Bible Segond protestante, en 66 livres. Les versets « connus » relèvent d’un choix : beaucoup sont des paroles d’encouragement, et ils ne résument pas toute la Bible. Les plans et les pistes de prière sont des propositions générales, qui ne remplacent ni une Église ni un accompagnement.')), h('p', {}, 'Un point faible est un domaine où vous avez moins de 70 % de bonnes réponses sur vos 4 à 12 dernières. C’est une indication, pas une mesure de la foi.')),
-    h('section', { cl: 'pile', style: 'gap:8px' }, h('h2', {}, 'Vie privée'), h('p', {}, 'Pas de compte, pas de publicité, pas de mesure d’audience. Votre prénom, vos notes et vos résultats restent sur votre téléphone. Si vous activez « Ma progression partout », une copie chiffrée est gardée chez Google ; sans votre code, personne ne peut la lire. Dans une partie en groupe, le prénom choisi et les réponses passent par un serveur chez Google, le temps de la partie, et sont visibles du modérateur. Quand vous partagez une carte, la référence du verset, sans votre nom, est envoyée à un compteur commun hébergé chez Google ; vous pouvez l’arrêter dans les réglages.'), h('a', { cl: 'lien2', href: 'confidentialite.html' }, 'Lire la politique de confidentialité')),
+    h('section', { cl: 'pile', style: 'gap:8px' }, h('h2', {}, 'Vie privée'), h('p', {}, selon('Pas de compte, pas de publicité, pas de mesure d’audience. Votre prénom, vos notes et vos résultats restent sur votre téléphone. Si vous activez « Ma progression partout », une copie chiffrée est gardée chez Google ; sans votre code, personne ne peut la lire. Dans une partie en groupe, le prénom choisi et les réponses passent par un serveur chez Google, le temps de la partie, et sont visibles du modérateur. Quand vous partagez une carte, la référence du verset, sans votre nom, est envoyée à un compteur commun hébergé chez Google ; vous pouvez l’arrêter dans les réglages.')), h('a', { cl: 'lien2', href: 'confidentialite.html' }, 'Lire la politique de confidentialité')),
     h('p', { cl: 'doux petit' }, 'Version ' + VERSION + (NATIF && PL.Maj ? ', mise à jour automatique' : '') + '. Polices Barlow, licence SIL OFL. Musiques « Au matin », « Sur le sentier » et « Veillée » composées et fabriquées par ordinateur pour cette application.')), signature()];
 }
 var choixCat = '';
@@ -409,6 +411,8 @@ var QR = 'M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-
 addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); invite = e; if (S.inst.ok) { S.inst.ok = 0; garde(); } if (location.hash === '#/reglages') rend(true); });
 addEventListener('appinstalled', function () { invite = null; S.inst.ok = 1; garde(); ferme(); [].forEach.call(document.querySelectorAll('.inviter'), function (e) { e.remove(); }); toast('Application installée. Retrouvez-la sur votre écran d’accueil.'); });
 function mobile() { return ios() || /Android/.test(navigator.userAgent); }
+/* Les phrases écrites pour le téléphone, dites pour l'ordinateur. */
+function selon(t) { return mobile() ? t : t.replace(/ce téléphone/g, 'cet ordinateur').replace(/votre téléphone/g, 'votre ordinateur').replace(/sur le téléphone/g, 'sur l’ordinateur').replace(/Le téléphone/g, 'L’ordinateur').replace(/du téléphone se coupent dans ses/g, 'de l’ordinateur se coupent dans ses'); }
 /* Navigateurs intégrés à WhatsApp, Facebook, Instagram… : ils ne savent pas installer. */
 function integre() { return /FBAN|FBAV|Instagram|Line\/|WhatsApp|TikTok|musical_ly|Snapchat|; wv\)/.test(navigator.userAgent); }
 function aProposer() { return !autonome() && !S.inst.ok && !window.APERCU && auj() - S.inst.d >= 7; }
@@ -416,7 +420,7 @@ function aProposer() { return !autonome() && !S.inst.ok && !window.APERCU && auj
 function inviter() {
   if (!aProposer()) return null;
   var tel = mobile(), c = h('section', { cl: 'inviter', 'aria-label': 'Installer l’application' }, h('img', { src: 'icones/icone-192.png', alt: '', width: 52, height: 52 }), h('div', {}, h('b', {}, tel ? 'Installez le quiz sur votre téléphone' : 'Emportez le quiz sur votre téléphone'), h('small', {}, 'Gratuit, sans magasin d’applications, et utilisable sans Internet.')),
-    h('div', { cl: 'inviterB' }, B(tel ? 'Installer' : 'Voir comment', installe), B('Plus tard', function () { S.inst.d = auj(); garde(); c.remove(); }, 'nu')), tel && apkPossible() ? h('button', { cl: 'lien2 apk', type: 'button', clic: proposeApk }, 'Ou télécharger le fichier APK') : null);
+    h('div', { cl: 'inviterB' }, B(tel ? 'Installer' : 'Voir comment', installe), B('Plus tard', function () { S.inst.d = auj(); garde(); c.remove(); }, 'nu')), tel && apkPossible() ? h('button', { cl: 'lien2 apk', type: 'button', clic: proposeApk }, 'Ou télécharger le fichier APK') : exePossible() ? h('button', { cl: 'lien2 apk', type: 'button', clic: proposeExe }, 'Ou installer sur cet ordinateur Windows') : null);
   return c;
 }
 /* Une seule fois, à la première arrivée sur l'accueil : la proposition en grand. */
@@ -424,17 +428,22 @@ function proposeUneFois() { if (S.inst.vu || !mobile() || !aProposer()) return; 
 function autonome() { return NATIF || matchMedia('(display-mode:standalone)').matches || navigator.standalone; }
 function ios() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
 /* Le fichier Android, pour ceux qui préfèrent une application classique. Inutile sur iPhone. */
-var APK = SITE + 'telecharger/quiz-biblique.apk';
+var APK = SITE + 'telecharger/quiz-biblique.apk', EXE = SITE + 'telecharger/quiz-biblique-windows.exe';
 function apkPossible() { return !NATIF && !ios() && !window.APERCU; }
 function proposeApk() {
   feuille('Installer le fichier APK', [h('ol', {}, h('li', {}, mobile() ? 'Téléchargez le fichier, puis ouvrez-le.' : 'Ouvrez ce site sur votre téléphone Android, ou envoyez-lui le fichier.'), h('li', {}, typo('Si Android le demande, autorisez votre navigateur à installer des applications.')), h('li', {}, typo('Touchez « Installer ».'))), h('p', { cl: 'doux' }, 'Environ __APK__ Mo, pour Android 8 ou plus récent. Musiques et Bible comprises, sans Internet. Pour y retrouver votre progression, activez d’abord « Ma progression partout » ici, puis écrivez votre code dans l’application. Il se met ensuite à jour depuis l’application.')], [h('a', { cl: 'b', href: APK, download: 'quiz-biblique.apk', style: 'text-decoration:none' }, ic('installer'), 'Télécharger l’APK'), B('Fermer', ferme, 'nu')]);
+}
+/* Le programme pour Windows, proposé seulement aux navigateurs Windows. */
+function exePossible() { return !NATIF && /Windows NT/.test(navigator.userAgent) && !window.APERCU; }
+function proposeExe() {
+  feuille('Installer sur Windows', [h('ol', {}, h('li', {}, 'Téléchargez le fichier, puis ouvrez-le.'), h('li', {}, typo('Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis « Exécuter quand même ».')), h('li', {}, typo('Suivez les étapes, puis ouvrez Quiz biblique depuis le menu Démarrer.'))), h('p', { cl: 'doux' }, typo('Environ __EXE__ Mo, pour Windows 10 ou 11. Musiques et Bible comprises, sans Internet. Windows affiche cet avertissement parce que le programme n’a pas de certificat payant. Pour y retrouver votre progression, activez d’abord « Ma progression partout » ici, puis écrivez votre code dans le programme.'))], [h('a', { cl: 'b', href: EXE, download: 'quiz-biblique-windows.exe', style: 'text-decoration:none' }, ic('installer'), 'Télécharger pour Windows'), B('Fermer', ferme, 'nu')]);
 }
 function installable() { return !NATIF && !autonome() && !window.APERCU; }
 function installe() {
   if (invite) { var i = invite; invite = null; ferme(); i.prompt(); return; }
   var copier = B('Copier l’adresse', function () { if (navigator.clipboard) navigator.clipboard.writeText(adresse()).then(function () { ferme(); toast('Adresse copiée.'); }, function () { toast(adresse()); }); else toast(adresse()); }, 'second');
   if (mobile() && integre()) { feuille('Ouvrez d’abord le site dans ' + (ios() ? 'Safari' : 'Chrome'), [h('p', {}, 'Vous êtes dans le navigateur d’une autre application, qui ne permet pas d’installer.'), h('ol', {}, h('li', {}, 'Copiez l’adresse.'), h('li', {}, 'Ouvrez ' + (ios() ? 'Safari' : 'Chrome') + ' et collez-la.'), h('li', {}, typo('Touchez « Installer ».')))], [copier, B('Fermer', ferme, 'nu')]); return; }
-  if (!mobile()) { feuille('Sur votre téléphone', [codeQR(), h('p', {}, 'Visez ce code avec l’appareil photo du téléphone, puis touchez « Installer » sur le site.')], [copier, B('Fichier APK pour Android', proposeApk, 'second'), B('Fermer', ferme, 'nu')]); return; }
+  if (!mobile()) { feuille('Sur votre téléphone', [codeQR(), h('p', {}, 'Visez ce code avec l’appareil photo du téléphone, puis touchez « Installer » sur le site.')], [exePossible() ? B('Installer plutôt sur ce PC', proposeExe) : null, copier, B('Fichier APK pour Android', proposeApk, 'second'), B('Fermer', ferme, 'nu')]); return; }
   if (!ios()) { feuille('Installer sur Android', [h('ol', {}, h('li', {}, 'Ouvrez le menu du navigateur, souvent trois points en haut à droite.'), h('li', {}, typo('Choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».')), h('li', {}, 'Confirmez.'))], [B('Compris', ferme), B('Télécharger plutôt le fichier APK', proposeApk, 'second')]); return; }
   feuille('Installer sur iPhone ou iPad', [h('ol', {}, h('li', {}, 'Touchez le bouton Partager du navigateur.'), h('li', {}, typo('Choisissez « Sur l’écran d’accueil ».')), h('li', {}, typo('Touchez « Ajouter ».')))], [B('Compris', ferme)]);
 }
@@ -494,7 +503,7 @@ function libre() { return !calme() && !voile && !salle && !/^#\/(cercle|partie|m
 if (NATIF && PL.Maj) {
   var vuMaj = 0, chercheMaj = function () {
     if (majEtat || Date.now() - vuMaj < 6e5) return;
-    vuMaj = Date.now(); PL.Maj.cherche().then(function (r) { if (r.etat === 'prete') majPreteA(function () { PL.Maj.applique(); }); else if (r.etat === 'apk') toast('Une nouvelle version Android est à télécharger sur le site.'); }).catch(function () { vuMaj = 0; });
+    vuMaj = Date.now(); PL.Maj.cherche().then(function (r) { if (r.etat === 'prete') majPreteA(function () { PL.Maj.applique(); }); else if (r.etat === 'apk') toast('Une nouvelle version ' + (ORDI ? 'pour ordinateur' : 'Android') + ' est à télécharger sur le site.'); }).catch(function () { vuMaj = 0; });
   };
   setTimeout(function () { if (app.firstElementChild) PL.Maj.demarree(); }, 1200);
   setTimeout(chercheMaj, 5000); addEventListener('online', chercheMaj);

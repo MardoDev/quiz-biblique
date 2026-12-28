@@ -32,7 +32,7 @@ function ditCalme() {
     if (etatC && etatC.droit) { z.replaceChildren(h('p', {}, t + ' Le téléphone n’a pas accepté « Ne pas déranger ».'), B('Réessayer', function () { return PL.Calme.entre().then(function (r) { etatC = r; ditCalme(); }); }, 'second')); return; }
     z.replaceChildren(h('p', {}, t + ' Pour couper aussi les notifications du téléphone, donnez l’accès à Quiz biblique.'), B('Donner l’accès', demandeCalme, 'second')); return;
   }
-  z.replaceChildren(h('p', {}, t + ' Les notifications du téléphone se coupent dans ses réglages.'), B('Comment faire', aideCalme, 'second'));
+  z.replaceChildren(h('p', {}, t + selon(' Les notifications du téléphone se coupent dans ses réglages.')), B('Comment faire', aideCalme, 'second'));
 }
 function demandeCalme() {
   feuille('Couper les notifications', [h('p', {}, 'Android ouvre une liste d’applications. Touchez Quiz biblique, activez l’accès, puis revenez ici.'), h('p', { cl: 'doux' }, 'L’application s’en sert seulement pendant la lecture et la prière. Les appels que vous avez autorisés dans « Ne pas déranger » passent toujours.')], [B('Ouvrir les réglages', function () { ferme(); return PL.Calme.demande().catch(function () { toast('Cette page n’existe pas sur ce téléphone. Utilisez le volet des réglages rapides.'); }); }), B('Plus tard', ferme, 'second')]);
