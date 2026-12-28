@@ -63,7 +63,7 @@ def main():
                 print('ECHEC', f[0], f[2], type(e).__name__, str(e)[:90]); continue
             bons = sorted((x for x in l if bas <= x['d'] <= haut), key=lambda x: x['d'], reverse=True)
             print('OK', f[0], len(l), 'dont récents', len(bons), '|', bons[0]['t'][:90] if bons else '')
-            for x in bons[:PAR_MEDIA]:
+            for x in bons[:PAR_MEDIA * 2 if f[4] == 'Afrique' else PAR_MEDIA]:  # un seul média africain répond : il compte double
                 if x['u'] not in vus and x['t'].lower() not in vus:
                     vus.update((x['u'], x['t'].lower())); L.append(x)
     if len(L) < 5:
