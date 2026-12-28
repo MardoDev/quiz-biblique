@@ -1,7 +1,16 @@
 {
 "v": 1,
-"le": "2026-12-28T08:10Z",
+"le": "2026-12-28T08:27Z",
 "l": [
+{
+"t": "Forces américaines à Cuba, élection présidentielle en Serbie, El Niño en Amérique du Sud… Les 5 infos à retenir du week-end",
+"u": "https://regardsprotestants.com/actualites/societe/forces-americaines-a-cuba-election-presidentielle-en-serbie-el-nino-en-amerique-du-sud-les-5-infos-a-retenir-du-week-end/",
+"d": "2026-12-28T08:00Z",
+"m": "Regards protestants",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
 {
 "t": "ASAH: à 30 ans, le collectif mise sur la coopération entre ONG chrétiennes",
 "u": "https://www.christianismeaujourdhui.info/cooperation-ong-chretiennes-strategie-asah/",
@@ -138,6 +147,15 @@
 "r": "Monde"
 },
 {
+"t": "Le pape Léon XIV exhorte les familles à vivre leur foi au quotidien",
+"u": "https://www.aciafrique.org/news/25695/le-pape-leon-xiv-exhorte-les-familles-a-vivre-leur-foi-au-quotidien",
+"d": "2026-12-27T16:23Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
+},
+{
 "t": "Mons. Rolando Álvarez y 7 sacerdotes exiliados de Nicaragua celebran Navidad y a San Esteban en Roma",
 "u": "https://www.ewtnnews.com/es/mundo/alvarez-exiliados-nicaragua-navidad-roma",
 "d": "2026-12-27T16:04Z",
@@ -183,6 +201,15 @@
 "r": "Europe"
 },
 {
+"t": "« L’espérance n’est pas passive » : un évêque catholique au Cameroun exhorte les fidèles à résister au désespoir",
+"u": "https://www.aciafrique.org/news/25697/lesperance-nest-pas-passive-un-eveque-catholique-au-cameroun-exhorte-les-fideles-a-resister-au-desespoir",
+"d": "2026-12-27T13:22Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
+},
+{
 "t": "Patriarch of Georgia: In the presence of Ilia II, there was always joy, comfort and God’s grace",
 "u": "https://orthodoxtimes.com/patriarch-of-georgia-in-the-presence-of-ilia-ii-there-was-always-joy-comfort-and-gods-grace/",
 "d": "2026-12-27T13:07Z",
@@ -217,6 +244,24 @@
 "o": "Orthodoxe, monde",
 "g": "fr",
 "r": "Monde"
+},
+{
+"t": "« La pastorale des jeunes doit aller au-delà des chants » : un évêque catholique en Afrique du Sud",
+"u": "https://www.aciafrique.org/news/25701/la-pastorale-des-jeunes-doit-aller-au-dela-des-chants-un-eveque-catholique-en-afrique-du-sud",
+"d": "2026-12-27T12:25Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
+},
+{
+"t": "« Les élections prennent fin ; la fraternité est une responsabilité permanente » : un évêque catholique au Cameroun",
+"u": "https://www.aciafrique.org/news/25699/les-elections-prennent-fin-la-fraternite-est-une-responsabilite-permanente-un-eveque-catholique-au-cameroun",
+"d": "2026-12-27T12:24Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
 },
 {
 "t": "Le Pape aux jeunes de Taizé: que leur rencontre à Łódź soit source de paix et de fraternité",
@@ -259,15 +304,6 @@
 "u": "https://www.reforme.net/actualites/lia-sans-peur-mais-pas-sans-reproche-pourquoi-avons-nous-si-peur-detre-remplaces/",
 "d": "2026-12-27T09:43Z",
 "m": "Réforme",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Épiphanie 2027 : date, origine et signification chrétienne",
-"u": "https://regardsprotestants.com/bible-theologie/evangile/epiphanie-date-origine-signification/",
-"d": "2026-12-27T09:00Z",
-"m": "Regards protestants",
 "o": "Protestant, France",
 "g": "fr",
 "r": "Europe"
@@ -541,15 +577,6 @@
 "o": "Protestant, monde",
 "g": "en",
 "r": "Monde"
-},
-{
-"t": "David Catalunya va redonner sa voix à l’orgue médiéval de Bethléem",
-"u": "https://www.terresainte.net/orgue-medieval-de-bethleem-reconstruction/",
-"d": "2026-12-14T14:56Z",
-"m": "Terre Sainte Magazine",
-"o": "Catholique, Terre sainte",
-"g": "fr",
-"r": "Moyen-Orient"
 }
 ]
 }
