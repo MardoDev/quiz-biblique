@@ -168,9 +168,15 @@ fn main() {
             let mut m = Maj::new(app.path().app_local_data_dir()?.join("maj"));
             m.demarre();
             app.manage(Mutex::new(m));
-            WebviewWindowBuilder::new(app, FENETRE, WebviewUrl::CustomProtocol("quiz://localhost/".parse()?))
+            // Jamais plus grande que l'écran : beaucoup de portables n'ont que 768 points de haut.
+            let (mut l, mut h) = (1180.0, 780.0);
+            if let Some(m) = app.primary_monitor()? {
+                let t = m.size().to_logical::<f64>(m.scale_factor());
+                (l, h) = (f64::min(l, t.width * 0.94), f64::min(h, t.height * 0.86));
+            }
+            let mut f = WebviewWindowBuilder::new(app, FENETRE, WebviewUrl::CustomProtocol("quiz://localhost/".parse()?))
                 .title("Quiz biblique")
-                .inner_size(1180.0, 780.0)
+                .inner_size(l, h)
                 .min_inner_size(360.0, 520.0)
                 .center()
                 .background_color(tauri::window::Color(0, 0, 0, 255))
@@ -183,8 +189,12 @@ fn main() {
                 .on_new_window(|u, _| {
                     dehors(&u);
                     NewWindowResponse::Deny
-                })
-                .build()?;
+                });
+            // Variable de WebView2 prévue pour les essais ; sans cette ligne, elle est ignorée.
+            if let Ok(a) = std::env::var("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS") {
+                f = f.additional_browser_args(&a);
+            }
+            f.build()?;
             veille(app.handle().clone());
             Ok(())
         })
