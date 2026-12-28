@@ -2,36 +2,113 @@
  [
   "Vatican News",
   "Catholique, monde",
-  "https://www.vaticannews.va/fr.rss.xml"
+  "https://www.vaticannews.va/fr.rss.xml",
+  "fr",
+  "Monde"
  ],
  [
   "ACI Afrique",
   "Catholique, Afrique",
-  "https://www.aciafrique.org/rss"
+  "https://www.aciafrique.org/rss",
+  "fr",
+  "Afrique"
  ],
  [
   "Regards protestants",
   "Protestant, France",
-  "https://regardsprotestants.com/feed/"
+  "https://regardsprotestants.com/feed/",
+  "fr",
+  "Europe"
  ],
  [
   "Réforme",
   "Protestant, France",
-  "https://www.reforme.net/feed/"
+  "https://www.reforme.net/feed/",
+  "fr",
+  "Europe"
  ],
  [
   "Evangeliques.info",
   "Évangélique, francophonie",
-  "https://www.evangeliques.info/feed/"
+  "https://www.evangeliques.info/feed/",
+  "fr",
+  "Europe"
  ],
  [
   "Christianisme Aujourd’hui",
   "Évangélique, Suisse",
-  "https://www.christianismeaujourdhui.info/feed/"
+  "https://www.christianismeaujourdhui.info/feed/",
+  "fr",
+  "Europe"
  ],
  [
   "Orthodoxie.com",
   "Orthodoxe, monde",
-  "https://orthodoxie.com/feed/"
+  "https://orthodoxie.com/feed/",
+  "fr",
+  "Monde"
+ ],
+ [
+  "Présence",
+  "Catholique, Québec",
+  "https://presence-info.ca/feed/",
+  "fr",
+  "Amériques"
+ ],
+ [
+  "Terre Sainte Magazine",
+  "Catholique, Terre sainte",
+  "https://www.terresainte.net/feed/",
+  "fr",
+  "Moyen-Orient"
+ ],
+ [
+  "L’Œuvre d’Orient",
+  "Catholique, Moyen-Orient",
+  "https://oeuvre-orient.fr/feed/",
+  "fr",
+  "Moyen-Orient"
+ ],
+ [
+  "Licas News",
+  "Catholique, Asie",
+  "https://www.licas.news/feed/",
+  "en",
+  "Asie"
+ ],
+ [
+  "ACI Prensa",
+  "Catholique, Amérique latine",
+  "https://www.aciprensa.com/rss/news",
+  "es",
+  "Amériques"
+ ],
+ [
+  "Morning Star News",
+  "Évangélique, monde",
+  "https://morningstarnews.org/feed/",
+  "en",
+  "Monde"
+ ],
+ [
+  "Christianity Today",
+  "Évangélique, États-Unis",
+  "https://www.christianitytoday.com/feed/",
+  "en",
+  "Amériques"
+ ],
+ [
+  "Anglican Communion News",
+  "Protestant, monde",
+  "https://www.anglicannews.org/rss.aspx",
+  "en",
+  "Monde"
+ ],
+ [
+  "Orthodox Times",
+  "Orthodoxe, monde",
+  "https://orthodoxtimes.com/feed/",
+  "en",
+  "Monde"
  ]
 ]

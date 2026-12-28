@@ -3,9 +3,9 @@ Seuls le titre et le lien sont gardés ; l'article se lit chez son éditeur."""
 import concurrent.futures, datetime, email.utils, html, json, re, sys, unicodedata, urllib.request
 import xml.etree.ElementTree as ET
 
-# (média, tradition ou origine, flux)
+# (média, tradition ou origine, flux, langue, région)
 FLUX = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else json.load(open('outils/flux.json'))
-JOURS, PAR_MEDIA, TOTAL = 14, 6, 48
+JOURS, PAR_MEDIA, TOTAL = 14, 4, 64
 
 
 def lis(url):
@@ -33,7 +33,7 @@ def date(s):
 
 
 def media(f):
-    nom, trad, url = f
+    nom, trad, url, langue, region = f
     ici = lambda e: e.tag.rsplit('}', 1)[-1]
     r = []
     for x in [e for e in lis(url).iter() if ici(e) in ('item', 'entry')]:
@@ -46,7 +46,7 @@ def media(f):
             continue
         u = re.sub(r'^http:', 'https:', u)
         if t and re.match(r'https://[\w.-]+/', u) and len(u) < 400:
-            r.append({'t': t[:180], 'u': u, 'd': d.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'm': nom, 'o': trad})
+            r.append({'t': t[:180], 'u': u, 'd': d.astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'm': nom, 'o': trad, 'g': langue, 'r': region})
     return r
 
 
