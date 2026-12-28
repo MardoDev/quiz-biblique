@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Quiz biblique",
+  "mainBinaryName": "quiz-biblique",
+  "version": "1.0.0",
+  "identifier": "io.github.mardodev.quizbiblique",
+  "app": { "windows": [], "security": { "csp": null, "capabilities": [] } },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "W&M Enterprise",
+    "copyright": "W&M Enterprise",
+    "homepage": "https://mardodev.github.io/quiz-biblique/",
+    "category": "Education",
+    "shortDescription": "Quiz biblique",
+    "icon": ["icones/icone.png", "icones/icone.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": { "installMode": "currentUser", "languages": ["French"], "installerIcon": "icones/icone.ico" }
+    }
+  }
+}

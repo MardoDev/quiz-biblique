@@ -1,0 +1,28 @@
+[package]
+name = "quiz-biblique"
+version = "1.0.0"
+description = "Quiz biblique"
+authors = ["W&M Enterprise"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+opener = "0.9"
+serde_json = "1"
+base64 = "0.22"
+rsa = { version = "0.10", features = ["pkcs1v15"] }
+sha2 = "0.11"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

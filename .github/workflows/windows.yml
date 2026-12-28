@@ -1,0 +1,61 @@
+# Construit le programme pour Windows, l'essaie sur une vraie machine Windows, puis range l'installateur essayé dans docs/telecharger/.
+# Le rangement ne se fait qu'à la demande (case « ranger ») ou depuis la branche d'essai.
+name: Windows, essai
+on:
+  workflow_dispatch:
+    inputs:
+      ranger:
+        type: boolean
+        default: false
+        description: Ranger l'installateur dans docs/telecharger/
+  push:
+    paths: ['ordinateur/**', '.github/workflows/windows.yml']
+permissions:
+  contents: write
+jobs:
+  essai:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Contrôles du module de mise à jour, et programme volontairement ancien
+        working-directory: ordinateur
+        run: |
+          rustc --version
+          bash essai/prepare.sh "$RUNNER_TEMP/site"
+          export QUIZ_DOCS="$(cygpath -w "$RUNNER_TEMP/site")" CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
+          cargo test --release --features custom-protocol
+          cargo build --release --features custom-protocol
+          cp target/release/quiz-biblique.exe "$RUNNER_TEMP/ancien.exe"
+      - name: Installateur
+        working-directory: ordinateur
+        run: |
+          npx --yes @tauri-apps/cli@2 build
+          cp target/release/bundle/nsis/*-setup.exe "$RUNNER_TEMP/quiz-biblique-windows.exe"; ls -l "$RUNNER_TEMP"/*.exe
+      - name: Essayer
+        timeout-minutes: 15
+        run: node ordinateur/essai/essai.mjs "$(cygpath -w "$RUNNER_TEMP/ancien.exe")" "$(cygpath -w "$RUNNER_TEMP/quiz-biblique-windows.exe")"
+      - name: Montrer les photos dans le journal
+        if: always()
+        run: |
+          pip install -q pillow
+          python - <<'P'
+          import base64, glob, io, os
+          from PIL import Image
+          for f in sorted(glob.glob('ordinateur/essai/sortie/*.png')):
+              i = Image.open(f).convert('RGB'); i.thumbnail((900, 900)); b = io.BytesIO(); i.save(b, 'JPEG', quality=50)
+              print('PHOTO', os.path.basename(f)[:-4], base64.b64encode(b.getvalue()).decode())
+          P
+      - name: Ranger l'installateur essayé
+        if: inputs.ranger || github.ref != 'refs/heads/main'
+        run: |
+          mkdir -p docs/telecharger; cp "$RUNNER_TEMP/quiz-biblique-windows.exe" docs/telecharger/; sha256sum docs/telecharger/quiz-biblique-windows.exe
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/telecharger/quiz-biblique-windows.exe; git commit -qm "Installateur Windows, essayé [skip ci]"; git pull -q --rebase origin "$GITHUB_REF_NAME"; git push -q origin "HEAD:$GITHUB_REF_NAME"
