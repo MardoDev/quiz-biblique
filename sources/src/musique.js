@@ -55,10 +55,17 @@ function musique() {
 function ambianceM() { if (S.regl.air === 'tous' && airM && airM !== 'veillee' && /^#\/(recueil|priere|rendezvous)/.test(location.hash) && permisM()) joueM('veillee'); }
 function regleM(k, v) { S.regl[k] = v; garde(); }
 function basculeM() { regleM('mus', !S.regl.mus); pretM = true; reposM = 0; musique(); }
+/* On n'annonce la musique que lorsqu'on l'entend. */
+function confirmeM() {
+  var t0 = Date.now(), b = setInterval(function () {
+    var on = lecteurM && !lecteurM.paused && lecteurM.currentTime > 0; if (!S.regl.mus) { clearInterval(b); return; }
+    if (on || Date.now() - t0 > 5000) { clearInterval(b); toast(on ? 'Musique activée.' : 'La musique n’a pas pu démarrer. Vérifiez Internet, puis réessayez.'); }
+  }, 150);
+}
 function boutonM() {
   if (!musicale()) return null;
   function dit() { b.setAttribute('aria-pressed', String(!!S.regl.mus)); b.replaceChildren(ic(S.regl.mus ? 'note' : 'muet')); }
-  var b = h('button', { cl: 'rond', type: 'button', 'aria-label': 'Musique de fond', clic: function () { basculeM(); dit(); toast(S.regl.mus ? 'Musique activée.' : 'Musique coupée.'); } }); dit(); return b;
+  var b = h('button', { cl: 'rond', type: 'button', 'aria-label': 'Musique de fond', clic: function () { basculeM(); dit(); if (S.regl.mus) confirmeM(); else toast('Musique coupée.'); } }); dit(); return b;
 }
 function ajouteM(fs) {
   var l = [].slice.call(fs), bons = 0, faux = [], pleine = false;

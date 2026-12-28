@@ -1,6 +1,7 @@
 /* ---------- Actualités chrétiennes : titres et liens, chaque article se lit chez son éditeur ---------- */
-var CLEACT = 'quiz-biblique-actus', actus = null, chargeA = null, filtreA = '';
+var CLEACT = 'quiz-biblique-actus', actus = null, chargeA = null, filtreA = '', regionA = '', francaisA = false;
 var FAMACT = [['', 'Toutes'], ['Catholique', 'Catholiques'], ['Protestant', 'Protestantes'], ['Évangélique', 'Évangéliques'], ['Orthodoxe', 'Orthodoxes']];
+var REGIONA = [['', 'Toutes'], ['Afrique', 'Afrique'], ['Amériques', 'Amériques'], ['Asie', 'Asie'], ['Moyen-Orient', 'Moyen-Orient'], ['Europe', 'Europe'], ['Monde', 'Plusieurs continents']], LANGUEA = { en: 'en anglais', es: 'en espagnol' };
 function litActus() { if (!actus) try { actus = JSON.parse(localStorage.getItem(CLEACT)); } catch (e) {} return actus; }
 function bonneActu(x) { return x && typeof x.t === 'string' && /^https:\/\//.test(x.u) && !isNaN(new Date(x.d)); }
 function vaActus() {
@@ -10,19 +11,22 @@ function vaActus() {
 function ilya(d) { var m = Math.max(0, Math.round((Date.now() - new Date(d)) / 6e4)); return m < 60 ? 'à l’instant' : m < 1440 ? 'il y a ' + pl(Math.round(m / 60), 'heure') : 'il y a ' + pl(Math.round(m / 1440), 'jour'); }
 function ecranActus() {
   var err = h('p', { cl: 'erreur', role: 'alert' }), liste = h('div', {}), quand = h('p', { cl: 'doux petit' }), filtre = h('div', { cl: 'puces', style: 'margin:14px 0 6px', role: 'group', 'aria-label': 'Famille d’Églises' });
+  var choixR = h('select', { cl: 'champ', id: 'regionA', onchange: function () { regionA = choixR.value; dessine(); } }, REGIONA.map(function (r) { return h('option', { value: r[0] }, r[1]); })), reg = h('div', { style: 'margin-top:10px' }, h('label', { cl: 'et', for: 'regionA' }, 'Région du monde'), choixR); choixR.value = regionA;
+  var fr = h('button', { cl: 'inter', type: 'button', role: 'switch', 'aria-checked': String(francaisA), clic: function () { francaisA = !francaisA; fr.setAttribute('aria-checked', String(francaisA)); dessine(); } }, 'En français seulement', h('i'));
   function dessine() {
     var a = litActus();
     filtre.replaceChildren.apply(filtre, a ? FAMACT.map(function (f) { return h('button', { type: 'button', 'aria-pressed': String(filtreA === f[0]), clic: function () { filtreA = f[0]; dessine(); } }, f[1]); }) : []);
-    var l = a ? a.l.filter(function (x) { return !filtreA || x.o.indexOf(filtreA) === 0; }) : [];
-    liste.replaceChildren.apply(liste, l.map(function (x) { return h('a', { cl: 'actu', href: x.u, target: '_blank', rel: 'noopener noreferrer', clic: function (e) { if (!navigator.onLine) { e.preventDefault(); toast('Il faut Internet pour ouvrir cet article.'); } } }, h('b', {}, typo(x.t)), h('small', {}, x.m + ', ' + ilya(x.d))); }));
-    if (a && !l.length) liste.append(h('p', { cl: 'doux' }, 'Aucun article récent dans cette famille.'));
+    var l = a ? a.l.filter(function (x) { return (!filtreA || x.o.indexOf(filtreA) === 0) && (!regionA || x.r === regionA) && (!francaisA || !x.g || x.g === 'fr'); }) : [];
+    reg.hidden = fr.hidden = !(a && a.l.some(function (x) { return x.r; }));
+    liste.replaceChildren.apply(liste, l.map(function (x) { return h('a', { cl: 'actu', href: x.u, target: '_blank', rel: 'noopener noreferrer', clic: function (e) { if (!navigator.onLine) { e.preventDefault(); toast('Il faut Internet pour ouvrir cet article.'); } } }, h('b', x.g && x.g !== 'fr' ? { lang: x.g } : {}, x.g && x.g !== 'fr' ? x.t : typo(x.t)), h('small', {}, x.m + (LANGUEA[x.g] ? ', ' + LANGUEA[x.g] : '') + ', ' + ilya(x.d))); }));
+    if (a && !l.length) liste.append(h('p', { cl: 'doux' }, 'Aucun article récent avec ces choix.'));
     quand.textContent = a ? 'Liste mise à jour ' + ilya(a.le) + '.' : '';
   }
   function va() { err.textContent = ''; if (!litActus()) liste.replaceChildren(h('p', { cl: 'doux' }, 'Chargement des actualités…')); return vaActus().then(function () { if (liste.isConnected) dessine(); return true; }, function (e) { if (!litActus()) liste.replaceChildren(); err.textContent = e.err; return false; }); }
   dessine(); if (!litActus() || Date.now() - actus.vu > 18e5) setTimeout(va, 0);
-  return [retour('#/', 'Actualités chrétiennes'), h('p', { cl: 'doux' }, 'Nouvelles des Églises dans le monde. Chaque titre s’ouvre sur le site du média.'), filtre, err, liste,
+  return [retour('#/', 'Actualités chrétiennes'), h('p', { cl: 'doux' }, 'Nouvelles des Églises dans le monde. Chaque titre s’ouvre sur le site du média.'), filtre, reg, fr, err, liste,
     h('div', { cl: 'pile', style: 'margin-top:20px;gap:12px' }, quand, B([ic('refaire'), 'Actualiser'], function () { return va().then(function (ok) { toast(ok ? 'Actualités à jour.' : 'Pas de nouvelle liste pour le moment.'); }); }, 'second'),
-      h('p', { cl: 'doux petit' }, 'Les titres arrivent automatiquement de sept médias : Vatican News, ACI Afrique, Regards protestants, Réforme, Evangeliques.info, Christianisme Aujourd’hui et Orthodoxie.com. Ils n’engagent que leurs auteurs, et leur choix ne représente pas toutes les Églises.'))];
+      h('p', { cl: 'doux petit' }, 'Les titres arrivent automatiquement de seize médias catholiques, protestants, évangéliques et orthodoxes : Vatican News, ACI Afrique, Regards protestants, Réforme, Evangeliques.info, Christianisme Aujourd’hui, Orthodoxie.com, Présence, Terre Sainte Magazine, L’Œuvre d’Orient, Licas News, ACI Prensa, Morning Star News, Christianity Today, Anglican Communion News et Orthodox Times. Ils n’engagent que leurs auteurs, et leur choix ne représente pas toutes les Églises.'))];
 }
 /* ---------- Contact ---------- */
 var CONTACT = { tel: '+242 06 602 17 33', mail: 'ndoloamour2000@gmail.com', git: 'https://github.com/MardoDev', tube: 'https://www.youtube.com/@mardodev2.0' };
