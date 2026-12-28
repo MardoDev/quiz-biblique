@@ -1,300 +1,555 @@
 {
 "v": 1,
-"le": "2026-12-28T01:24Z",
+"le": "2026-12-28T08:10Z",
 "l": [
+{
+"t": "ASAH: à 30 ans, le collectif mise sur la coopération entre ONG chrétiennes",
+"u": "https://www.christianismeaujourdhui.info/cooperation-ong-chretiennes-strategie-asah/",
+"d": "2026-12-28T08:00Z",
+"m": "Christianisme Aujourd’hui",
+"o": "Évangélique, Suisse",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "« Biblia Interliniară », une Bible interlinéaire multilingue et gratuite à l’initiative d’un diacre orthodoxe roumain",
+"u": "https://orthodoxie.com/biblia-interliniara-une-bible-interlineaire-multilingue-et-gratuite-a-linitiative-dun-diacre-orthodoxe-roumain",
+"d": "2026-12-28T05:44Z",
+"m": "Orthodoxie.com",
+"o": "Orthodoxe, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "Iraqi PM urges exiled Christians to return, pledging security and property protection",
+"u": "https://www.licas.news/2026/12/28/iraqi-pm-urges-exiled-christians-to-return-pledging-security-and-property-protection/",
+"d": "2026-12-28T05:02Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "Pope at Angelus: ‘Our homes are privileged places of God’s presence’",
+"u": "https://www.licas.news/2026/12/28/pope-at-angelus-our-homes-are-privileged-places-of-gods-presence/",
+"d": "2026-12-28T04:51Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "À Strasbourg, l’église protestante Saint-Paul a ouvert son café",
+"u": "https://www.reforme.net/initiatives-2/a-strasbourg-leglise-protestante-saint-paul-a-ouvert-son-cafe/",
+"d": "2026-12-28T04:45Z",
+"m": "Réforme",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "El bautismo de Navidad que cambió el curso de la historia de Francia",
+"u": "https://www.ewtnnews.com/es/mundo/bautismo-navidad-cambio-historia-francia",
+"d": "2026-12-28T00:20Z",
+"m": "ACI Prensa",
+"o": "Catholique, Amérique latine",
+"g": "es",
+"r": "Amériques"
+},
 {
 "t": "15 décembre (ancien calendrier) / 28 décembre (nouveau)",
 "u": "https://orthodoxie.com/15-decembre-ancien-calendrier-28-decembre-nouveau",
 "d": "2026-12-27T23:02Z",
 "m": "Orthodoxie.com",
-"o": "Orthodoxe, monde"
+"o": "Orthodoxe, monde",
+"g": "fr",
+"r": "Monde"
 },
 {
 "t": "28 décembre",
 "u": "https://orthodoxie.com/28-decembre-2",
 "d": "2026-12-27T23:01Z",
 "m": "Orthodoxie.com",
-"o": "Orthodoxe, monde"
+"o": "Orthodoxe, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "Una familia que se ama y reza unida es una verdadera Iglesia doméstica, dice el obispo Silvio Báez",
+"u": "https://www.ewtnnews.com/es/mundo/america/familia-reza-unida-iglesia-domestica",
+"d": "2026-12-27T21:22Z",
+"m": "ACI Prensa",
+"o": "Catholique, Amérique latine",
+"g": "es",
+"r": "Amériques"
 },
 {
 "t": "Gen Verde des Focolari : une première tournée en Afrique pour ses 60 ans de musique au service de l’unité",
 "u": "https://www.aciafrique.org/news/25689/gen-verde-des-focolari-une-premiere-tournee-en-afrique-pour-ses-60-ans-de-musique-au-service-de-lunite",
 "d": "2026-12-27T21:20Z",
 "m": "ACI Afrique",
-"o": "Catholique, Afrique"
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
 },
 {
 "t": "« Noël exige des actions contre les abus, la xénophobie et la corruption » : un évêque catholique en Afrique du Sud",
 "u": "https://www.aciafrique.org/news/25687/noel-exige-des-actions-contre-les-abus-la-xenophobie-et-la-corruption-un-eveque-catholique-en-afrique-du-sud",
 "d": "2026-12-27T19:19Z",
 "m": "ACI Afrique",
-"o": "Catholique, Afrique"
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
+},
+{
+"t": "Carmelitas de Singapur clausuran el doble jubileo de San Juan de la Cruz",
+"u": "https://www.ewtnnews.com/es/mundo/carmelitas-singapur-clausuran-doble-jubileo",
+"d": "2026-12-27T18:29Z",
+"m": "ACI Prensa",
+"o": "Catholique, Amérique latine",
+"g": "es",
+"r": "Amériques"
 },
 {
 "t": "Un cardinal en République centrafricaine exhorte les chrétiens à aller à la rencontre des enfants accusés de sorcellerie",
 "u": "https://www.aciafrique.org/news/25691/un-cardinal-en-republique-centrafricaine-exhorte-les-chretiens-a-aller-a-la-rencontre-des-enfants-accuses-de-sorcellerie",
 "d": "2026-12-27T18:21Z",
 "m": "ACI Afrique",
-"o": "Catholique, Afrique"
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
 },
 {
 "t": "« Nous avons besoin d’une espérance nationale » : un archevêque au Sénégal appelle à la solidarité face aux difficultés",
 "u": "https://www.aciafrique.org/news/25693/nous-avons-besoin-dune-esperance-nationale-un-archeveque-au-senegal-appelle-a-la-solidarite-face-aux-difficultes",
 "d": "2026-12-27T17:22Z",
 "m": "ACI Afrique",
-"o": "Catholique, Afrique"
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
 },
 {
 "t": "Un Noël sous les bombes pour le nonce en Ukraine",
 "u": "https://www.vaticannews.va/fr/vatican/news/2026-12/nonce-apostolique-guerre-ukraine-russie-treve-paix.html",
 "d": "2026-12-27T17:18Z",
 "m": "Vatican News",
-"o": "Catholique, monde"
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
 },
 {
-"t": "Le pape Léon XIV exhorte les familles à vivre leur foi au quotidien",
-"u": "https://www.aciafrique.org/news/25695/le-pape-leon-xiv-exhorte-les-familles-a-vivre-leur-foi-au-quotidien",
-"d": "2026-12-27T16:23Z",
-"m": "ACI Afrique",
-"o": "Catholique, Afrique"
+"t": "Mons. Rolando Álvarez y 7 sacerdotes exiliados de Nicaragua celebran Navidad y a San Esteban en Roma",
+"u": "https://www.ewtnnews.com/es/mundo/alvarez-exiliados-nicaragua-navidad-roma",
+"d": "2026-12-27T16:04Z",
+"m": "ACI Prensa",
+"o": "Catholique, Amérique latine",
+"g": "es",
+"r": "Amériques"
 },
 {
 "t": "Nanbanjin décroche le prix du Jury œcuménique de la bande dessinée",
 "u": "https://www.reforme.net/culture/livres-romans/nanbanjin-decroche-le-prix-du-jury-oecumenique-de-la-bande-dessinee/",
 "d": "2026-12-27T16:00Z",
 "m": "Réforme",
-"o": "Protestant, France"
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "Moscow Patriarchate’s Holy Synod highlights ties with Jerusalem and changes canonization procedures",
+"u": "https://orthodoxtimes.com/moscow-patriarchates-holy-synod-highlights-ties-with-jerusalem-and-changes-canonization-procedures/",
+"d": "2026-12-27T15:56Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "Archbishop of Cyprus: Talk of a “Third Rome” is driven by ulterior motives",
+"u": "https://orthodoxtimes.com/archbishop-of-cyprus-talk-of-a-third-rome-is-driven-by-ulterior-motives/",
+"d": "2026-12-27T15:36Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
 },
 {
 "t": "Ce que le cinéma nous raconte sur Noël",
 "u": "https://regardsprotestants.com/culture/cinema-series/ce-que-le-cinema-nous-raconte-sur-noel/",
 "d": "2026-12-27T15:30Z",
 "m": "Regards protestants",
-"o": "Protestant, France"
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "Patriarch of Georgia: In the presence of Ilia II, there was always joy, comfort and God’s grace",
+"u": "https://orthodoxtimes.com/patriarch-of-georgia-in-the-presence-of-ilia-ii-there-was-always-joy-comfort-and-gods-grace/",
+"d": "2026-12-27T13:07Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
 },
 {
 "t": "Poème : Santonnette",
 "u": "https://regardsprotestants.com/culture/arts/poeme-santonnette/",
 "d": "2026-12-27T13:00Z",
 "m": "Regards protestants",
-"o": "Protestant, France"
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
 },
 {
 "t": "AfD : défendre l’Occident chrétien sans l’Évangile",
 "u": "https://www.reforme.net/actualites/afd-defendre-loccident-chretien-sans-levangile/",
 "d": "2026-12-27T12:54Z",
 "m": "Réforme",
-"o": "Protestant, France"
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
 },
 {
 "t": "« Génération orthodoxe » (RCF Bordeaux) : « Starets Thaddée »",
 "u": "https://orthodoxie.com/generation-orthodoxe-rcf-bordeaux-starets-thaddee",
 "d": "2026-12-27T12:47Z",
 "m": "Orthodoxie.com",
-"o": "Orthodoxe, monde"
+"o": "Orthodoxe, monde",
+"g": "fr",
+"r": "Monde"
 },
 {
 "t": "Le Pape aux jeunes de Taizé: que leur rencontre à Łódź soit source de paix et de fraternité",
 "u": "https://www.vaticannews.va/fr/pape/news/2026-12/pape-leonxiv-angelus-appel-taize-jeunesse-paix-foi.html",
 "d": "2026-12-27T12:17Z",
 "m": "Vatican News",
-"o": "Catholique, monde"
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "Archbishop of Australia: The true measure of our spiritual maturity is how much we forgive",
+"u": "https://orthodoxtimes.com/archbishop-of-australia-the-true-measure-of-our-spiritual-maturity-is-how-much-we-forgive/",
+"d": "2026-12-27T11:30Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
 },
 {
 "t": "Livre : Accepter d'être accepté",
 "u": "https://regardsprotestants.com/culture/livres/livre-accepter-detre-accepte/",
 "d": "2026-12-27T11:00Z",
 "m": "Regards protestants",
-"o": "Protestant, France"
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
 },
 {
 "t": "Angélus de la Sainte Famille: le Pape rappelle la responsabilité intergénérationnelle",
 "u": "https://www.vaticannews.va/fr/pape/news/2026-12/angelus-fete-sainte-famille-pape-leonxiv-inter-generation-jeunes.html",
 "d": "2026-12-27T10:42Z",
 "m": "Vatican News",
-"o": "Catholique, monde"
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
 },
 {
 "t": "« L’IA sans peur, mais pas sans reproche » : pourquoi avons-nous si peur d’être remplacés ?",
 "u": "https://www.reforme.net/actualites/lia-sans-peur-mais-pas-sans-reproche-pourquoi-avons-nous-si-peur-detre-remplaces/",
 "d": "2026-12-27T09:43Z",
 "m": "Réforme",
-"o": "Protestant, France"
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
 },
 {
 "t": "Épiphanie 2027 : date, origine et signification chrétienne",
 "u": "https://regardsprotestants.com/bible-theologie/evangile/epiphanie-date-origine-signification/",
 "d": "2026-12-27T09:00Z",
 "m": "Regards protestants",
-"o": "Protestant, France"
-},
-{
-"t": "L’Église orthodoxe serbe a recueilli près de 600 000 euros pour les sinistrés de Barič",
-"u": "https://orthodoxie.com/leglise-orthodoxe-serbe-a-recueilli-pres-de-600-000-euros-pour-les-sinistres-de-baric",
-"d": "2026-12-27T08:01Z",
-"m": "Orthodoxie.com",
-"o": "Orthodoxe, monde"
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
 },
 {
 "t": "Qui dites-vous que je suis? Marie-Noëlle Yoder répond",
 "u": "https://www.christianismeaujourdhui.info/marie-noelle-yoder-qui-est-jesus/",
 "d": "2026-12-27T08:00Z",
 "m": "Christianisme Aujourd’hui",
-"o": "Évangélique, Suisse"
+"o": "Évangélique, Suisse",
+"g": "fr",
+"r": "Europe"
 },
 {
-"t": "L’Église orthodoxe de Géorgie canonise six hymnographes du Xe siècle et alerte sur les problèmes de société",
-"u": "https://orthodoxie.com/leglise-orthodoxe-de-georgie-canonise-six-hymnographes-du-xe-siecle-et-alerte-sur-les-problemes-de-societe",
-"d": "2026-12-27T06:56Z",
-"m": "Orthodoxie.com",
-"o": "Orthodoxe, monde"
-},
-{
-"t": "Plantes de la Bible – Herbier d’hiver : l’amandier",
-"u": "https://www.reforme.net/theologie/plantes-de-la-bible-herbier-dhiver-lamandier/",
-"d": "2026-12-27T04:45Z",
-"m": "Réforme",
-"o": "Protestant, France"
-},
-{
-"t": "27 décembre",
-"u": "https://orthodoxie.com/27-decembre-2",
-"d": "2026-12-26T23:01Z",
-"m": "Orthodoxie.com",
-"o": "Orthodoxe, monde"
-},
-{
-"t": "Les évêques catholiques du Ghana mettent en garde contre la commercialisation de Noël",
-"u": "https://www.aciafrique.org/news/25681/les-eveques-catholiques-du-ghana-mettent-en-garde-contre-la-commercialisation-de-noel",
-"d": "2026-12-26T20:41Z",
-"m": "ACI Afrique",
-"o": "Catholique, Afrique"
+"t": "Des articles qui vous ont emballés",
+"u": "https://presence-info.ca/article/religions/actualite-religieuse/des-articles-qui-vous-ont-emballes/",
+"d": "2026-12-26T16:00Z",
+"m": "Présence",
+"o": "Catholique, Québec",
+"g": "fr",
+"r": "Amériques"
 },
 {
 "t": "Ukraine: Kiev secouée par des missiles dès la fin du cessez-le-feu de Noël",
 "u": "https://www.vaticannews.va/fr/eglise/news/2026-12/ukraine-nonce-apostolique-treve-noel-kiev.html",
 "d": "2026-12-26T15:20Z",
 "m": "Vatican News",
-"o": "Catholique, monde"
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
 },
 {
-"t": "Boxing day : une tradition qui vient d'Angleterre",
-"u": "https://regardsprotestants.com/culture/histoire/boxing-day-dou-vient-la-tradition-en-angleterre/",
-"d": "2026-12-26T15:00Z",
-"m": "Regards protestants",
-"o": "Protestant, France"
-},
-{
-"t": "Documentaire : Quel métier je vais faire ?",
-"u": "https://www.reforme.net/culture/programmes-tv/documentaire-quel-metier-je-vais-faire/",
-"d": "2026-12-26T14:05Z",
-"m": "Réforme",
-"o": "Protestant, France"
-},
-{
-"t": "Le style Jésus : simple, puissant, sans compromis, plein d'amour",
-"u": "https://regardsprotestants.com/religion-spiritualite/vivre-foi/le-style-jesus-simple-puissant-sans-compromis-plein-damour/",
-"d": "2026-12-26T13:00Z",
-"m": "Regards protestants",
-"o": "Protestant, France"
-},
-{
-"t": "Condoléances du Pape suite au décès du cardinal Justin Rigali",
-"u": "https://www.vaticannews.va/fr/pape/news/2026-12/pape-deces-cardinal-justin.html",
-"d": "2026-12-26T12:37Z",
-"m": "Vatican News",
-"o": "Catholique, monde"
-},
-{
-"t": "Léon XIV exhorte à être artisans de paix même face aux persécutions",
-"u": "https://www.vaticannews.va/fr/pape/news/2026-12/angelus-saint-etienne-martyr-de-l-eglise-persecutions.html",
-"d": "2026-12-26T11:46Z",
-"m": "Vatican News",
-"o": "Catholique, monde"
-},
-{
-"t": "Solidarité internationale : pour une nouvelle politique française de coopération internationale pour le développement (5/5)",
-"u": "https://www.reforme.net/monde/solidarite-internationale-pour-une-nouvelle-politique-francaise-de-cooperation-internationale-pour-le-developpement-5-5/",
-"d": "2026-12-26T10:00Z",
-"m": "Réforme",
-"o": "Protestant, France"
+"t": "Attack Leaves Pastor in Uganda with Broken Leg",
+"u": "https://morningstarnews.org/2026/12/attack-leaves-pastor-in-uganda-with-broken-leg-in-uganda/",
+"d": "2026-12-26T14:17Z",
+"m": "Morning Star News",
+"o": "Évangélique, monde",
+"g": "en",
+"r": "Monde"
 },
 {
 "t": "Prix d’un miracle: entre 150’000 et 200’000 euros",
 "u": "https://www.christianismeaujourdhui.info/noces-de-cana-encheres-vermeil/",
 "d": "2026-12-26T08:00Z",
 "m": "Christianisme Aujourd’hui",
-"o": "Évangélique, Suisse"
+"o": "Évangélique, Suisse",
+"g": "fr",
+"r": "Europe"
 },
 {
 "t": "Joseph, un père en coulisses",
 "u": "https://www.christianismeaujourdhui.info/joseph-un-pere-en-coulisses/",
 "d": "2026-12-25T11:00Z",
 "m": "Christianisme Aujourd’hui",
-"o": "Évangélique, Suisse"
+"o": "Évangélique, Suisse",
+"g": "fr",
+"r": "Europe"
 },
 {
-"t": "Merci pour les coulisses: une prière pour ceux qui servent Dieu dans l’ombre",
-"u": "https://www.christianismeaujourdhui.info/servir-dieu-ombre-priere-coulisses/",
-"d": "2026-12-25T08:00Z",
-"m": "Christianisme Aujourd’hui",
-"o": "Évangélique, Suisse"
+"t": "The Hidden God of Clint Eastwood",
+"u": "https://www.licas.news/2026/12/25/the-hidden-god-of-clint-eastwood/",
+"d": "2026-12-25T10:43Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "IN PHOTO: Discarded bottles, bamboo become elaborate Nativity scenes in Philippine Christmas tradition",
+"u": "https://www.licas.news/2026/12/25/in-photo-discarded-bottles-bamboo-become-elaborate-nativity-scenes-in-philippine-christmas-tradition/",
+"d": "2026-12-25T10:36Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "Vivre Noël en Terre Sainte",
+"u": "https://www.oeuvre-orient.fr/nos-actions/actualites/vivre-noel-en-terre-sainte/",
+"d": "2026-12-25T08:26Z",
+"m": "L’Œuvre d’Orient",
+"o": "Catholique, Moyen-Orient",
+"g": "fr",
+"r": "Moyen-Orient"
 },
 {
 "t": "Le collectif chrétien Lutte et contemplation se mobilise contre le RN à Strasbourg",
 "u": "https://www.evangeliques.info/2026/12/24/chretiens-strasbourg-extreme-droite/",
 "d": "2026-12-24T14:30Z",
 "m": "Evangeliques.info",
-"o": "Évangélique, francophonie"
+"o": "Évangélique, francophonie",
+"g": "fr",
+"r": "Europe"
 },
 {
-"t": "Michael W. Smith: «Noël est ma période préférée de l’année»",
-"u": "https://www.christianismeaujourdhui.info/michael-w-smith-noel/",
-"d": "2026-12-24T14:12Z",
-"m": "Christianisme Aujourd’hui",
-"o": "Évangélique, Suisse"
-},
-{
-"t": "Dix ans de One’: les évangéliques romands osent réunir toutes les générations",
-"u": "https://www.christianismeaujourdhui.info/evangeliques-romands-one-dix-ans/",
-"d": "2026-12-24T08:00Z",
-"m": "Christianisme Aujourd’hui",
-"o": "Évangélique, Suisse"
+"t": "We Need Uncertain Heroes",
+"u": "https://www.christianitytoday.com/2026/12/we-need-uncertain-heroes-dune-part-three-review/",
+"d": "2026-12-24T11:00Z",
+"m": "Christianity Today",
+"o": "Évangélique, États-Unis",
+"g": "en",
+"r": "Amériques"
 },
 {
 "t": "Semaine universelle de prière 2027: le CNEF mobilise les chrétiens en janvier",
 "u": "https://www.evangeliques.info/2026/12/24/semaine-universelle-de-priere-2027-le-cnef-mobilise-les-chretiens-en-janvier/",
 "d": "2026-12-24T06:00Z",
 "m": "Evangeliques.info",
-"o": "Évangélique, francophonie"
+"o": "Évangélique, francophonie",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "Des articles à déballer",
+"u": "https://presence-info.ca/article/religions/actualite-religieuse/des-articles-a-deballer/",
+"d": "2026-12-23T19:45Z",
+"m": "Présence",
+"o": "Catholique, Québec",
+"g": "fr",
+"r": "Amériques"
+},
+{
+"t": "Noël 2026 – N’ayez pas peur de l’Enfant de Bethléem",
+"u": "https://www.terresainte.net/noel-2026-nayez-pas-peur-de-lenfant-de-bethleem/",
+"d": "2026-12-23T19:37Z",
+"m": "Terre Sainte Magazine",
+"o": "Catholique, Terre sainte",
+"g": "fr",
+"r": "Moyen-Orient"
+},
+{
+"t": "Christian in Somalia Hospitalized after Muslim Relatives Assault Him",
+"u": "https://morningstarnews.org/2026/12/christian-in-somalia-hospitalized-after-muslim-relatives-assault-him/",
+"d": "2026-12-23T19:07Z",
+"m": "Morning Star News",
+"o": "Évangélique, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "Are Race Relations in the Church Getting Better or Worse?",
+"u": "https://www.christianitytoday.com/2026/12/race-relations/",
+"d": "2026-12-23T17:07Z",
+"m": "Christianity Today",
+"o": "Évangélique, États-Unis",
+"g": "en",
+"r": "Amériques"
+},
+{
+"t": "📍Taybeh, Cisjordanie : « On pardonne »",
+"u": "https://www.oeuvre-orient.fr/nos-actions/actualites/vivre-noel-en-cisjordanie/",
+"d": "2026-12-23T14:07Z",
+"m": "L’Œuvre d’Orient",
+"o": "Catholique, Moyen-Orient",
+"g": "fr",
+"r": "Moyen-Orient"
 },
 {
 "t": "Les Églises évangéliques d’Israël fêtent les 20 ans de leur Convention, et espèrent toujours être reconnues par l’État",
 "u": "https://www.evangeliques.info/2026/12/23/eglises-evangeliques-israel-20-ans/",
 "d": "2026-12-23T11:54Z",
 "m": "Evangeliques.info",
-"o": "Évangélique, francophonie"
+"o": "Évangélique, francophonie",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "Christianity Today’s Top News Stories of 2026",
+"u": "https://www.christianitytoday.com/2026/12/ct-top-news-stories-world-cup-iran-usaid-immigration/",
+"d": "2026-12-23T11:00Z",
+"m": "Christianity Today",
+"o": "Évangélique, États-Unis",
+"g": "en",
+"r": "Amériques"
+},
+{
+"t": "The Christmas Traditions We Love",
+"u": "https://www.christianitytoday.com/2026/12/the-christmas-traditions-we-love/",
+"d": "2026-12-23T11:00Z",
+"m": "Christianity Today",
+"o": "Évangélique, États-Unis",
+"g": "en",
+"r": "Amériques"
+},
+{
+"t": "Christian Convert Families Flee Sudan after Mounting Threats",
+"u": "https://morningstarnews.org/2026/12/christian-convert-families-flee-sudan-after-mounting-threats/",
+"d": "2026-12-22T18:09Z",
+"m": "Morning Star News",
+"o": "Évangélique, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "Knife-Wielding Muslim Threatens, Vandalizes Pork Stalls in Indonesia",
+"u": "https://morningstarnews.org/2026/12/knife-wielding-muslim-threatens-vandalizes-pork-stalls-in-indonesia/",
+"d": "2026-12-21T18:07Z",
+"m": "Morning Star News",
+"o": "Évangélique, monde",
+"g": "en",
+"r": "Monde"
 },
 {
 "t": "Persécution en Afrique subsaharienne: la pétition de Portes Ouvertes remise à l’ONU",
 "u": "https://www.evangeliques.info/2026/12/21/petition-portes-ouvertes-onu-afrique-subsaharienne-persecution/",
 "d": "2026-12-21T09:43Z",
 "m": "Evangeliques.info",
-"o": "Évangélique, francophonie"
+"o": "Évangélique, francophonie",
+"g": "fr",
+"r": "Europe"
 },
 {
-"t": "France: les évangéliques publient leurs convictions à l’approche de la présidentielle de 2027",
-"u": "https://www.evangeliques.info/2026/12/18/convictions-evangeliques-france-cnef/",
-"d": "2026-12-18T15:39Z",
-"m": "Evangeliques.info",
-"o": "Évangélique, francophonie"
+"t": "Le cardinal Pizzaballa de retour à Gaza pour fêter Noël",
+"u": "https://www.oeuvre-orient.fr/nos-actions/actualites/le-cardinal-pizzaballa-de-retour-a-gaza-pour-feter-noel/",
+"d": "2026-12-18T16:14Z",
+"m": "L’Œuvre d’Orient",
+"o": "Catholique, Moyen-Orient",
+"g": "fr",
+"r": "Moyen-Orient"
 },
 {
-"t": "À Neuchâtel, l’Église réformée adopte un budget 2027 déficitaire d’un million de francs",
-"u": "https://www.evangeliques.info/2026/12/18/eglise-reformee-neuchateloise-deficit-2027/",
-"d": "2026-12-18T13:36Z",
-"m": "Evangeliques.info",
-"o": "Évangélique, francophonie"
+"t": "Découvrir la crèche du Vieux-Québec",
+"u": "https://presence-info.ca/article/religions/actualite-religieuse/decouvrir-la-creche-du-vieux-quebec/",
+"d": "2026-12-18T12:00Z",
+"m": "Présence",
+"o": "Catholique, Québec",
+"g": "fr",
+"r": "Amériques"
+},
+{
+"t": "Dioceses of Aotearoa and Amazônia sign a ‘covenant of kinship’",
+"u": "https://www.anglicannews.org/news/2026/12/dioceses-of-aotearoa-and-amazônia-sign-a-%e2%80%98covenant-of-kinship%e2%80%99.aspx",
+"d": "2026-12-17T15:31Z",
+"m": "Anglican Communion News",
+"o": "Protestant, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "Audience générale : à quelques jours de Noël, Léon XIV invite à « redécouvrir l’Orient chrétien »",
+"u": "https://www.oeuvre-orient.fr/nos-actions/actualites/audience-generale-a-quelques-jours-de-noel-leon-xiv-invite-a-redecouvrir-lorient-chretien/",
+"d": "2026-12-17T15:23Z",
+"m": "L’Œuvre d’Orient",
+"o": "Catholique, Moyen-Orient",
+"g": "fr",
+"r": "Moyen-Orient"
+},
+{
+"t": "Sept nouveaux cardinaux et vœux de Noël",
+"u": "https://presence-info.ca/article/religions/actualite-religieuse/sept-nouveaux-cardinaux-et-voeux-de-noel/",
+"d": "2026-12-17T15:12Z",
+"m": "Présence",
+"o": "Catholique, Québec",
+"g": "fr",
+"r": "Amériques"
+},
+{
+"t": "The Communion at Christmas: Advent messages shared by Anglicans around the world",
+"u": "https://www.anglicannews.org/news/2026/12/the-communion-at-christmas-advent-messages-shared-by-anglicans-around-the-world.aspx",
+"d": "2026-12-16T10:43Z",
+"m": "Anglican Communion News",
+"o": "Protestant, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "The Archbishop of Canterbury shares an Advent message for the Anglican Communion",
+"u": "https://www.anglicannews.org/news/2026/12/the-archbishop-of-canterbury-shares-an-advent-message-for-the-anglican-communion.aspx",
+"d": "2026-12-16T09:47Z",
+"m": "Anglican Communion News",
+"o": "Protestant, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "David Catalunya va redonner sa voix à l’orgue médiéval de Bethléem",
+"u": "https://www.terresainte.net/orgue-medieval-de-bethleem-reconstruction/",
+"d": "2026-12-14T14:56Z",
+"m": "Terre Sainte Magazine",
+"o": "Catholique, Terre sainte",
+"g": "fr",
+"r": "Moyen-Orient"
 }
 ]
 }
