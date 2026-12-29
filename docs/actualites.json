@@ -1,7 +1,160 @@
 {
 "v": 1,
-"le": "2026-12-28T13:29Z",
+"le": "2026-12-29T00:41Z",
 "l": [
+{
+"t": "7 claves para entender la crisis entre Estados Unidos y Cuba",
+"u": "https://www.ewtnnews.com/es/mundo/america/claves-crisis-estados-unidos-cuba",
+"d": "2026-12-28T23:40Z",
+"m": "ACI Prensa",
+"o": "Catholique, Amérique latine",
+"g": "es",
+"r": "Amériques"
+},
+{
+"t": "El Papa León XIV nombra al primer obispo de origen africano en Canadá",
+"u": "https://www.ewtnnews.com/es/mundo/america/leon-xiv-obispo-africano-canada",
+"d": "2026-12-28T23:04Z",
+"m": "ACI Prensa",
+"o": "Catholique, Amérique latine",
+"g": "es",
+"r": "Amériques"
+},
+{
+"t": "29 décembre",
+"u": "https://orthodoxie.com/29-decembre",
+"d": "2026-12-28T23:02Z",
+"m": "Orthodoxie.com",
+"o": "Orthodoxe, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "16 décembre (ancien calendrier) / 29 décembre (nouveau)",
+"u": "https://orthodoxie.com/16-decembre-ancien-calendrier-29-decembre-nouveau",
+"d": "2026-12-28T23:02Z",
+"m": "Orthodoxie.com",
+"o": "Orthodoxe, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "Paz, dignidad y plena libertad: los deseos para Cuba de la Iglesia Católica en México",
+"u": "https://www.ewtnnews.com/es/mundo/america/paz-dignidad-libertad-cuba-mexico",
+"d": "2026-12-28T22:27Z",
+"m": "ACI Prensa",
+"o": "Catholique, Amérique latine",
+"g": "es",
+"r": "Amériques"
+},
+{
+"t": "Más del 70% de los uruguayos siguió la visita del Papa León XIV y la valoran positivamente",
+"u": "https://www.ewtnnews.com/es/mundo/america/uruguayos-visita-papa-leon-xiv",
+"d": "2026-12-28T21:02Z",
+"m": "ACI Prensa",
+"o": "Catholique, Amérique latine",
+"g": "es",
+"r": "Amériques"
+},
+{
+"t": "L'Église exhorte à faire passer le bien-être du peuple cubain avant tout",
+"u": "https://www.vaticannews.va/fr/eglise/news/2026-12/appel-a-la-priere-des-eveques-de-cuba.html",
+"d": "2026-12-28T16:34Z",
+"m": "Vatican News",
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "La soupe aux pois cassés néerlandaise du Nouvel An",
+"u": "https://www.reforme.net/culture/la-soupe-aux-pois-casses-neerlandaise-du-nouvel-an/",
+"d": "2026-12-28T16:00Z",
+"m": "Réforme",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "Kyiv-Pechersk Lavra",
+"u": "https://orthodoxtimes.com/kyiv-pechersk-lavra-3/",
+"d": "2026-12-28T15:50Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "Patriarch of Serbia congratulates newly elected President Radomir Saičić",
+"u": "https://orthodoxtimes.com/patriarch-of-serbia-congratulates-newly-elected-president-radomir-saicic/",
+"d": "2026-12-28T15:31Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "À Łódź, coup d’envoi de la rencontre de Taizé",
+"u": "https://www.vaticannews.va/fr/eglise/news/2026-12/a-lodz-coup-d-envoi-de-la-rencontre-de-taize-avec-9-000-jeunes.html",
+"d": "2026-12-28T15:30Z",
+"m": "Vatican News",
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "La démocratie, une vision de l’humain",
+"u": "https://regardsprotestants.com/bible-theologie/evangile/la-democratie-une-vision-de-lhumain/",
+"d": "2026-12-28T15:30Z",
+"m": "Regards protestants",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "Cameroun: le vivre-ensemble au cœur des messages de Noël de deux évêques",
+"u": "https://www.vaticannews.va/fr/eglise/news/2026-12/cameroun-eveques-appellent-preserver-fraternite-face-division.html",
+"d": "2026-12-28T15:06Z",
+"m": "Vatican News",
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "Cardinal urges US to spare Cuban people as airstrikes draw global condemnation",
+"u": "https://www.licas.news/2026/12/28/cardinal-urges-us-to-spare-cuban-people-as-airstrikes-draw-global-condemnation/",
+"d": "2026-12-28T14:09Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "Catholics criticize political speeches during Christmas Masses in Indonesia",
+"u": "https://www.licas.news/2026/12/28/catholics-criticize-political-speeches-during-christmas-masses-in-indonesia/",
+"d": "2026-12-28T13:42Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "Au Mozambique, attaque djihadiste mortelle contre la communauté chrétienne de Manlia",
+"u": "https://www.vaticannews.va/fr/eglise/news/2026-12/mozambique-attaque-djihadiste-contre-la-communaute-manlia.html",
+"d": "2026-12-28T13:36Z",
+"m": "Vatican News",
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "Defending dignity at sea: A lifelong mission against human trafficking",
+"u": "https://www.licas.news/2026/12/28/defending-dignity-at-sea-a-lifelong-mission-against-human-trafficking/",
+"d": "2026-12-28T13:29Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
 {
 "t": "Cuba : les États-Unis annoncent avoir lancé une « frappe de précision » dans le port de La Havane",
 "u": "https://regardsprotestants.com/actualites/monde/cuba-les-etats-unis-annoncent-avoir-lance-une-frappe-de-precision-dans-le-port-de-la-havane/",
@@ -21,15 +174,6 @@
 "r": "Europe"
 },
 {
-"t": "Hoy celebramos a los Santos Inocentes, los niños asesinados a causa de Cristo, el Mesías",
-"u": "https://www.ewtnnews.com/es/mundo/cada-28-de-diciembre-se-celebra-a-los-santos-inocentes-los-ninos-sacrificados-por-cristo",
-"d": "2026-12-28T12:38Z",
-"m": "ACI Prensa",
-"o": "Catholique, Amérique latine",
-"g": "es",
-"r": "Amériques"
-},
-{
 "t": "Des défis photo pour ralentir",
 "u": "https://www.reforme.net/culture/des-defis-photo-pour-ralentir/",
 "d": "2026-12-28T12:30Z",
@@ -37,15 +181,6 @@
 "o": "Protestant, France",
 "g": "fr",
 "r": "Europe"
-},
-{
-"t": "Max, el nuevo inquilino del Palacio Apostólico: el cachorro chow chow con aspecto de “león blanco”",
-"u": "https://www.ewtnnews.com/es/vaticano/max-chow-chow-palacio-apostolico",
-"d": "2026-12-28T12:30Z",
-"m": "ACI Prensa",
-"o": "Catholique, Amérique latine",
-"g": "es",
-"r": "Amériques"
 },
 {
 "t": "Twenty-seven four years of pastoral leadership of the Metropolitan Nifon of Târgovişte",
@@ -57,45 +192,9 @@
 "r": "Monde"
 },
 {
-"t": "Au Soudan, les étudiants du Collège combonien reviennent à Khartoum",
-"u": "https://www.vaticannews.va/fr/eglise/news/2026-12/soudan-les-etudiants-du-college-combonien-reviennent-a-khartoum.html",
-"d": "2026-12-28T11:55Z",
-"m": "Vatican News",
-"o": "Catholique, monde",
-"g": "fr",
-"r": "Monde"
-},
-{
 "t": "Patriarch of Romania: God shows us that He can turn evil into good",
 "u": "https://orthodoxtimes.com/patriarch-of-romania-god-shows-us-that-he-can-turn-evil-into-good/",
 "d": "2026-12-28T11:53Z",
-"m": "Orthodox Times",
-"o": "Orthodoxe, monde",
-"g": "en",
-"r": "Monde"
-},
-{
-"t": "LO ÚLTIMO: Estados Unidos lanza ataque a Cuba",
-"u": "https://www.ewtnnews.com/es/mundo/america/estados-unidos-lanza-ataque-cuba",
-"d": "2026-12-28T11:41Z",
-"m": "ACI Prensa",
-"o": "Catholique, Amérique latine",
-"g": "es",
-"r": "Amériques"
-},
-{
-"t": "Trump announces US military strikes on Cuba, threatens further attacks",
-"u": "https://orthodoxtimes.com/trump-announces-us-military-strikes-on-cuba-threatens-further-attacks/",
-"d": "2026-12-28T11:12Z",
-"m": "Orthodox Times",
-"o": "Orthodoxe, monde",
-"g": "en",
-"r": "Monde"
-},
-{
-"t": "Metropolitan of Gjirokastër appoints new subdeacon during all-night vigil",
-"u": "https://orthodoxtimes.com/metropolitan-of-gjirokaster-appoints-new-subdeacon-during-all-night-vigil/",
-"d": "2026-12-28T11:04Z",
 "m": "Orthodox Times",
 "o": "Orthodoxe, monde",
 "g": "en",
@@ -111,15 +210,6 @@
 "r": "Europe"
 },
 {
-"t": "Trump anuncia un “bombardeo de precisión” de EE.UU. contra Cuba",
-"u": "https://www.ewtnnews.com/es/mundo/america/bombardeo-ataque-eeuu-cuba",
-"d": "2026-12-28T10:42Z",
-"m": "ACI Prensa",
-"o": "Catholique, Amérique latine",
-"g": "es",
-"r": "Amériques"
-},
-{
 "t": "Changement des dates de la présidentielle, trêve commerciale entre les États-Unis et la Chine… Les cinq infos politiques de la semaine",
 "u": "https://regardsprotestants.com/actualites/societe/changement-des-dates-de-la-presidentielle-treve-commerciale-entre-les-etats-unis-et-la-chine-les-cinq-infos-politiques-de-la-semaine/",
 "d": "2026-12-28T10:00Z",
@@ -127,15 +217,6 @@
 "o": "Protestant, France",
 "g": "fr",
 "r": "Europe"
-},
-{
-"t": "Faire de l’apiculture une source d’espoir et de respect de la Création",
-"u": "https://www.vaticannews.va/fr/eglise/news/2026-12/lesotho-s-ur-fait-l-apiculture-source-d-espoir-respect-creation.html",
-"d": "2026-12-28T09:23Z",
-"m": "Vatican News",
-"o": "Catholique, monde",
-"g": "fr",
-"r": "Monde"
 },
 {
 "t": "Forces américaines à Cuba, élection présidentielle en Serbie, El Niño en Amérique du Sud… Les 5 infos à retenir du week-end",
@@ -174,15 +255,6 @@
 "r": "Asie"
 },
 {
-"t": "Pope at Angelus: ‘Our homes are privileged places of God’s presence’",
-"u": "https://www.licas.news/2026/12/28/pope-at-angelus-our-homes-are-privileged-places-of-gods-presence/",
-"d": "2026-12-28T04:51Z",
-"m": "Licas News",
-"o": "Catholique, Asie",
-"g": "en",
-"r": "Asie"
-},
-{
 "t": "À Strasbourg, l’église protestante Saint-Paul a ouvert son café",
 "u": "https://www.reforme.net/initiatives-2/a-strasbourg-leglise-protestante-saint-paul-a-ouvert-son-cafe/",
 "d": "2026-12-28T04:45Z",
@@ -195,15 +267,6 @@
 "t": "15 décembre (ancien calendrier) / 28 décembre (nouveau)",
 "u": "https://orthodoxie.com/15-decembre-ancien-calendrier-28-decembre-nouveau",
 "d": "2026-12-27T23:02Z",
-"m": "Orthodoxie.com",
-"o": "Orthodoxe, monde",
-"g": "fr",
-"r": "Monde"
-},
-{
-"t": "28 décembre",
-"u": "https://orthodoxie.com/28-decembre-2",
-"d": "2026-12-27T23:01Z",
 "m": "Orthodoxie.com",
 "o": "Orthodoxe, monde",
 "g": "fr",
@@ -246,15 +309,6 @@
 "r": "Afrique"
 },
 {
-"t": "Un Noël sous les bombes pour le nonce en Ukraine",
-"u": "https://www.vaticannews.va/fr/vatican/news/2026-12/nonce-apostolique-guerre-ukraine-russie-treve-paix.html",
-"d": "2026-12-27T17:18Z",
-"m": "Vatican News",
-"o": "Catholique, monde",
-"g": "fr",
-"r": "Monde"
-},
-{
 "t": "Le pape Léon XIV exhorte les familles à vivre leur foi au quotidien",
 "u": "https://www.aciafrique.org/news/25695/le-pape-leon-xiv-exhorte-les-familles-a-vivre-leur-foi-au-quotidien",
 "d": "2026-12-27T16:23Z",
@@ -264,24 +318,6 @@
 "r": "Afrique"
 },
 {
-"t": "Nanbanjin décroche le prix du Jury œcuménique de la bande dessinée",
-"u": "https://www.reforme.net/culture/livres-romans/nanbanjin-decroche-le-prix-du-jury-oecumenique-de-la-bande-dessinee/",
-"d": "2026-12-27T16:00Z",
-"m": "Réforme",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Ce que le cinéma nous raconte sur Noël",
-"u": "https://regardsprotestants.com/culture/cinema-series/ce-que-le-cinema-nous-raconte-sur-noel/",
-"d": "2026-12-27T15:30Z",
-"m": "Regards protestants",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
 "t": "« L’espérance n’est pas passive » : un évêque catholique au Cameroun exhorte les fidèles à résister au désespoir",
 "u": "https://www.aciafrique.org/news/25697/lesperance-nest-pas-passive-un-eveque-catholique-au-cameroun-exhorte-les-fideles-a-resister-au-desespoir",
 "d": "2026-12-27T13:22Z",
@@ -289,15 +325,6 @@
 "o": "Catholique, Afrique",
 "g": "fr",
 "r": "Afrique"
-},
-{
-"t": "« Génération orthodoxe » (RCF Bordeaux) : « Starets Thaddée »",
-"u": "https://orthodoxie.com/generation-orthodoxe-rcf-bordeaux-starets-thaddee",
-"d": "2026-12-27T12:47Z",
-"m": "Orthodoxie.com",
-"o": "Orthodoxe, monde",
-"g": "fr",
-"r": "Monde"
 },
 {
 "t": "« La pastorale des jeunes doit aller au-delà des chants » : un évêque catholique en Afrique du Sud",
@@ -316,15 +343,6 @@
 "o": "Catholique, Afrique",
 "g": "fr",
 "r": "Afrique"
-},
-{
-"t": "Le Pape aux jeunes de Taizé: que leur rencontre à Łódź soit source de paix et de fraternité",
-"u": "https://www.vaticannews.va/fr/pape/news/2026-12/pape-leonxiv-angelus-appel-taize-jeunesse-paix-foi.html",
-"d": "2026-12-27T12:17Z",
-"m": "Vatican News",
-"o": "Catholique, monde",
-"g": "fr",
-"r": "Monde"
 },
 {
 "t": "Qui dites-vous que je suis? Marie-Noëlle Yoder répond",
@@ -370,24 +388,6 @@
 "o": "Évangélique, Suisse",
 "g": "fr",
 "r": "Europe"
-},
-{
-"t": "The Hidden God of Clint Eastwood",
-"u": "https://www.licas.news/2026/12/25/the-hidden-god-of-clint-eastwood/",
-"d": "2026-12-25T10:43Z",
-"m": "Licas News",
-"o": "Catholique, Asie",
-"g": "en",
-"r": "Asie"
-},
-{
-"t": "IN PHOTO: Discarded bottles, bamboo become elaborate Nativity scenes in Philippine Christmas tradition",
-"u": "https://www.licas.news/2026/12/25/in-photo-discarded-bottles-bamboo-become-elaborate-nativity-scenes-in-philippine-christmas-tradition/",
-"d": "2026-12-25T10:36Z",
-"m": "Licas News",
-"o": "Catholique, Asie",
-"g": "en",
-"r": "Asie"
 },
 {
 "t": "Vivre Noël en Terre Sainte",
