@@ -1,42 +1,285 @@
 {
 "v": 1,
-"le": "2026-12-29T22:17Z",
+"le": "2026-12-30T12:02Z",
 "l": [
 {
-"t": "Al menos 118 iglesias católicas desacralizadas en Alemania en 2 años",
-"u": "https://www.ewtnnews.com/es/mundo/118-iglesias-catolicas-desacralizadas-alemania",
-"d": "2026-12-29T21:57Z",
+"t": "L'Ukraine et la Russie doivent effectuer un nouvel échange de 1 400 prisonniers",
+"u": "https://regardsprotestants.com/actualites/monde/lukraine-et-la-russie-vont-effectuer-un-nouvel-echange-de-1-400-prisonniers/",
+"d": "2026-12-30T12:00Z",
+"m": "Regards protestants",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "« Les Filles d’Abraham » : quand la tradition se fait violence",
+"u": "https://www.reforme.net/culture/cinema-critiques-de-films/les-filles-dabraham-quand-la-tradition-se-fait-violence/",
+"d": "2026-12-30T12:00Z",
+"m": "Réforme",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "Pope Leo XIV calls for dialogue between US and Cuba, urges respect for national sovereignty",
+"u": "https://orthodoxtimes.com/pope-leo-xiv-calls-for-dialogue-between-us-and-cuba-urges-respect-for-national-sovereignty/",
+"d": "2026-12-30T11:54Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "Cuba seeks Ecumenical Patriarch’s intervention to prevent further military escalation",
+"u": "https://orthodoxtimes.com/cuba-seeks-ecumenical-patriarchs-intervention-to-prevent-further-military-escalation/",
+"d": "2026-12-30T11:42Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "TEXTO COMPLETO: Catequesis del Papa León XIV sobre la identidad y misión de los sacerdotes",
+"u": "https://www.ewtnnews.com/es/vaticano/catequesis-leon-identidad-mision-sacerdotes",
+"d": "2026-12-30T11:34Z",
 "m": "ACI Prensa",
 "o": "Catholique, Amérique latine",
 "g": "es",
 "r": "Amériques"
 },
 {
-"t": "Salta tiene un nuevo santuario arquidiocesano",
-"u": "https://www.ewtnnews.com/es/mundo/america/salta-nuevo-santuario-arquidiocesano",
-"d": "2026-12-29T20:29Z",
+"t": "8 retos de la Iglesia Católica en España para el año 2027",
+"u": "https://www.ewtnnews.com/es/mundo/espana/retos-iglesia-catolica-espana-2027",
+"d": "2026-12-30T11:28Z",
 "m": "ACI Prensa",
 "o": "Catholique, Amérique latine",
 "g": "es",
 "r": "Amériques"
 },
 {
-"t": "En estas diócesis de California hay dispensa de la obligación de asistir a Misa el 1 de enero",
-"u": "https://www.ewtnnews.com/es/mundo/america/diocesis-california-dispensa-misa-enero",
-"d": "2026-12-29T19:15Z",
+"t": "Semaine universelle de prière 2027 : le CNEF mobilise les chrétiens en janvier",
+"u": "https://regardsprotestants.com/actualites/vie-des-eglises/semaine-universelle-de-priere-2027-le-cnef-mobilise-les-chretiens-en-janvier/",
+"d": "2026-12-30T11:00Z",
+"m": "Regards protestants",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "El Papa León XIV explica porqué el sacerdocio está reservado a los hombres",
+"u": "https://www.ewtnnews.com/es/vaticano/papa-leon-xiv-sacerdocio-hombres",
+"d": "2026-12-30T10:24Z",
 "m": "ACI Prensa",
 "o": "Catholique, Amérique latine",
 "g": "es",
 "r": "Amériques"
 },
 {
-"t": "El pueblo de Cuba no quiere guerra pero el ataque de EE.UU. le dio esperanza, dice sacerdote cubano",
-"u": "https://www.ewtnnews.com/es/mundo/america/testimonio-sacerdote-cuba-ataque-eeuu",
-"d": "2026-12-29T18:00Z",
+"t": "Le Pape appelle Cuba et les États-Unis à dialoguer pour le bien du peuple cubain",
+"u": "https://www.vaticannews.va/fr/pape/news/2026-12/appel-pape-cuba-etats-unis-dialoguer-pour-le-bien-du-peuple.html",
+"d": "2026-12-30T10:18Z",
+"m": "Vatican News",
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "Frappes américaines sur Cuba : « Le peuple cubain mérite de pouvoir déterminer qui le dirige », affirme Marco Rubio",
+"u": "https://regardsprotestants.com/actualites/monde/frappes-americaines-sur-cuba-le-peuple-cubain-merite-de-pouvoir-determiner-qui-le-dirige-affirme-marco-rubio/",
+"d": "2026-12-30T10:00Z",
+"m": "Regards protestants",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "Rencontre de Taizé : les Églises appellent à l’unité et à la communion",
+"u": "https://www.reforme.net/religion/rencontre-de-taize-les-eglises-appellent-a-lunite-et-a-la-communion/",
+"d": "2026-12-30T10:00Z",
+"m": "Réforme",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "El Papa León XIV insta a Estados Unidos y Cuba a entablar un diálogo “urgente” tras ataque aéreo",
+"u": "https://www.ewtnnews.com/es/vaticano/papa-estados-unidos-cuba-dialogo",
+"d": "2026-12-30T09:53Z",
 "m": "ACI Prensa",
 "o": "Catholique, Amérique latine",
 "g": "es",
 "r": "Amériques"
+},
+{
+"t": "Audience générale: «le prêtre doit servir, nourrir et édifier la communauté chrétienne»",
+"u": "https://www.vaticannews.va/fr/pape/news/2026-12/audience-generale-pretre-servir-nourrir-edifier-communaute.html",
+"d": "2026-12-30T09:09Z",
+"m": "Vatican News",
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "The Mission Hospital Love Boat",
+"u": "https://www.christianitytoday.com/2026/12/the-mission-hospital-love-boat/",
+"d": "2026-12-30T09:00Z",
+"m": "Christianity Today",
+"o": "Évangélique, États-Unis",
+"g": "en",
+"r": "Amériques"
+},
+{
+"t": "Evangelist to Furries and Frat Bros Alike",
+"u": "https://www.christianitytoday.com/2026/12/bryce-crawford-evangelist-to-furries-and-frat-bros-alike/",
+"d": "2026-12-30T09:00Z",
+"m": "Christianity Today",
+"o": "Évangélique, États-Unis",
+"g": "en",
+"r": "Amériques"
+},
+{
+"t": "The Disappearance of Dorothy Arnold",
+"u": "https://www.christianitytoday.com/2026/12/disappearance-dorothy-arnold/",
+"d": "2026-12-30T09:00Z",
+"m": "Christianity Today",
+"o": "Évangélique, États-Unis",
+"g": "en",
+"r": "Amériques"
+},
+{
+"t": "Ex Nihilo to Write Home About",
+"u": "https://www.christianitytoday.com/2026/12/creation-ex-nihilo-big-bang-letters/",
+"d": "2026-12-30T09:00Z",
+"m": "Christianity Today",
+"o": "Évangélique, États-Unis",
+"g": "en",
+"r": "Amériques"
+},
+{
+"t": "«Sans la prière, impossible de tenir dans la vie religieuse» : un évêque kényan aux 25 ans de vie religieuse d’une sœur",
+"u": "https://www.aciafrique.org/news/25717/sans-la-priere-impossible-de-tenir-dans-la-vie-religieuse-un-eveque-kenyan-aux-25-ans-de-vie-religieuse-dune-soeur",
+"d": "2026-12-30T08:55Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
+},
+{
+"t": "Patriarch Kirill congratulates Serbia’s President, calls for stronger ties with Russia",
+"u": "https://orthodoxtimes.com/patriarch-kirill-congratulates-serbias-president-calls-for-stronger-ties-with-russia/",
+"d": "2026-12-30T08:48Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "Metropolitan of Zambia and Mozambique warns persecution threatens Christianity’s very presence in parts of Africa",
+"u": "https://orthodoxtimes.com/metropolitan-of-zambia-and-mozambique-warns-persecution-threatens-christianitys-very-presence-in-parts-of-africa/",
+"d": "2026-12-30T08:43Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "CFDT, CGT, FO : ce nouveau paysage syndical dessiné par le dernier cycle de représentativité",
+"u": "https://regardsprotestants.com/actualites/societe/cfdt-cgt-fo-ce-nouveau-paysage-syndical-dessine-par-le-dernier-cycle-de-representativite/",
+"d": "2026-12-30T08:00Z",
+"m": "Regards protestants",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "From banking to farming: Indonesian Catholic revives forgotten food crops",
+"u": "https://www.licas.news/2026/12/30/from-banking-to-farming-indonesian-catholic-revives-forgotten-food-crops/",
+"d": "2026-12-30T05:50Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "Vietnam gathering honors unborn children, calls for greater care for vulnerable children",
+"u": "https://www.licas.news/2026/12/30/vietnam-gathering-honors-unborn-children-calls-for-greater-care-for-vulnerable-children/",
+"d": "2026-12-30T05:35Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "When exiles become neighbors: Lessons from Thailand’s Mekong frontier",
+"u": "https://www.licas.news/2026/12/30/when-exiles-become-neighbors-lessons-from-thailands-mekong-frontier/",
+"d": "2026-12-30T05:21Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "Catholics call for compassion, pastoral care for women after abortion",
+"u": "https://www.licas.news/2026/12/30/catholics-call-for-compassion-pastoral-care-for-women-after-abortion/",
+"d": "2026-12-30T05:10Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "Quand les réseaux sociaux font la courte échelle à l’extrême droite",
+"u": "https://www.reforme.net/politique/quand-les-reseaux-sociaux-font-la-courte-echelle-a-lextreme-droite/",
+"d": "2026-12-30T04:45Z",
+"m": "Réforme",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "17 décembre (ancien calendrier) / 30 décembre (nouveau)",
+"u": "https://orthodoxie.com/17-decembre-ancien-calendrier-30-decembre-nouveau",
+"d": "2026-12-29T23:02Z",
+"m": "Orthodoxie.com",
+"o": "Orthodoxe, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "30 décembre",
+"u": "https://orthodoxie.com/30-decembre-2",
+"d": "2026-12-29T23:01Z",
+"m": "Orthodoxie.com",
+"o": "Orthodoxe, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "À Maurice, un évêque exhorte les citoyens et les dirigeants à « construire des ponts » après les troubles d’octobre",
+"u": "https://www.aciafrique.org/news/25705/a-maurice-un-eveque-exhorte-les-citoyens-et-les-dirigeants-a-construire-des-ponts-apres-les-troubles-doctobre",
+"d": "2026-12-29T19:45Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
+},
+{
+"t": "« L’espérance n’est pas passive » : un évêque catholique au Cameroun exhorte les fidèles à résister au désespoir",
+"u": "https://www.aciafrique.org/news/25697/lesperance-nest-pas-passive-un-eveque-catholique-au-cameroun-exhorte-les-fideles-a-resister-au-desespoir",
+"d": "2026-12-29T18:22Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
+},
+{
+"t": "« La pastorale des jeunes doit aller au-delà des chants » : un évêque catholique en Afrique du Sud",
+"u": "https://www.aciafrique.org/news/25701/la-pastorale-des-jeunes-doit-aller-au-dela-des-chants-un-eveque-catholique-en-afrique-du-sud",
+"d": "2026-12-29T17:25Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
 },
 {
 "t": "L’Église de Grèce et le Patriarcat d’Alexandrie condamnent le massacre de chrétiens au Mozambique",
@@ -57,22 +300,13 @@
 "r": "Monde"
 },
 {
-"t": "Le Saint-Synode de l’Église russe se prononce sur les canonisations et prend plusieurs décisions concernant l’Europe occidentale",
-"u": "https://orthodoxie.com/le-saint-synode-de-leglise-russe-se-prononce-sur-les-canonisations-et-prend-plusieurs-decisions-concernant-leurope-occidentale",
-"d": "2026-12-29T16:59Z",
-"m": "Orthodoxie.com",
-"o": "Orthodoxe, monde",
+"t": "Le Vatican publie les premières photos officielles de Max, le chien de la Maison pontificale",
+"u": "https://www.aciafrique.org/news/25719/le-vatican-publie-les-premieres-photos-officielles-de-max-le-chien-de-la-maison-pontificale",
+"d": "2026-12-29T16:57Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
 "g": "fr",
-"r": "Monde"
-},
-{
-"t": "Le métropolite Eugène se retire du Saint-Synode de l’Église chrétienne orthodoxe d’Estonie",
-"u": "https://orthodoxie.com/le-metropolite-eugene-se-retire-du-saint-synode-de-leglise-chretienne-orthodoxe-destonie",
-"d": "2026-12-29T16:38Z",
-"m": "Orthodoxie.com",
-"o": "Orthodoxe, monde",
-"g": "fr",
-"r": "Monde"
+"r": "Afrique"
 },
 {
 "t": "Un livre pour apprendre à exprimer ses émotions",
@@ -84,39 +318,12 @@
 "r": "Europe"
 },
 {
-"t": "Fin d’année : on programme une détox émotionnelle",
-"u": "https://regardsprotestants.com/bien-vivre/bienetre/fin-dannee-on-programme-une-detox-emotionnelle/",
-"d": "2026-12-29T15:30Z",
-"m": "Regards protestants",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Archbishop Nikitas visits the Monastery of St John the Baptist in Essex",
-"u": "https://orthodoxtimes.com/archbishop-nikitas-visits-the-monastery-of-st-john-the-baptist-in-essex/",
-"d": "2026-12-29T15:17Z",
-"m": "Orthodox Times",
-"o": "Orthodoxe, monde",
-"g": "en",
-"r": "Monde"
-},
-{
 "t": "«JMJ» au Tchad: «les jeunes sont une ressource pour construire la paix et la justice»",
 "u": "https://www.vaticannews.va/fr/eglise/news/2026-12/les-jmj-tchad-les-jeunes-ressource-construire-paix-et-justice.html",
 "d": "2026-12-29T15:09Z",
 "m": "Vatican News",
 "o": "Catholique, monde",
 "g": "fr",
-"r": "Monde"
-},
-{
-"t": "Metropolitan of Derkoi honors Nikolaos Protopapas on the feast of Saint Stephen",
-"u": "https://orthodoxtimes.com/metropolitan-of-derkoi-honors-nikolaos-protopapas-on-the-feast-of-saint-stephen/",
-"d": "2026-12-29T14:05Z",
-"m": "Orthodox Times",
-"o": "Orthodoxe, monde",
-"g": "en",
 "r": "Monde"
 },
 {
@@ -129,69 +336,6 @@
 "r": "Monde"
 },
 {
-"t": "L'engagement du Saint-Siège en faveur du dialogue entre Cuba et les États-Unis",
-"u": "https://www.vaticannews.va/fr/vatican/news/2026-12/le-saint-siege-en-faveur-du-dialogue-entre-cuba-et-etats-unis.html",
-"d": "2026-12-29T13:02Z",
-"m": "Vatican News",
-"o": "Catholique, monde",
-"g": "fr",
-"r": "Monde"
-},
-{
-"t": "C’était un 29 décembre : le décès de Sébastien Castellion, champion de la tolérance religieuse",
-"u": "https://www.reforme.net/religion/histoire/cetait-un-29-decembre-le-deces-du-theologien-sebastien-castellion-champion-de-la-tolerance-religieuse/",
-"d": "2026-12-29T12:30Z",
-"m": "Réforme",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Church of Greece condemns attack on Christians in Mozambique and persecution in the Middle East",
-"u": "https://orthodoxtimes.com/church-of-greece-condemns-attack-on-christians-in-mozambique-and-persecution-in-the-middle-east/",
-"d": "2026-12-29T12:18Z",
-"m": "Orthodox Times",
-"o": "Orthodoxe, monde",
-"g": "en",
-"r": "Monde"
-},
-{
-"t": "Mozambique: At least 34 Christians reportedly killed in church attack claimed by Islamic State",
-"u": "https://orthodoxtimes.com/mozambique-at-least-34-christians-reportedly-killed-in-church-attack-claimed-by-islamic-state/",
-"d": "2026-12-29T12:03Z",
-"m": "Orthodox Times",
-"o": "Orthodoxe, monde",
-"g": "en",
-"r": "Monde"
-},
-{
-"t": "Condoléances du Pape après le décès du cardinal Julián Herranz",
-"u": "https://www.vaticannews.va/fr/pape/news/2026-12/condoleances-du-pape-apres-le-deces-du-cardinal-julian-herranz.html",
-"d": "2026-12-29T12:00Z",
-"m": "Vatican News",
-"o": "Catholique, monde",
-"g": "fr",
-"r": "Monde"
-},
-{
-"t": "Présidentielle 2027 : David Lisnard dévoile sa vision de sa gouvernance s'il était élu",
-"u": "https://regardsprotestants.com/actualites/societe/presidentielle-2027-david-lisnard-devoile-sa-vision-de-sa-gouvernance-sil-etait-elu/",
-"d": "2026-12-29T12:00Z",
-"m": "Regards protestants",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Guillaume Farel ouvre la voie à Aigle",
-"u": "https://regardsprotestants.com/culture/histoire/guillaume-farel-ouvre-la-voie-a-aigle/",
-"d": "2026-12-29T11:00Z",
-"m": "Regards protestants",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
 "t": "Hugues de Woillemont : bâtir des ponts avec les chrétiens d’Orient",
 "u": "https://www.oeuvre-orient.fr/nos-actions/actualites/hugues-de-woillemont-batir-des-ponts-avec-les-chretiens-dorient/",
 "d": "2026-12-29T10:58Z",
@@ -201,15 +345,6 @@
 "r": "Moyen-Orient"
 },
 {
-"t": "Philippine church leaders condemn US attacks on Cuba, demand respect for sovereignty",
-"u": "https://www.licas.news/2026/12/29/philippine-church-leaders-condemn-us-attacks-on-cuba-demand-respect-for-sovereignty/",
-"d": "2026-12-29T10:47Z",
-"m": "Licas News",
-"o": "Catholique, Asie",
-"g": "en",
-"r": "Asie"
-},
-{
 "t": "Noël libanais et ukrainien, avec Monseigneur Khairallah et Père Burko",
 "u": "https://www.oeuvre-orient.fr/nos-actions/actualites/noel-libanais-et-ukrainien-avec-monseigneur-khairallah-et-pere-burko/",
 "d": "2026-12-29T10:36Z",
@@ -217,69 +352,6 @@
 "o": "Catholique, Moyen-Orient",
 "g": "fr",
 "r": "Moyen-Orient"
-},
-{
-"t": "Missile russe abattu en Finlande : Poutine reconnaît la « responsabilité » de la Russie, évoquant une erreur technique",
-"u": "https://regardsprotestants.com/actualites/monde/missile-russe-abattu-en-finlande-poutine-reconnait-la-responsabilite-de-la-russie-evoquant-une-erreur-technique/",
-"d": "2026-12-29T10:00Z",
-"m": "Regards protestants",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Keeping the faith alive in Thailand’s remote highland villages, Indigenous communities",
-"u": "https://www.licas.news/2026/12/29/keeping-the-faith-alive-in-thailands-remote-highland-villages-indigenous-communities/",
-"d": "2026-12-29T09:30Z",
-"m": "Licas News",
-"o": "Catholique, Asie",
-"g": "en",
-"r": "Asie"
-},
-{
-"t": "Beyond scholarships: Nurturing students through Ignatian spirituality",
-"u": "https://www.licas.news/2026/12/29/beyond-scholarships-nurturing-students-through-ignatian-spirituality/",
-"d": "2026-12-29T09:07Z",
-"m": "Licas News",
-"o": "Catholique, Asie",
-"g": "en",
-"r": "Asie"
-},
-{
-"t": "Californie : une fusillade dans un temple sikh fait six blessés",
-"u": "https://www.reforme.net/monde/etats-unis/californie-une-fusillade-dans-un-temple-sikh-fait-six-blesses/",
-"d": "2026-12-29T08:30Z",
-"m": "Réforme",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Colonnade and cradle: New year beneath Mary’s gaze",
-"u": "https://www.licas.news/2026/12/29/colonnade-and-cradle-new-year-beneath-marys-gaze/",
-"d": "2026-12-29T08:03Z",
-"m": "Licas News",
-"o": "Catholique, Asie",
-"g": "en",
-"r": "Asie"
-},
-{
-"t": "Le miroir de la violence: la sacralité de la vie en question",
-"u": "https://www.christianismeaujourdhui.info/sacralite-vie-miroir-violence/",
-"d": "2026-12-29T08:00Z",
-"m": "Christianisme Aujourd’hui",
-"o": "Évangélique, Suisse",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Les différents visages du populisme européen face au religieux",
-"u": "https://www.reforme.net/politique/les-differents-visages-du-populisme-europeen-face-au-religieux/",
-"d": "2026-12-29T04:44Z",
-"m": "Réforme",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
 },
 {
 "t": "Mozambique : les comboniens abritent plus de 600 déplacés après des attaques meurtrières contre les chrétiens",
@@ -327,78 +399,6 @@
 "r": "Afrique"
 },
 {
-"t": "« Dieu n’a pas abandonné notre terre » : un évêque au Mali appelle à la paix et à la protection de la vie humaine",
-"u": "https://www.aciafrique.org/news/25709/dieu-na-pas-abandonne-notre-terre-un-eveque-au-mali-appelle-a-la-paix-et-a-la-protection-de-la-vie-humaine",
-"d": "2026-12-28T17:48Z",
-"m": "ACI Afrique",
-"o": "Catholique, Afrique",
-"g": "fr",
-"r": "Afrique"
-},
-{
-"t": "Le Pape Léon XIV suit « de près » la situation à Cuba après la frappe américaine",
-"u": "https://www.aciafrique.org/news/25711/le-pape-leon-xiv-suit-de-pres-la-situation-a-cuba-apres-la-frappe-americaine",
-"d": "2026-12-28T16:50Z",
-"m": "ACI Afrique",
-"o": "Catholique, Afrique",
-"g": "fr",
-"r": "Afrique"
-},
-{
-"t": "« La pastorale des jeunes doit aller au-delà des chants » : un évêque catholique en Afrique du Sud",
-"u": "https://www.aciafrique.org/news/25701/la-pastorale-des-jeunes-doit-aller-au-dela-des-chants-un-eveque-catholique-en-afrique-du-sud",
-"d": "2026-12-28T15:25Z",
-"m": "ACI Afrique",
-"o": "Catholique, Afrique",
-"g": "fr",
-"r": "Afrique"
-},
-{
-"t": "Un responsable catholique au Cameroun exhorte les candidats à rejeter le tribalisme et la violence avant les élections",
-"u": "https://www.aciafrique.org/news/25703/un-responsable-catholique-au-cameroun-exhorte-les-candidats-a-rejeter-le-tribalisme-et-la-violence-avant-les-elections",
-"d": "2026-12-28T14:44Z",
-"m": "ACI Afrique",
-"o": "Catholique, Afrique",
-"g": "fr",
-"r": "Afrique"
-},
-{
-"t": "« L’espérance n’est pas passive » : un évêque catholique au Cameroun exhorte les fidèles à résister au désespoir",
-"u": "https://www.aciafrique.org/news/25697/lesperance-nest-pas-passive-un-eveque-catholique-au-cameroun-exhorte-les-fideles-a-resister-au-desespoir",
-"d": "2026-12-28T14:22Z",
-"m": "ACI Afrique",
-"o": "Catholique, Afrique",
-"g": "fr",
-"r": "Afrique"
-},
-{
-"t": "Papouasie: deux missionnaires dans le tourbillon des violences",
-"u": "https://www.evangeliques.info/2026/12/28/eglises-papouasie-emeutes-missionnaires/",
-"d": "2026-12-28T13:00Z",
-"m": "Evangeliques.info",
-"o": "Évangélique, francophonie",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "ASAH: à 30 ans, le collectif mise sur la coopération entre ONG chrétiennes",
-"u": "https://www.christianismeaujourdhui.info/cooperation-ong-chretiennes-strategie-asah/",
-"d": "2026-12-28T08:00Z",
-"m": "Christianisme Aujourd’hui",
-"o": "Évangélique, Suisse",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Qui dites-vous que je suis? Marie-Noëlle Yoder répond",
-"u": "https://www.christianismeaujourdhui.info/marie-noelle-yoder-qui-est-jesus/",
-"d": "2026-12-27T08:00Z",
-"m": "Christianisme Aujourd’hui",
-"o": "Évangélique, Suisse",
-"g": "fr",
-"r": "Europe"
-},
-{
 "t": "Des articles qui vous ont emballés",
 "u": "https://presence-info.ca/article/religions/actualite-religieuse/des-articles-qui-vous-ont-emballes/",
 "d": "2026-12-26T16:00Z",
@@ -417,15 +417,6 @@
 "r": "Monde"
 },
 {
-"t": "Prix d’un miracle: entre 150’000 et 200’000 euros",
-"u": "https://www.christianismeaujourdhui.info/noces-de-cana-encheres-vermeil/",
-"d": "2026-12-26T08:00Z",
-"m": "Christianisme Aujourd’hui",
-"o": "Évangélique, Suisse",
-"g": "fr",
-"r": "Europe"
-},
-{
 "t": "Vivre Noël en Terre Sainte",
 "u": "https://www.oeuvre-orient.fr/nos-actions/actualites/vivre-noel-en-terre-sainte/",
 "d": "2026-12-25T08:26Z",
@@ -433,33 +424,6 @@
 "o": "Catholique, Moyen-Orient",
 "g": "fr",
 "r": "Moyen-Orient"
-},
-{
-"t": "Le collectif chrétien Lutte et contemplation se mobilise contre le RN à Strasbourg",
-"u": "https://www.evangeliques.info/2026/12/24/chretiens-strasbourg-extreme-droite/",
-"d": "2026-12-24T14:30Z",
-"m": "Evangeliques.info",
-"o": "Évangélique, francophonie",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "We Need Uncertain Heroes",
-"u": "https://www.christianitytoday.com/2026/12/we-need-uncertain-heroes-dune-part-three-review/",
-"d": "2026-12-24T11:00Z",
-"m": "Christianity Today",
-"o": "Évangélique, États-Unis",
-"g": "en",
-"r": "Amériques"
-},
-{
-"t": "Semaine universelle de prière 2027: le CNEF mobilise les chrétiens en janvier",
-"u": "https://www.evangeliques.info/2026/12/24/semaine-universelle-de-priere-2027-le-cnef-mobilise-les-chretiens-en-janvier/",
-"d": "2026-12-24T06:00Z",
-"m": "Evangeliques.info",
-"o": "Évangélique, francophonie",
-"g": "fr",
-"r": "Europe"
 },
 {
 "t": "Des articles à déballer",
@@ -489,15 +453,6 @@
 "r": "Monde"
 },
 {
-"t": "Are Race Relations in the Church Getting Better or Worse?",
-"u": "https://www.christianitytoday.com/2026/12/race-relations/",
-"d": "2026-12-23T17:07Z",
-"m": "Christianity Today",
-"o": "Évangélique, États-Unis",
-"g": "en",
-"r": "Amériques"
-},
-{
 "t": "📍Taybeh, Cisjordanie : « On pardonne »",
 "u": "https://www.oeuvre-orient.fr/nos-actions/actualites/vivre-noel-en-cisjordanie/",
 "d": "2026-12-23T14:07Z",
@@ -505,33 +460,6 @@
 "o": "Catholique, Moyen-Orient",
 "g": "fr",
 "r": "Moyen-Orient"
-},
-{
-"t": "Les Églises évangéliques d’Israël fêtent les 20 ans de leur Convention, et espèrent toujours être reconnues par l’État",
-"u": "https://www.evangeliques.info/2026/12/23/eglises-evangeliques-israel-20-ans/",
-"d": "2026-12-23T11:54Z",
-"m": "Evangeliques.info",
-"o": "Évangélique, francophonie",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Christianity Today’s Top News Stories of 2026",
-"u": "https://www.christianitytoday.com/2026/12/ct-top-news-stories-world-cup-iran-usaid-immigration/",
-"d": "2026-12-23T11:00Z",
-"m": "Christianity Today",
-"o": "Évangélique, États-Unis",
-"g": "en",
-"r": "Amériques"
-},
-{
-"t": "The Christmas Traditions We Love",
-"u": "https://www.christianitytoday.com/2026/12/the-christmas-traditions-we-love/",
-"d": "2026-12-23T11:00Z",
-"m": "Christianity Today",
-"o": "Évangélique, États-Unis",
-"g": "en",
-"r": "Amériques"
 },
 {
 "t": "Christian Convert Families Flee Sudan after Mounting Threats",
