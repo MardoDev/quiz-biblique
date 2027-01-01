@@ -1,42 +1,213 @@
 {
 "v": 1,
-"le": "2026-12-31T21:59Z",
+"le": "2027-01-01T12:59Z",
 "l": [
 {
-"t": "21 misioneros y agentes pastorales fueron asesinados en 2026, 6 de ellos en América",
-"u": "https://www.ewtnnews.com/es/mundo/misioneros-pastorales-asesinados-2026-america",
-"d": "2026-12-31T20:56Z",
+"t": "Clap de fin pour la rencontre internationale de Taizé à Łódź",
+"u": "https://www.reforme.net/religion/clap-de-fin-pour-la-rencontre-internationale-de-taize-a-lodz/",
+"d": "2027-01-01T12:00Z",
+"m": "Réforme",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "El Papa lamenta los ataques contra cristianos en Mozambique y pide respetar la libertad religiosa",
+"u": "https://www.ewtnnews.com/es/vaticano/papa-ataques-cristianos-mozambique",
+"d": "2027-01-01T11:32Z",
 "m": "ACI Prensa",
 "o": "Catholique, Amérique latine",
 "g": "es",
 "r": "Amériques"
 },
 {
-"t": "En 2027 se exhibirá la carta de Navidad que Benedicto XVI escribió al Niño Jesús en 1934",
-"u": "https://www.ewtnnews.com/es/mundo/europa/carta-navidad-benedicto-xvi-1934",
+"t": "Greek Prime Minister attended New Year’s Day service at the Phanar (PHOTOS)",
+"u": "https://orthodoxtimes.com/greek-prime-minister-attended-new-years-day-service-at-the-phanar-photos/",
+"d": "2027-01-01T11:22Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "Le Pape déplore les meurtres de chrétiens au Mozambique",
+"u": "https://www.vaticannews.va/fr/pape/news/2027-01/pape-appel-mozambique-violences-paix.html",
+"d": "2027-01-01T11:14Z",
+"m": "Vatican News",
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "El Papa invita a imitar a la Virgen María y esperar en lo que parece humanamente imposible",
+"u": "https://www.ewtnnews.com/es/vaticano/papa-imitar-virgen-maria-esperar",
+"d": "2027-01-01T11:11Z",
+"m": "ACI Prensa",
+"o": "Catholique, Amérique latine",
+"g": "es",
+"r": "Amériques"
+},
+{
+"t": "Patriarch of Alexandria conveys wishes for peace and unity in 2027",
+"u": "https://orthodoxtimes.com/patriarch-of-alexandria-conveys-wishes-for-peace-and-unity-in-2027/",
+"d": "2027-01-01T11:09Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "Angélus: «Oui, la paix existe déjà, elle est un don de Dieu»",
+"u": "https://www.vaticannews.va/fr/pape/news/2027-01/angelus-pape-leon-solennite-vierge-marie-paix.html",
+"d": "2027-01-01T11:00Z",
+"m": "Vatican News",
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "Allemagne : des musulmans interdits de prier au centre communautaire de la ville",
+"u": "https://www.reforme.net/monde/allemagne-des-musulmans-interdits-de-prier-au-centre-communautaire-de-la-ville/",
+"d": "2027-01-01T10:00Z",
+"m": "Réforme",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "El Papa León XIV: La salvación nos involucra en la lucha contra las esclavitudes actuales",
+"u": "https://www.ewtnnews.com/es/vaticano/papa-salvacion-lucha-esclavitudes-actuales",
+"d": "2027-01-01T09:45Z",
+"m": "ACI Prensa",
+"o": "Catholique, Amérique latine",
+"g": "es",
+"r": "Amériques"
+},
+{
+"t": "Patriarch of Bulgaria honoured late Metropolitan Gabriel of Lovech at 40-day memorial service",
+"u": "https://orthodoxtimes.com/patriarch-of-bulgaria-honoured-late-metropolitan-gabriel-of-lovech-at-40-day-memorial-service/",
+"d": "2027-01-01T09:35Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "Léon XIV: «Le nom de Jésus indique le chemin par lequel Dieu sauve»",
+"u": "https://www.vaticannews.va/fr/pape/news/2027-01/messe-solennite-vierge-marie-pape-leon-homelie.html",
+"d": "2027-01-01T09:07Z",
+"m": "Vatican News",
+"o": "Catholique, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "Saint Basil the Great, Archbishop of Caesarea in Cappadocia",
+"u": "https://orthodoxtimes.com/saint-basil-the-great-archbishop-of-caesarea-in-cappadocia-4/",
+"d": "2027-01-01T08:55Z",
+"m": "Orthodox Times",
+"o": "Orthodoxe, monde",
+"g": "en",
+"r": "Monde"
+},
+{
+"t": "South Korean Church seeks better health care access for undocumented migrant children",
+"u": "https://www.licas.news/2027/01/01/south-korean-church-seeks-better-health-care-access-for-undocumented-migrant-children/",
+"d": "2027-01-01T08:10Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "UN warns of continued killings and displacement despite Gaza ceasefire",
+"u": "https://www.licas.news/2027/01/01/un-warns-of-continued-killings-and-displacement-despite-gaza-ceasefire/",
+"d": "2027-01-01T08:06Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "Savoir valoriser un enfant",
+"u": "https://www.christianismeaujourdhui.info/petit-dernier-famille-valoriser-enfant/",
+"d": "2027-01-01T08:00Z",
+"m": "Christianisme Aujourd’hui",
+"o": "Évangélique, Suisse",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "Building peace in 2027 begins with transforming the human heart",
+"u": "https://www.licas.news/2027/01/01/building-peace-in-2027-begins-with-transforming-the-human-heart/",
+"d": "2027-01-01T07:39Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "Trésors du gospel et du negro-spiritual : « Go Tell It on the Mountain »",
+"u": "https://www.reforme.net/culture/musique/tresors-du-gospel-et-du-negro-spiritual-go-tell-it-on-the-mountain/",
+"d": "2027-01-01T04:45Z",
+"m": "Réforme",
+"o": "Protestant, France",
+"g": "fr",
+"r": "Europe"
+},
+{
+"t": "Pope: Let us renew our commitment to educating young people",
+"u": "https://www.licas.news/2027/01/01/pope-let-us-renew-our-commitment-to-educating-young-people/",
+"d": "2026-12-31T23:21Z",
+"m": "Licas News",
+"o": "Catholique, Asie",
+"g": "en",
+"r": "Asie"
+},
+{
+"t": "19 décembre (ancien calendrier) 1er janvier (nouveau)",
+"u": "https://orthodoxie.com/19-decembre-ancien-calendrier-1er-janvier-nouveau",
+"d": "2026-12-31T23:00Z",
+"m": "Orthodoxie.com",
+"o": "Orthodoxe, monde",
+"g": "fr",
+"r": "Monde"
+},
+{
+"t": "“Aún tenemos mucho que aprender de Joseph Ratzinger”",
+"u": "https://www.ewtnnews.com/es/mundo/gallagher-aun-mucho-aprender-joseph-ratzinger",
+"d": "2026-12-31T22:22Z",
+"m": "ACI Prensa",
+"o": "Catholique, Amérique latine",
+"g": "es",
+"r": "Amériques"
+},
+{
+"t": "« Ce lien restera » : l'archevêque élu kényan réaffirme ses liens spirituels avec Kakamega dans son message d'adieu",
+"u": "https://www.aciafrique.org/news/25741/ce-lien-restera-larcheveque-elu-kenyan-reaffirme-ses-liens-spirituels-avec-kakamega-dans-son-message-dadieu",
+"d": "2026-12-31T20:22Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
+},
+{
+"t": "Des évêques catholiques en Angola dénoncent l'inceste et les violences domestiques et appellent à protéger les enfants",
+"u": "https://www.aciafrique.org/news/25731/des-eveques-catholiques-en-angola-denoncent-linceste-et-les-violences-domestiques-et-appellent-a-proteger-les-enfants",
 "d": "2026-12-31T19:10Z",
-"m": "ACI Prensa",
-"o": "Catholique, Amérique latine",
-"g": "es",
-"r": "Amériques"
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
 },
 {
-"t": "TEXTO COMPLETO: Homilía del Papa León XIV en las Vísperas de Santa María, Madre de Dios",
-"u": "https://www.ewtnnews.com/es/vaticano/homilia-papa-leon-xiv-visperas-santa-maria-madre-dios",
-"d": "2026-12-31T18:15Z",
-"m": "ACI Prensa",
-"o": "Catholique, Amérique latine",
-"g": "es",
-"r": "Amériques"
-},
-{
-"t": "Al concluir el 2026, León XIV invita a contemplar al Niño Jesús junto a María",
-"u": "https://www.ewtnnews.com/es/vaticano/concluye-2026-leon-xiv-nino-jesus-maria",
-"d": "2026-12-31T18:13Z",
-"m": "ACI Prensa",
-"o": "Catholique, Amérique latine",
-"g": "es",
-"r": "Amériques"
+"t": "« Pourquoi attendre l’autre ? » : le nonce au Ghana prône le premier pas vers la réconciliation",
+"u": "https://www.aciafrique.org/news/25729/pourquoi-attendre-lautre-le-nonce-au-ghana-prone-le-premier-pas-vers-la-reconciliation",
+"d": "2026-12-31T18:08Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
 },
 {
 "t": "Christian Beaten for Converting at Christmas Service in Uganda",
@@ -46,6 +217,15 @@
 "o": "Évangélique, monde",
 "g": "en",
 "r": "Monde"
+},
+{
+"t": "Un responsable catholique au Cameroun exhorte les candidats à rejeter le tribalisme et la violence avant les élections",
+"u": "https://www.aciafrique.org/news/25703/un-responsable-catholique-au-cameroun-exhorte-les-candidats-a-rejeter-le-tribalisme-et-la-violence-avant-les-elections",
+"d": "2026-12-31T17:44Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
 },
 {
 "t": "L’évêque Job succède au métropolite Marc à la tête du diocèse d’Allemagne de l’Église orthodoxe russe hors frontières",
@@ -66,13 +246,13 @@
 "r": "Europe"
 },
 {
-"t": "Greek PM to visit the Ecumenical Patriarchate on New Year’s Day",
-"u": "https://orthodoxtimes.com/greek-pm-to-visit-the-ecumenical-patriarchate-on-new-years-day/",
-"d": "2026-12-31T16:04Z",
-"m": "Orthodox Times",
-"o": "Orthodoxe, monde",
-"g": "en",
-"r": "Monde"
+"t": "Le Pape Léon XIV, lors des vêpres du Nouvel An : Marie nous enseigne une « attitude de mémoire reconnaissante »",
+"u": "https://www.aciafrique.org/news/25743/le-pape-leon-xiv-lors-des-vepres-du-nouvel-an-marie-nous-enseigne-une-attitude-de-memoire-reconnaissante",
+"d": "2026-12-31T16:26Z",
+"m": "ACI Afrique",
+"o": "Catholique, Afrique",
+"g": "fr",
+"r": "Afrique"
 },
 {
 "t": "Léon XIV appelle les États-Unis et Cuba au dialogue",
@@ -84,15 +264,6 @@
 "r": "Europe"
 },
 {
-"t": "Archbishop of Athens calls for unity and collective effort in his New Year wishes",
-"u": "https://orthodoxtimes.com/archbishop-of-athens-calls-for-unity-and-collective-effort-in-his-new-year-wishes/",
-"d": "2026-12-31T15:35Z",
-"m": "Orthodox Times",
-"o": "Orthodoxe, monde",
-"g": "en",
-"r": "Monde"
-},
-{
 "t": "L’année 2026 de Léon XIV, sous le signe de l’unité et de la paix dans un monde meurtri",
 "u": "https://www.vaticannews.va/fr/pape/news/2026-12/sous-le-signe-de-l-unite-l-annee-2026-de-leon-xiv-une-voix-de.html",
 "d": "2026-12-31T15:06Z",
@@ -100,78 +271,6 @@
 "o": "Catholique, monde",
 "g": "fr",
 "r": "Monde"
-},
-{
-"t": "Episcopal Residence of Ermoupolis, Syros, Greece",
-"u": "https://orthodoxtimes.com/episcopal-residence-of-ermoupolis-syros-greece/",
-"d": "2026-12-31T14:37Z",
-"m": "Orthodox Times",
-"o": "Orthodoxe, monde",
-"g": "en",
-"r": "Monde"
-},
-{
-"t": "Archbishop of Canada calls for peace and reconciliation in his New Year message for 2027",
-"u": "https://orthodoxtimes.com/archbishop-of-canada-calls-for-peace-and-reconciliation-in-his-new-year-message-for-2027/",
-"d": "2026-12-31T14:30Z",
-"m": "Orthodox Times",
-"o": "Orthodoxe, monde",
-"g": "en",
-"r": "Monde"
-},
-{
-"t": "Léon XIV invite à investir davantage dans l'éducation catholique des plus jeunes",
-"u": "https://www.vaticannews.va/fr/pape/news/2026-12/leon-xiv-vepres-te-deum-31-decembre-2026-saint-pierre-homelie.html",
-"d": "2026-12-31T14:29Z",
-"m": "Vatican News",
-"o": "Catholique, monde",
-"g": "fr",
-"r": "Monde"
-},
-{
-"t": "A Kiev, les bombardements n'ont pas empêché les célébrations de Noël",
-"u": "https://www.vaticannews.va/fr/eglise/news/2026-12/eveque-kiev-ukraine-noel-bombardements-paix-esperance.html",
-"d": "2026-12-31T12:48Z",
-"m": "Vatican News",
-"o": "Catholique, monde",
-"g": "fr",
-"r": "Monde"
-},
-{
-"t": "Mozambique : une trentaine de chrétiens massacrés par des djihadistes",
-"u": "https://www.reforme.net/actualites/mozambique-une-trentaine-de-chretiens-massacree-par-des-djihadistes/",
-"d": "2026-12-31T12:00Z",
-"m": "Réforme",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Cardinal Ambongo: «Que 2027 soit pour tous une année de paix et d'espérance»",
-"u": "https://www.vaticannews.va/fr/eglise/news/2026-12/cardinal-ambongo-que-2027-soit-pour-tous-une-annee-de-paix-et-d.html",
-"d": "2026-12-31T10:12Z",
-"m": "Vatican News",
-"o": "Catholique, monde",
-"g": "fr",
-"r": "Monde"
-},
-{
-"t": "Top 5 de « Réforme » : nos cinq articles les plus lus de l’année 2026",
-"u": "https://www.reforme.net/actualites/top-5-de-reforme-nos-cinq-articles-les-plus-lus-de-lannee-2026/",
-"d": "2026-12-31T10:00Z",
-"m": "Réforme",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Hollywood Bazar : l'aube en ligne de mire",
-"u": "https://regardsprotestants.com/culture/musique/hollywood-bazar-laube-en-ligne-de-mire/",
-"d": "2026-12-31T09:00Z",
-"m": "Regards protestants",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
 },
 {
 "t": "« Orthodoxie » (France-Culture) : « Noël 2026 »",
@@ -183,24 +282,6 @@
 "r": "Monde"
 },
 {
-"t": "Indonesian billionaire’s wife urges simplicity, humility amid wealth",
-"u": "https://www.licas.news/2026/12/31/indonesian-billionaires-wife-urges-simplicity-humility-amid-wealth/",
-"d": "2026-12-31T08:30Z",
-"m": "Licas News",
-"o": "Catholique, Asie",
-"g": "en",
-"r": "Asie"
-},
-{
-"t": "2026 in review: Telling the stories of faith, justice and human dignity in Asia",
-"u": "https://www.licas.news/2026/12/31/2026-in-review-telling-the-stories-of-faith-justice-and-human-dignity-in-asia/",
-"d": "2026-12-31T08:04Z",
-"m": "Licas News",
-"o": "Catholique, Asie",
-"g": "en",
-"r": "Asie"
-},
-{
 "t": "Intendance de la Création: libres de dégrader, appelés à garder",
 "u": "https://www.christianismeaujourdhui.info/intendance-creation-reponse-mouhot/",
 "d": "2026-12-31T08:00Z",
@@ -210,36 +291,9 @@
 "r": "Europe"
 },
 {
-"t": "Un an après le drame de Crans-Montana, la Suisse se souvient",
-"u": "https://www.reforme.net/actualites/un-an-apres-le-drame-de-crans-montana-la-suisse-se-souvient/",
-"d": "2026-12-31T04:45Z",
-"m": "Réforme",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "A year of quiet witness and shared faith for Thailand’s Catholics",
-"u": "https://www.licas.news/2026/12/31/a-year-of-quiet-witness-and-shared-faith-for-thailands-catholics/",
-"d": "2026-12-31T04:27Z",
-"m": "Licas News",
-"o": "Catholique, Asie",
-"g": "en",
-"r": "Asie"
-},
-{
 "t": "31 décembre",
 "u": "https://orthodoxie.com/31-decembre",
 "d": "2026-12-30T23:01Z",
-"m": "Orthodoxie.com",
-"o": "Orthodoxe, monde",
-"g": "fr",
-"r": "Monde"
-},
-{
-"t": "18 décembre (ancien calendrier)/31 décembre (nouveau)",
-"u": "https://orthodoxie.com/18-decembre-ancien-calendrier31-decembre-nouveau",
-"d": "2026-12-30T23:00Z",
 "m": "Orthodoxie.com",
 "o": "Orthodoxe, monde",
 "g": "fr",
@@ -280,87 +334,6 @@
 "o": "Catholique, Afrique",
 "g": "fr",
 "r": "Afrique"
-},
-{
-"t": "Philippine Catholic groups question police procedures in nun’s Christmas Day death",
-"u": "https://www.licas.news/2026/12/31/philippine-catholic-groups-question-police-procedures-in-nuns-christmas-day-death/",
-"d": "2026-12-30T18:10Z",
-"m": "Licas News",
-"o": "Catholique, Asie",
-"g": "en",
-"r": "Asie"
-},
-{
-"t": "Le pape Léon XIV accepte la démission du cardinal Romero au Maroc et nomme son coadjuteur pour lui succéder",
-"u": "https://www.aciafrique.org/news/25735/le-pape-leon-xiv-accepte-la-demission-du-cardinal-romero-au-maroc-et-nomme-son-coadjuteur-pour-lui-succeder",
-"d": "2026-12-30T17:13Z",
-"m": "ACI Afrique",
-"o": "Catholique, Afrique",
-"g": "fr",
-"r": "Afrique"
-},
-{
-"t": "Le pape Léon XIV appelle au dialogue entre les États-Unis et Cuba après les frappes",
-"u": "https://www.aciafrique.org/news/25737/le-pape-leon-xiv-appelle-au-dialogue-entre-les-etats-unis-et-cuba-apres-les-frappes",
-"d": "2026-12-30T16:27Z",
-"m": "ACI Afrique",
-"o": "Catholique, Afrique",
-"g": "fr",
-"r": "Afrique"
-},
-{
-"t": "“Blanche comme neige”, un conte chaleureux",
-"u": "https://regardsprotestants.com/culture/livres/blanche-comme-neige-un-conte-chaleureux/",
-"d": "2026-12-30T15:30Z",
-"m": "Regards protestants",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "« L’argent public n’est pas là pour bâtir des empires privés », prévient un évêque sud-soudanais",
-"u": "https://www.aciafrique.org/news/25725/largent-public-nest-pas-la-pour-batir-des-empires-prives-previent-un-eveque-sud-soudanais",
-"d": "2026-12-30T15:04Z",
-"m": "ACI Afrique",
-"o": "Catholique, Afrique",
-"g": "fr",
-"r": "Afrique"
-},
-{
-"t": "Un prêtre catholique paralysé du cou jusqu'aux pieds perpétue la tradition de Noël pour les enfants au Ghana",
-"u": "https://www.aciafrique.org/news/25733/un-pretre-catholique-paralyse-du-cou-jusquaux-pieds-perpetue-la-tradition-de-noel-pour-les-enfants-au-ghana",
-"d": "2026-12-30T13:12Z",
-"m": "ACI Afrique",
-"o": "Catholique, Afrique",
-"g": "fr",
-"r": "Afrique"
-},
-{
-"t": "Des évêques catholiques en Angola dénoncent l'inceste et les violences domestiques et appellent à protéger les enfants",
-"u": "https://www.aciafrique.org/news/25731/des-eveques-catholiques-en-angola-denoncent-linceste-et-les-violences-domestiques-et-appellent-a-proteger-les-enfants",
-"d": "2026-12-30T13:10Z",
-"m": "ACI Afrique",
-"o": "Catholique, Afrique",
-"g": "fr",
-"r": "Afrique"
-},
-{
-"t": "L'Ukraine et la Russie entament un nouvel échange de 1 400 prisonniers",
-"u": "https://regardsprotestants.com/actualites/monde/lukraine-et-la-russie-vont-effectuer-un-nouvel-echange-de-1-400-prisonniers/",
-"d": "2026-12-30T12:00Z",
-"m": "Regards protestants",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "Semaine universelle de prière 2027 : le CNEF mobilise les chrétiens en janvier",
-"u": "https://regardsprotestants.com/actualites/vie-des-eglises/semaine-universelle-de-priere-2027-le-cnef-mobilise-les-chretiens-en-janvier/",
-"d": "2026-12-30T11:00Z",
-"m": "Regards protestants",
-"o": "Protestant, France",
-"g": "fr",
-"r": "Europe"
 },
 {
 "t": "Suite à des propos dégradants, un nouvel archevêque anglican sera élu en 2027 en Amérique du Nord",
@@ -476,15 +449,6 @@
 "d": "2026-12-28T13:00Z",
 "m": "Evangeliques.info",
 "o": "Évangélique, francophonie",
-"g": "fr",
-"r": "Europe"
-},
-{
-"t": "ASAH: à 30 ans, le collectif mise sur la coopération entre ONG chrétiennes",
-"u": "https://www.christianismeaujourdhui.info/cooperation-ong-chretiennes-strategie-asah/",
-"d": "2026-12-28T08:00Z",
-"m": "Christianisme Aujourd’hui",
-"o": "Évangélique, Suisse",
 "g": "fr",
 "r": "Europe"
 },
