@@ -18,7 +18,7 @@ for(const[w,h]of VP){const cx=await br.createBrowserContext(),x=await cx.newPage
   if(c=='E'){await clic('.gc button');await clic('.accueil>.b')}else{await va('reglages');await x.evaluate(()=>[...document.querySelectorAll('.seg button')].find(b=>b.textContent=='Jeunes et adultes').click())}
   if(c=='E'){await x.evaluate((t,g)=>{location.hash='#/reglages'},0);await d(80);await x.evaluate((t,g)=>{const c=n=>[...document.querySelectorAll('.seg button')].find(b=>b.textContent==n).click();c(t=='clair'?'Clair':'Sombre');if(g>1)c('Très grande')},theme,taille);await sain('réglages');await sh('08reglages')}
   await va('');await sain('sentier');await sh('01sentier'+c);
-  for(let k=0;k<3;k++){await clic('#ici');await d(60);const n=await joue(k==1?1:.6,k==0?'02etape'+c:'');await clic('#finir');await d(80);ok(Object.keys((await etat()).etapes[c]).length==k+1,'étape non notée')}
+  for(let k=0;k<3;k++){await clic('#ici');await d(250);const n=await joue(k==1?1:.6,k==0?'02etape'+c:'');await clic('#finir');await d(80);ok(Object.keys((await etat()).etapes[c]).length==k+1,'étape non notée')}
   await d(1600);await sh('03sentier-avance'+c);await sain('sentier2');
   for(const r of['jouer','versets','progres','apropos']){await va(r);await sain(r);await sh('04'+r+c)}
   await va('jouer');await clic('.jeux .jeu');await joue(.8,c=='E'?'05defi':'');await clic('#finir');ok(await x.evaluate(()=>document.querySelectorAll('.jeu')[0].disabled),'défi rejouable');
@@ -26,7 +26,7 @@ for(const[w,h]of VP){const cx=await br.createBrowserContext(),x=await cx.newPage
   await va('jouer');await x.evaluate(()=>[...document.querySelectorAll('.jeu,.tuileJ')].find(b=>b.textContent.startsWith('Devinettes')).click());await d(80);ok(await x.$('.indices'),'devinettes vides');await clic('.b.second');await joue(.7,c=='E'?'06indices':'');await clic('#finir');
   await va('jouer');await x.evaluate(()=>[...document.querySelectorAll('.jeu,.tuileJ')].find(b=>b.textContent.startsWith('Remettre')).click());await d(80);await joue(.7,'');await clic('#finir');await va('jouer');await x.evaluate(()=>[...document.querySelectorAll('.jeu,.tuileJ')].find(b=>b.textContent.startsWith('Où est')).click());await d(80);await joue(.7,'07ref'+c);await clic('#finir')}
  // interruption puis reprise
- await va('');await clic('#ici');await d(60);await x.evaluate(()=>document.querySelector('.rep').click());await d(100);await x.reload();await d(300);ok(await x.$('.partie'),'reprise après fermeture');await clic('.partie header .rond');await d(80);ok(await x.$('.jeu.phare'),'bouton reprendre absent');await sain('reprendre');await sh('09reprendre');
+ await va('');await clic('#ici');await d(250);await x.evaluate(()=>document.querySelector('.rep').click());await d(100);await x.reload();await d(300);ok(await x.$('.partie'),'reprise après fermeture');await clic('.partie header .rond');await d(80);ok(await x.$('.jeu.phare'),'bouton reprendre absent');await sain('reprendre');await sh('09reprendre');
  ok(!await x.evaluate(()=>window.__m),'réponses introuvables '+await x.evaluate(()=>window.__m));
  // tout le texte de chaque exercice tient
  await cx.close()}

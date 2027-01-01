@@ -59,7 +59,7 @@ function bandeau() {
   if (majEtat) return h('section', { cl: 'bandeau', 'aria-label': 'Mise à jour' }, h('b', {}, 'Nouvelle version disponible'), majTxt ? h('ul', {}, majTxt.slice(0, 3).map(function (t) { return h('li', {}, typo(t)); })) : h('p', {}, 'Votre progression est gardée.'), B('Mettre à jour', faitMaj));
   if (versionVue() === VERSION) return null;
   if (!Object.keys(S.jours).length && !S.pts) { noteVersion(); return null; }
-  var b = h('section', { cl: 'bandeau', 'aria-label': 'Nouveautés' }, h('b', {}, 'Application mise à jour'), h('ul', {}, NOUV.l.map(function (t) { return h('li', {}, typo(t)); })), B('Compris', function () { noteVersion(); b.remove(); }, 'second'));
+  var b = h('section', { cl: 'bandeau', 'aria-label': 'Nouveautés' }, h('b', {}, 'Application mise à jour'), h('ul', {}, NOUV.l.map(function (t) { return h('li', {}, typo(t)); })), changeT ? B('Revenir au thème sombre', function () { S.regl.theme = 'sombre'; changeT = false; garde(); apparence(); noteVersion(); b.remove(); }) : null, B('Compris', function () { noteVersion(); b.remove(); }, 'second'));
   return b;
 }
 /* Réglages : chercher tout de suite, avec une vraie réponse. */

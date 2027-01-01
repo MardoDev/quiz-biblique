@@ -166,16 +166,20 @@ function ecranChapitre(l, c, cible) {
       B([ic('refaire'), 'Réviser ce chapitre'], function () { revise(l, c); }, S.lus[k] ? '' : 'second'),
       h('div', { cl: 'voisins' }, a ? h('a', { cl: 'b second', href: '#/bible/' + a.join('/') }, nomLivre(a[0]) + ' ' + a[1]) : h('span'), z ? h('a', { cl: 'b second', href: '#/bible/' + z.join('/') }, nomLivre(z[0]) + ' ' + z[1]) : h('span')));
   }
+  // Plusieurs versets sélectionnés : la référence suit le texte copié.
+  corps.addEventListener('copy', function (e) { var v = choisis(corps); if (v.length < 2 || !e.clipboardData) return; e.clipboardData.setData('text/plain', String(getSelection()).trim() + '\n' + ref(k + '.' + v[0].id.slice(1)) + '-' + v[v.length - 1].id.slice(1) + ', Louis Segond 1910'); e.preventDefault(); });
   charge(l).then(function () {
-    corps.replaceChildren.apply(corps, TEXTES[l][c - 1].map(function (t, i) { var q = k + '.' + (i + 1), r = ref(q); return h('button', { type: 'button', id: 'v' + (i + 1), cl: (S.fav.indexOf(r) >= 0 ? 'garde' : '') + (+cible === i + 1 ? ' cible' : ''), clic: function () { verset(q, this); } }, h('sup', { cl: 'num' }, String(i + 1)), typo(t)); })); fin();
+    corps.replaceChildren.apply(corps, TEXTES[l][c - 1].map(function (t, i) { var q = k + '.' + (i + 1), r = ref(q); return h('div', { role: 'button', tabindex: 0, id: 'v' + (i + 1), cl: (S.fav.indexOf(r) >= 0 ? 'garde' : '') + (+cible === i + 1 ? ' cible' : ''), clic: function () { if (!choisis(corps).length) verset(q, this); }, onkeydown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); verset(q, this); } } }, h('sup', { cl: 'num' }, String(i + 1)), ' ' + typo(t)); })); fin();
     if (+cible) setTimeout(function () { var e = document.getElementById('v' + cible); if (e) e.scrollIntoView({ block: 'center' }); }, 0);
   }, function () { corps.replaceChildren(h('p', {}, selon('Ce livre n’est pas encore sur le téléphone. Connectez-vous à Internet une première fois, puis réessayez.')), B('Réessayer', function () { rend(); })); });
   return [retour('#/bible/' + l, nomLivre(l) + ' ' + c), blocCalme(), corps, pied];
 }
 function garder(r, t) { var i = S.fav.indexOf(r); if (i >= 0) { S.fav.splice(i, 1); delete S.favt[r]; } else { S.fav.push(r); if (t && !D.v.some(function (x) { return x[0] === r; })) S.favt[r] = t; } garde(); return i < 0; }
+/* Versets touchés par la sélection en cours. */
+function choisis(corps) { var s = getSelection(); if (!s || s.isCollapsed || !s.rangeCount || !String(s).trim()) return []; var g = s.getRangeAt(0); return [].filter.call(corps.children, function (e) { if (!e.id || !g.intersectsNode(e)) return false; var z = document.createRange(); z.selectNodeContents(e); return g.compareBoundaryPoints(Range.START_TO_END, z) > 0 && g.compareBoundaryPoints(Range.END_TO_START, z) < 0; }); }
 function verset(k, el) {
   var r = ref(k), t = texte(k), g = S.fav.indexOf(r) >= 0;
-  feuille(r, [h('p', {}, typo(t)), compteur(k)], [B([ic('image'), 'Faire une carte à partager'], function () { carte(k); }), B([ic('coeur', g), g ? 'Ne plus garder' : 'Garder ce verset'], function () { var on = garder(r, k); ferme(); if (el) el.classList.toggle('garde', on); toast(on ? 'Verset gardé.' : 'Verset retiré.'); }, 'second'), B('Fermer', ferme, 'nu')]);
+  feuille(r, [h('p', {}, typo(t)), compteur(k)], [B([ic('copier'), 'Copier le verset'], function () { ferme(); return copieV(r, t); }), B([ic('image'), 'Faire une carte à partager'], function () { carte(k); }, 'second'), B([ic('coeur', g), g ? 'Ne plus garder' : 'Garder ce verset'], function () { var on = garder(r, k); ferme(); if (el) el.classList.toggle('garde', on); toast(on ? 'Verset gardé.' : 'Verset retiré.'); }, 'second'), B('Fermer', ferme, 'nu')]);
 }
 function felicite(l) { feuille(LIVRES[l - 1][0] + ', terminé', [h('p', {}, 'Vous avez lu ' + (LIVRES[l - 1][3].length > 1 ? 'les ' + LIVRES[l - 1][3].length + ' chapitres' : 'tout le livre') + '. Votre certificat est prêt.')], [h('a', { cl: 'b', href: '#/certificat/' + l }, 'Voir mon certificat'), B('Plus tard', ferme, 'second')]); }
 var requete = '';
@@ -186,7 +190,7 @@ function ecranRecherche() {
     out.replaceChildren(h('p', { cl: 'doux' }, 'Recherche dans les 66 livres…'));
     chargeTous(LIVRES.map(function (x, i) { return i + 1; })).then(function () {
       var r = [], n = 0; for (var l = 1; l < 67; l++) TEXTES[l].forEach(function (vs, c) { vs.forEach(function (t, v) { if (nu(t).indexOf(q) >= 0) { n++; if (r.length < 60) r.push(l + '.' + (c + 1) + '.' + (v + 1)); } }); });
-      out.replaceChildren(h('p', { cl: 'doux', style: 'margin-bottom:10px' }, n ? pl(n, 'verset') + (n > 60 ? ', les 60 premiers sont affichés' : '') : 'Aucun verset. Essayez un seul mot, ou une autre forme.')); ajoute(out, r.map(function (k) { return h('a', { cl: 'vers lien', href: '#/bible/' + k.replace(/\./g, '/') }, h('b', {}, ref(k)), h('p', {}, typo(texte(k)))); }));
+      out.replaceChildren(h('p', { cl: 'doux', style: 'margin-bottom:10px' }, n ? pl(n, 'verset') + (n > 60 ? ', les 60 premiers sont affichés' : '') : 'Aucun verset. Essayez un seul mot, ou une autre forme.')); ajoute(out, r.map(function (k) { return h('article', { cl: 'vers' }, h('b', {}, h('a', { href: '#/bible/' + k.replace(/\./g, '/') }, ref(k))), copieur(ref(k), texte(k)), h('p', {}, typo(texte(k)))); }));
     }, function () { out.replaceChildren(h('p', {}, 'La recherche a besoin de toute la Bible. Connectez-vous à Internet une première fois.')); });
   }
   setTimeout(function () { if (requete) va(); }, 0);
@@ -197,5 +201,5 @@ function ecranVerset(p) {
   var k = p[1] || '', x = /^\d+\.\d+\.\d+$/.test(k) ? cle(k) : [0], bon = x[0] && LIVRES[x[0] - 1] && long(x[0], x[1]) >= x[2], t = h('blockquote', {}, '…');
   if (!bon) { location.replace('#/'); return h('div'); }
   charge(x[0]).then(function () { t.textContent = typo(texte(k)); }, function () { t.textContent = 'Connectez-vous à Internet pour lire ce verset.'; });
-  return [h('section', { cl: 'jourv recu' }, flamme(), t, h('cite', {}, ref(k))), h('div', { cl: 'pile', style: 'gap:10px' }, S.cat ? [h('a', { cl: 'b', href: '#/bible/' + x.join('/') }, 'Lire tout le chapitre'), B([ic('image'), 'Faire ma carte de ce verset'], function () { carte(k); }, 'second')] : h('a', { cl: 'b', href: '#/' }, 'Découvrir la Bible en jouant'))];
+  return [h('section', { cl: 'jourv recu' }, flamme(), t, h('cite', {}, ref(k))), h('div', { cl: 'pile', style: 'gap:10px' }, S.cat ? [h('a', { cl: 'b', href: '#/bible/' + x.join('/') }, 'Lire tout le chapitre'), B([ic('image'), 'Faire ma carte de ce verset'], function () { carte(k); }, 'second'), B([ic('copier'), 'Copier le verset'], function () { if (texte(k)) return copieV(ref(k), texte(k)); toast('Le verset n’est pas encore chargé. Connectez-vous à Internet.'); }, 'second')] : h('a', { cl: 'b', href: '#/' }, 'Découvrir la Bible en jouant'))];
 }

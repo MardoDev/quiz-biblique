@@ -4,7 +4,8 @@
 @font-face{font-family:B;font-weight:600;font-display:swap;src:url(polices/b600.woff2) format("woff2")}
 :root{--fond:#000;--plan:#17130a;--plan2:#251e0e;--trait:#4a3d1c;--texte:#fff6df;--doux:#cdbd90;--or:#f2b705;--or-t:#f2b705;--sur-or:#000;--rouge:#d3202e;--rouge-t:#ff9a94;--rouge-f:#3a0c10;--vert:#1f8f4e;--vert-t:#7fe0a5;--vert-f:#0b2e1a;
 --titre:BC,"Arial Narrow",Arial,sans-serif;--corps:B,system-ui,Arial,sans-serif;--r:14px;color-scheme:dark}
-:root[data-theme=clair]{--fond:#fff;--plan:#f6f2e8;--plan2:#ebe3cf;--trait:#cdbf98;--texte:#16110a;--doux:#5f5232;--or-t:#7a5500;--rouge-t:#a81420;--rouge-f:#fde6e4;--vert-t:#0f6b37;--vert-f:#e0f5e8;color-scheme:light}
+/* Clair : le vert et le blanc du logo W&M (#048c46, un peu assombri pour que le texte blanc se lise). */
+:root[data-theme=clair]{--fond:#fff;--plan:#eff8f3;--plan2:#dcefe4;--trait:#9fc6b0;--texte:#0b1f14;--doux:#3f5e4c;--or:#038341;--or-t:#03713a;--sur-or:#fff;--rouge-t:#a81420;--rouge-f:#fde6e4;--vert-t:#0f6b37;--vert-f:#e0f5e8;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:calc(16px*var(--taille,1));-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fond);color:var(--texte);font:400 1.0625rem/1.5 var(--corps);overscroll-behavior-y:none}
@@ -133,16 +134,16 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:600;margin-bot
 .livres{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.livres a{display:grid;gap:4px;padding:12px 14px;border-radius:var(--r);background:var(--plan);color:inherit;text-decoration:none;min-width:0}.livres b{font:700 1.15rem/1.1 var(--titre);overflow-wrap:anywhere}.livres small{font-size:.875rem;color:var(--doux)}.livres .jauge{height:6px;margin-top:4px}
 .chapitres{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin-top:12px}.chapitres a{height:54px;display:grid;place-content:center;justify-items:center;border-radius:10px;background:var(--plan);color:inherit;text-decoration:none;font:700 1.2rem/1 var(--titre)}.chapitres .un{box-shadow:inset 0 0 0 2px var(--or-t)}.chapitres .lu{background:var(--or);color:var(--sur-or)}.chapitres span{display:flex}.chapitres svg{width:11px;height:11px}
 a.b{text-decoration:none}
-.lecture{font-size:1.1875rem;line-height:1.65}.lecture button{display:block;width:100%;text-align:left;padding:5px 0;min-height:40px;line-height:inherit}.lecture sup{font:600 .75rem/1 var(--corps);color:var(--or-t);margin-right:7px;vertical-align:.45em}.lecture .garde{box-shadow:-12px 0 0 var(--fond),-15px 0 0 var(--or)}.lecture .cible{background:var(--plan2);border-radius:8px;box-shadow:0 0 0 6px var(--plan2)}
+.lecture{font-size:1.1875rem;line-height:1.65}.lecture>[role=button]{cursor:pointer;user-select:text;-webkit-user-select:text;padding:5px 0;min-height:40px;line-height:inherit}.lecture sup{font:600 .75rem/1 var(--corps);color:var(--or-t);margin-right:3px;vertical-align:.45em;user-select:text}.lecture .garde{box-shadow:-12px 0 0 var(--fond),-15px 0 0 var(--or)}.lecture .cible{background:var(--plan2);border-radius:8px;box-shadow:0 0 0 6px var(--plan2)}
 .voisins{display:grid;grid-template-columns:1fr 1fr;gap:10px}.voisins .b{font-size:1.05rem;padding:10px}
-.vers.trio{grid-template-columns:1fr auto auto}.vers.lien{color:inherit;text-decoration:none}
+.vers.trio{grid-template-columns:1fr auto auto auto;column-gap:2px}.vers b a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:inherit;text-underline-offset:3px}.vers.lien{color:inherit;text-decoration:none}
 .compteur{display:flex;align-items:center;gap:8px;font-size:.9375rem}.compteur svg{width:20px;height:20px}
 .cite{margin:0;font:600 1.35rem/1.3 var(--titre)}.cite cite{display:block;margin-top:6px;font-style:normal;color:var(--or-t);font-size:1.05rem}
 .recu{display:grid;gap:18px;padding:6vh 0 32px}.recu>svg{width:52px;height:70px}.recu blockquote{font-size:1.9rem}
 
 /* Mot mystère */
 .grille-mot{display:grid;grid-template-columns:repeat(var(--n),minmax(0,54px));gap:6px;justify-content:center;margin:18px 0}.case{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;box-shadow:inset 0 0 0 2px var(--trait);font:700 1.6rem/1 var(--titre)}.case.tape{box-shadow:inset 0 0 0 2px var(--doux)}
-.case.ok,.clav .ok{background:var(--vert);color:#fff;box-shadow:none}.case.la,.clav .la{background:var(--or);color:#000;box-shadow:none}.case.rien{background:var(--plan2);color:var(--doux);box-shadow:none}.clav .rien{background:none;color:var(--doux);opacity:.6}
+.case.ok,.clav .ok{background:var(--vert);color:#fff;box-shadow:none}.case.la,.clav .la{background:#f2b705;color:#000;box-shadow:none}.case.rien{background:var(--plan2);color:var(--doux);box-shadow:none}.clav .rien{background:none;color:var(--doux);opacity:.6}
 .clav{display:grid;gap:6px;margin:0 -8px 18px}.clav[hidden]{display:none}.clav div{display:flex;gap:4px;justify-content:center}.clav button{flex:1;max-width:46px;height:50px;border-radius:7px;background:var(--plan2);font:700 1.15rem/1 var(--titre);display:grid;place-items:center}.clav .large{flex:1.6;max-width:74px}.gagne{font:700 1.5rem/1.2 var(--titre)}
 
 /* Cartes, trophées */
@@ -194,6 +195,7 @@ a.b{text-decoration:none}
 /* Signature */
 .signature{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px;font-size:.9375rem;color:var(--doux)}
 .signature img{flex:none;display:block;box-sizing:content-box;padding:8px;border-radius:12px;background:#000}
+:root[data-theme=clair] .signature img{padding:0;border-radius:0;background:none}
 .signature b{display:block;color:var(--texte)}
 .ouverture{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--fond);pointer-events:none;transition:opacity .4s}
 .ouverture.part{opacity:0}
